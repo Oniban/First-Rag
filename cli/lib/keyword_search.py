@@ -3,20 +3,29 @@ import string
 
 def text_processing(text):
     text=text.lower()
-    for char in text:
-      if char in string.punctuation:
-        text=text.replace(char,"")
+    text=text.translate(str.maketrans("","",string.punctuation))
     return text
+
+def tokenizer(text):
+   tokens = text.split()
+   tokens = [token for token in tokens if token]
+   return tokens
+
+def matching_token(title_tokens,query_tokens):
+  for token in query_tokens:
+    for _token in title_tokens:
+       if token in _token:
+          return True
+  return False
 
 def search_cmd(query,n_commands):
   movies = load_data()
   results=[]
-  processed_query = text_processing(query)
+  query = text_processing(query)
   for movie in movies:
-    original_title = movie["title"]
-    processed_title = text_processing(original_title)
-    if processed_query in processed_title:
-        results.append(original_title)
+    movie_title = text_processing(movie["title"])
+    if matching_token(tokenizer(movie_title),tokenizer(query)):  #matching logic
+       results.append(movie["title"])
   return results[:n_commands]
 
 
