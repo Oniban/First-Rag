@@ -4,6 +4,7 @@ import json
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = PROJECT_ROOT/'data'/'movies.json'
 WORDS_PATH = PROJECT_ROOT/'data'/'stopwords.txt'
+CACHE_PATH = PROJECT_ROOT/'cache'
 
 def load_data() -> list[dict]:
   with open(DATA_PATH, "r") as f:
