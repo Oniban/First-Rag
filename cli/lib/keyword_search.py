@@ -1,7 +1,7 @@
 from nltk.stem import PorterStemmer
 from lib.search_utils import (load_data,load_words,CACHE_PATH)
 from collections import (defaultdict,Counter)
-import string,os,pickle
+import string,os,pickle,math
 
 stemmer = PorterStemmer()
 
@@ -58,27 +58,30 @@ class InvertedIndex():
       except FileNotFoundError as e:
           raise RuntimeError(f"Required cache file is missing: {e.filename}") from e
 
-def build_cmd():
-  idx = InvertedIndex()
-  idx.build()
-  idx.save()
-
 def text_processing(text):
     text=text.lower()
     text=text.translate(str.maketrans("","",string.punctuation))
     return text
 
 def tokenizer(text):
-   text = text_processing(text)
-   tokens = text.split()
-   tokens = [stemmer.stem(token) for token in tokens if token]
-   tokens = rm_stop(tokens)
-   return tokens
+  stop_words = load_words()
+  stop_words = {text_processing(word) for word in stop_words}
+  text = text_processing(text)
+  tokens = text.split()
+  tokens = [stemmer.stem(token) for token in tokens if token]
+  return [token for token in tokens if token not in stop_words]
 
-def rm_stop(tokens):
-    stop_words = load_words()
-    stop_words = {text_processing(word) for word in stop_words}   # set for fast lookup
-    return [token for token in tokens if token not in stop_words]
+def idf_cmd(term):
+  idx = InvertedIndex()
+  idx.load()
+  term = tokenizer(term)
+  total_doc_count = len(idx.docmap)
+  term_match_doc_count = len(idx.index.get(term[0],set()))
+  idf = math.log((total_doc_count + 1) / (term_match_doc_count + 1))
+  return idf
+
+def tfidf_cmd(doc_id,term):
+   return tf_cmd(doc_id,term)*idf_cmd(term)
 
 def tf_cmd(doc_id,term):
   term = tokenizer(term)
@@ -87,6 +90,11 @@ def tf_cmd(doc_id,term):
   if not term:
     return 0
   return idx.get_tf(doc_id, term[0])
+
+def build_cmd():
+  idx = InvertedIndex()
+  idx.build()
+  idx.save()
 
 def search_cmd(query, n_commands):
   idx = InvertedIndex()
