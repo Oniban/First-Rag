@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import argparse
-from lib.keyword_search import (search_cmd,build_cmd,tf_cmd)
+from lib.keyword_search import (search_cmd,build_cmd,tf_cmd,idf_cmd,tfidf_cmd)
 def main() -> None:
     parser = argparse.ArgumentParser(description="Keyword Search CLI")
     subparsers = parser.add_subparsers(dest="command", help="Available commands") #this stores search,build in args.command
@@ -14,6 +14,13 @@ def main() -> None:
     tf_parser.add_argument("doc_id",type=int,help="document id")
     tf_parser.add_argument("term",type=str,help="The term you will calculate the frequency")
 
+    idf_parser = subparsers.add_parser("idf")
+    idf_parser.add_argument("idf",type=str)
+
+    tfidf_parser = subparsers.add_parser("tfidf")
+    tfidf_parser.add_argument("doc_id",type=int)
+    tfidf_parser.add_argument("term",type=str)
+
     args = parser.parse_args()
 
     match args.command:
@@ -26,6 +33,12 @@ def main() -> None:
         case "tf":
             tf = tf_cmd(args.doc_id,args.term)
             print(f"The term frequency for {args.term} in {args.doc_id} is {tf}")
+        case "idf":
+            idf = idf_cmd(args.idf)
+            print(f"Inverse document frequency of '{args.idf}': {idf:.2f}")
+        case "tfidf":
+            tfidf = tfidf_cmd(args.doc_id,args.term)
+            print(f"TF-IDF score of '{args.term}' in document '{args.doc_id}': {tfidf:.2f}")
         case _:
             parser.print_help()
 
