@@ -54,6 +54,23 @@ class InvertedIndex():
     tf = (tf * (k1 + 1)) / (tf + k1 * length_norm) #implemented saturation and length normalization
     return tf
 
+  def bm25(self,doc_id,term):
+    bm25 = self.get_bm25_idf(term)*self.get_bm25_tf(doc_id,term)
+    return bm25
+
+  def bm25_search(self, query):
+    tokens = tokenizer(query)
+    # Pre‑compute IDF for each query token
+    idf_values = {token: self.get_bm25_idf(token) for token in tokens}
+    scores = {}
+    for doc_id in self.docmap:
+        total = 0
+        for token in tokens:
+            tf_component = self.get_bm25_tf(doc_id, token)
+            total += idf_values[token] * tf_component
+        scores[doc_id] = total
+    return scores
+
   def build(self):
     movies = load_data()
     for movie in movies:
@@ -144,6 +161,18 @@ def build_cmd():
   idx = InvertedIndex()
   idx.build()
   idx.save()
+
+def bm25search_cmd(query, limit=5):
+    idx = InvertedIndex()
+    idx.load()
+    scores = idx.bm25_search(query)
+    # Sort by score descending
+    sorted_items = sorted(scores.items(), key=lambda x: x[1], reverse=True)
+    results = []
+    for doc_id, bm25_score in sorted_items[:limit]:
+        title = idx.docmap[doc_id]["title"]   # doc_id is int, works
+        results.append((doc_id, bm25_score, title))
+    return results
 
 def search_cmd(query, n_commands):
   idx = InvertedIndex()
