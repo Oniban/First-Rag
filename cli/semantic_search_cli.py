@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import argparse
 from lib.semantic_search import (verify_model,embed_text,verify_embeddings,embed_query_text,search,chunk_text,semantic_chunking,embed_chunks)
 
@@ -62,6 +63,16 @@ def main():
   )
   embed_chunks_parser = subparsers.add_parser("embed_chunks")
 
+  search_chunked = subparsers.add_parser("search_chunked")
+
+  search_chunked.add_argument("query",type=str)
+  search_chunked.add_argument(
+      "--limit",
+      type=int,
+      default=5,
+      help="Maximum number of results"
+  )
+
   args = parser.parse_args()
 
   match args.command:
@@ -88,6 +99,11 @@ def main():
     case "embed_chunks":
       length = embed_chunks()
       print(f"Generated {length} chunked embeddings")
+    case "search_chunked":
+      results = search(args.query,args.limit)
+      for i,result in enumerate(results):
+        print(f"\n{i+1}. {result['title']} (score: {result['score']:.4f})")
+        print(f"{result['document']}...")
     case _:
       parser.print_help()
 

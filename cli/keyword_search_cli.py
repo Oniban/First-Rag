@@ -2,6 +2,7 @@
 import argparse
 from lib.constants import *
 from lib.keyword_search import (search_cmd,build_cmd,tf_cmd,idf_cmd,tfidf_cmd,bm25_cmd,bm25_tf_cmd,bm25search_cmd)
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Keyword Search CLI")
     subparsers = parser.add_subparsers(dest="command", help="Available commands") #this stores search,build in args.command

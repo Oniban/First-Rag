@@ -1,5 +1,7 @@
 from sentence_transformers import SentenceTransformer
 from lib.search_utils import CACHE_PATH,load_data
+from lib.constants import *
+from collections import defaultdict
 import numpy as np
 import re,json,torch
 
@@ -83,17 +85,52 @@ class ChunkedSemanticSearch(SemanticSearch):
     return self.chunk_embeddings
 
   def load_chunk_embeddings(self, documents):
-    self.documents = documents
-    self.docmap = {doc['id']: doc for doc in documents}
+      self.documents = documents
+      self.docmap = {doc['id']: doc for doc in documents}
+      cache_valid = (
+          self.chunk_embeddings_path.exists() and
+          self.chunk_metadata_path.exists()
+      )
+      if cache_valid:
+          self.chunk_embeddings = np.load(self.chunk_embeddings_path)
+          with open(self.chunk_metadata_path, 'r') as f:
+              data = json.load(f)
+              self.chunk_metadata = data["chunks"]
 
-    if self.chunk_embeddings_path.exists() and self.chunk_metadata_path.exists():
-        self.chunk_embeddings = np.load(self.chunk_embeddings_path)
-        with open(self.chunk_metadata_path, 'r') as f:
-            data = json.load(f)
-            self.chunk_metadata = data["chunks"]   # extract the list
-    else:
-        self.chunk_embeddings = self.build_chunk_embeddings(documents)
-    return self.chunk_embeddings
+          if len(self.chunk_metadata) == len(self.chunk_embeddings) and \
+            len(self.documents) > 0:
+              return self.chunk_embeddings
+
+      return self.build_chunk_embeddings(documents)
+
+  def search_chunks(self, query, limit):
+    if self.chunk_embeddings is None or self.chunk_metadata is None:
+        raise RuntimeError("Chunk embeddings not loaded. Call load_chunk_embeddings() first.")
+
+    query_embedding = self.generate_embedding(query)
+    embeddings = self.chunk_embeddings
+
+    sims = cosine_similarity(embeddings,query_embedding)
+
+    movie_max_scores = {}
+    for idx, sim in enumerate(sims):
+        meta = self.chunk_metadata[idx]
+        movie_id = meta['movie_idx']
+        if sim > movie_max_scores.get(movie_id, -1.0):
+            movie_max_scores[movie_id] = sim
+
+    top_movies = sorted(movie_max_scores.items(), key=lambda x: x[1], reverse=True)[:limit]
+
+    results = []
+    for movie_id, score in top_movies:
+        doc = self.docmap[movie_id]
+        results.append({
+            "id": doc['id'],
+            "title": doc['title'],
+            "document": doc['description'][:100],
+            "score": round(score, SCORE_PRECISION),
+        })
+    return results
 
 def verify_embeddings():
   ss = SemanticSearch()
@@ -133,10 +170,10 @@ def cosine_similarity(vec1,vec2) -> float:
     return dot_product / (norm1 * norm2) #returns the cosine angle bw 2 vectors
 
 def search(query, limit=5):
-  ss = SemanticSearch()
+  css = ChunkedSemanticSearch()
   movies = load_data()
-  ss.load_embeddings(movies)
-  return ss.search(query, limit)
+  css.load_chunk_embeddings(movies)
+  return css.search_chunks(query, limit)
 
 def chunk_text(text, chunk_size=200, overlap=0):
   words = text.split()
