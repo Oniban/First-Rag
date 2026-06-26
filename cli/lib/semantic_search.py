@@ -188,17 +188,34 @@ def chunk_text(text, chunk_size=200, overlap=0):
           break
   return chunks
 
+def semantic_chunking(text, max_chunk_size, overlap):
+  text = text.strip()
+  if not text:
+      return []
 
-def semantic_chunking(text,max_chunk_size,overlap):
-  words = re.split(r"(?<=[.!?])\s+",text)
-  chunks = []
+  sentences = re.split(r"(?<=[.!?])\s+", text)
+
+  # 3. If the split produced exactly one sentence and that sentence
+  #    does NOT end with ., !, or ?, treat the entire original text as one sentence
+  if len(sentences) == 1 and not sentences[0].rstrip().endswith(('.', '!', '?')):
+      sentences = [text]
+
+  # 4. Strip each sentence and discard any that become empty
+  sentences = [s.strip() for s in sentences if s.strip()]
+  if not sentences:
+      return []
+
   step = max_chunk_size - overlap
   if step <= 0:
       raise ValueError("Overlap must be less than chunk size")
-  for i in range(0, len(words), step):
-      chunk = words[i:i + max_chunk_size]
-      chunks.append(" ".join(chunk))
-      if i + max_chunk_size >= len(words):
+
+  chunks = []
+  for i in range(0, len(sentences), step):
+      chunk_sentences = sentences[i:i + max_chunk_size]
+      chunk_text = " ".join(chunk_sentences).strip()
+      if chunk_text:
+          chunks.append(chunk_text)
+      if i + max_chunk_size >= len(sentences):
           break
   return chunks
 
