@@ -1,11 +1,13 @@
 from sentence_transformers import SentenceTransformer
 from lib.search_utils import CACHE_PATH,load_data
 import numpy as np
-import re,json
+import re,json,torch
 
 class SemanticSearch():
   def __init__(self):
-    self.model = SentenceTransformer('all-MiniLM-L6-v2')
+    self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    self.model = SentenceTransformer('all-MiniLM-L6-v2', device=str(self.device))
+    self.model.to(self.device)
     self.embeddings = None
     self.documents = None
     self.docmap = {}
@@ -36,7 +38,7 @@ class SemanticSearch():
   def generate_embedding(self, text):
     if text is None or not text.strip():
       raise ValueError("Text cannot be empty or whitespace.")
-    return self.model.encode([text])[0]
+    return self.model.encode([text], convert_to_numpy=True)[0]
 
   def search(self, query, limit):
     if self.embeddings is None or self.documents is None:
