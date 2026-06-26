@@ -88,3 +88,16 @@ def search(query, limit=5):
   movies = load_data()
   ss.load_embeddings(movies)
   return ss.search(query, limit)
+
+def chunk_text(text, chunk_size=200, overlap=0):
+    words = text.split()
+    chunks = []
+    step = chunk_size - overlap
+    if step <= 0:
+        raise ValueError("Overlap must be less than chunk size")
+    for i in range(0, len(words), step):
+        chunk = words[i:i + chunk_size]
+        chunks.append(" ".join(chunk))
+        if i + chunk_size >= len(words):
+            break
+    return chunks

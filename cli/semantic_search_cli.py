@@ -1,5 +1,5 @@
 import argparse
-from lib.semantic_search import (verify_model,embed_text,verify_embeddings,embed_query_text,search)
+from lib.semantic_search import (verify_model,embed_text,verify_embeddings,embed_query_text,search,chunk_text)
 def main():
   parser = argparse.ArgumentParser(description="Semantic Search CLI")
   subparsers = parser.add_subparsers(dest="command", help="Available commands") #this stores search,build in args.command
@@ -16,6 +16,31 @@ def main():
 
   search_parser = subparsers.add_parser("search")
   search_parser.add_argument("query",type=str)
+  search_parser.add_argument(
+      "--limit",
+      type=int,
+      default=5,
+      help="Maximum number of results"
+  )
+
+  chunk_parser = subparsers.add_parser("chunk")
+  chunk_parser.add_argument("text", type=str, help="Text to be chunked")
+
+  chunk_parser.add_argument(
+      "chunk-size",
+      type=int,
+      nargs='?',
+      default=200,
+      help="Maximum number of words per chunk (default: 200)"
+  )
+  chunk_parser.add_argument(
+      "overlap",
+      type=int,
+      nargs='?',
+      default=0,
+      help="Number of overlapping words between consecutive chunks (default: 0)"
+  )
+
   args = parser.parse_args()
 
   match args.command:
@@ -32,7 +57,10 @@ def main():
       counter=1
       for score,title in results:
         print(f"{counter}. {title} - {score:.2f}")
-        counter+=1
+      counter+=1
+    case "chunk":
+      text = chunk_text(args.text,args.chunk_size,args.overlap)
+      print(text)
     case _:
       parser.print_help()
 
