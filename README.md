@@ -106,6 +106,42 @@ If you prefer to use the standard Python toolchain:
 
 ---
 
+### ⚡ GPU Acceleration (NVIDIA CUDA Setup)
+
+By default, the standard installation may install a CPU-only version of PyTorch, which is slower for dense semantic embedding and search. If you have an NVIDIA GPU, you can configure the environment to use **CUDA 12.4** for hardware acceleration.
+
+#### Option A: Using `uv` (Recommended)
+If you are using `uv` to manage your environment, do the following:
+
+1. Open `pyproject.toml` and ensure `"torch==2.6.0"` is explicitly added to the `dependencies` list:
+   ```toml
+   dependencies = [
+       "nltk==3.9.1",
+       "numpy==2.3.3",
+       "sentence-transformers>=5.6.0",
+       "torch==2.6.0",
+   ]
+   ```
+2. Save the file, then synchronize and reinstall PyTorch:
+   ```bash
+   uv sync --reinstall-package torch
+   ```
+
+#### Option B: Using Standard `pip`
+If you are using the standard Python toolchain, activate your virtual environment and install the CUDA-enabled PyTorch directly:
+```bash
+pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+```
+
+#### Verifying CUDA Support
+Run the test script in the workspace to verify that PyTorch successfully detects your GPU:
+```bash
+python cli/lib/test.py
+```
+If configured correctly, it will output `True` followed by your NVIDIA GPU's name.
+
+---
+
 ## 📦 Core Packages Installed
 
 Here are the key dependencies configured in `pyproject.toml` that make this RAG engine function:
