@@ -12,3 +12,7 @@ wheels/
 #useless files
 /cache
 /cli/lib/__pycache__
+/cli/lib/test.py
+pyproject.toml
+uv.lock
+
