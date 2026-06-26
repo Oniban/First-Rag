@@ -1,5 +1,6 @@
 import argparse
-from lib.semantic_search import (verify_model,embed_text,verify_embeddings,embed_query_text,search,chunk_text)
+from lib.semantic_search import (verify_model,embed_text,verify_embeddings,embed_query_text,search,chunk_text,semantic_chunking,embed_chunks)
+
 def main():
   parser = argparse.ArgumentParser(description="Semantic Search CLI")
   subparsers = parser.add_subparsers(dest="command", help="Available commands") #this stores search,build in args.command
@@ -27,19 +28,39 @@ def main():
   chunk_parser.add_argument("text", type=str, help="Text to be chunked")
 
   chunk_parser.add_argument(
-      "chunk-size",
+      "--chunk-size",
       type=int,
       nargs='?',
       default=200,
       help="Maximum number of words per chunk (default: 200)"
   )
   chunk_parser.add_argument(
-      "overlap",
+      "--overlap",
       type=int,
       nargs='?',
       default=0,
       help="Number of overlapping words between consecutive chunks (default: 0)"
   )
+
+  semantic_chunk_parser = subparsers.add_parser("semantic_chunk")
+  semantic_chunk_parser.add_argument("text",type=str)
+
+  semantic_chunk_parser.add_argument(
+      "--max-chunk-size",
+      type=int,
+      nargs='?',
+      default=4,
+      help="Maximum number of words per chunk (default: 200)"
+  )
+
+  semantic_chunk_parser.add_argument(
+      "--overlap",
+      type=int,
+      nargs='?',
+      default=0,
+      help="Number of overlapping words between consecutive chunks (default: 0)"
+  )
+  embed_chunks_parser = subparsers.add_parser("embed_chunks")
 
   args = parser.parse_args()
 
@@ -61,8 +82,18 @@ def main():
     case "chunk":
       text = chunk_text(args.text,args.chunk_size,args.overlap)
       print(text)
+    case "semantic_chunk":
+      text = semantic_chunking(args.text,args.max_chunk_size,args.overlap)
+      print(text)
+    case "embed_chunks":
+      length = embed_chunks()
+      print(f"Generated {length} chunked embeddings")
     case _:
       parser.print_help()
 
 if __name__ == "__main__":
     main()
+
+
+
+

@@ -1,6 +1,7 @@
 from sentence_transformers import SentenceTransformer
 from lib.search_utils import CACHE_PATH,load_data
 import numpy as np
+import re,json
 
 class SemanticSearch():
   def __init__(self):
@@ -46,6 +47,52 @@ class SemanticSearch():
       similarities.append((cosine_similarity(emb, query_embedding), self.documents[idx]["title"]))
     return sorted(similarities, key=lambda x: x[0], reverse=True)[:limit]
 
+class ChunkedSemanticSearch(SemanticSearch):
+  def __init__(self, model_name= "all-MiniLM-L6-v2"):
+    super().__init__()
+    self.chunk_embeddings = []
+    self.chunk_metadata = []
+    self.chunk_embeddings_path = CACHE_PATH/'chunk_embeddings.npy'
+    self.chunk_metadata_path = CACHE_PATH/'chunk_metadata.json'
+
+
+  def build_chunk_embeddings(self,documents): #documents:list[dict]
+    self.documents = documents
+    self.docmap = {doc['id']: doc for doc in documents}
+    chunks = [] # to hold each chunk (sentence)
+    metadata = [] # to hold metadata about each chunk (sentence)
+
+    for doc in documents:
+      desc = doc.get("description", "")
+      if not desc.strip():
+        desc = "No Description"
+      text = semantic_chunking(desc,max_chunk_size=4,overlap=1)
+      for index,chunk in enumerate(text):
+        chunks.append(chunk)
+        metadata.append({"movie_idx":doc['id'],"chunk_idx":index+1,"total_chunks": len(text)})
+
+    self.chunk_embeddings = self.model.encode(chunks, show_progress_bar=True)
+    self.chunk_metadata = metadata
+
+    np.save(self.chunk_embeddings_path,self.chunk_embeddings)
+    with open(self.chunk_metadata_path,'w') as f:
+      json.dump({"chunks": self.chunk_metadata, "total_chunks": len(chunks)}, f, indent=2)
+
+    return self.chunk_embeddings
+
+  def load_chunk_embeddings(self, documents):
+    self.documents = documents
+    self.docmap = {doc['id']: doc for doc in documents}
+
+    if self.chunk_embeddings_path.exists() and self.chunk_metadata_path.exists():
+        self.chunk_embeddings = np.load(self.chunk_embeddings_path)
+        with open(self.chunk_metadata_path, 'r') as f:
+            data = json.load(f)
+            self.chunk_metadata = data["chunks"]   # extract the list
+    else:
+        self.chunk_embeddings = self.build_chunk_embeddings(documents)
+    return self.chunk_embeddings
+
 def verify_embeddings():
   ss = SemanticSearch()
   movies = load_data()
@@ -90,14 +137,35 @@ def search(query, limit=5):
   return ss.search(query, limit)
 
 def chunk_text(text, chunk_size=200, overlap=0):
-    words = text.split()
-    chunks = []
-    step = chunk_size - overlap
-    if step <= 0:
-        raise ValueError("Overlap must be less than chunk size")
-    for i in range(0, len(words), step):
-        chunk = words[i:i + chunk_size]
-        chunks.append(" ".join(chunk))
-        if i + chunk_size >= len(words):
-            break
-    return chunks
+  words = text.split()
+  chunks = []
+  step = chunk_size - overlap
+  if step <= 0:
+      raise ValueError("Overlap must be less than chunk size")
+  for i in range(0, len(words), step):
+      chunk = words[i:i + chunk_size]
+      chunks.append(" ".join(chunk))
+      if i + chunk_size >= len(words):
+          break
+  return chunks
+
+
+def semantic_chunking(text,max_chunk_size,overlap):
+  words = re.split(r"(?<=[.!?])\s+",text)
+  chunks = []
+  step = max_chunk_size - overlap
+  if step <= 0:
+      raise ValueError("Overlap must be less than chunk size")
+  for i in range(0, len(words), step):
+      chunk = words[i:i + max_chunk_size]
+      chunks.append(" ".join(chunk))
+      if i + max_chunk_size >= len(words):
+          break
+  return chunks
+
+def embed_chunks():
+  movies = load_data()
+  css = ChunkedSemanticSearch()
+  chunks_embeddings = css.load_chunk_embeddings(movies)
+  return len(chunks_embeddings) if chunks_embeddings is not None else 0
+
