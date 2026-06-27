@@ -1,9 +1,8 @@
 from sentence_transformers import SentenceTransformer
 from lib.search_utils import CACHE_PATH,load_data
-from lib.constants import *
-from collections import defaultdict
 import numpy as np
-import re,json,torch
+import re,json
+import torch
 
 class SemanticSearch():
   def __init__(self):
@@ -85,52 +84,17 @@ class ChunkedSemanticSearch(SemanticSearch):
     return self.chunk_embeddings
 
   def load_chunk_embeddings(self, documents):
-      self.documents = documents
-      self.docmap = {doc['id']: doc for doc in documents}
-      cache_valid = (
-          self.chunk_embeddings_path.exists() and
-          self.chunk_metadata_path.exists()
-      )
-      if cache_valid:
-          self.chunk_embeddings = np.load(self.chunk_embeddings_path)
-          with open(self.chunk_metadata_path, 'r') as f:
-              data = json.load(f)
-              self.chunk_metadata = data["chunks"]
+    self.documents = documents
+    self.docmap = {doc['id']: doc for doc in documents}
 
-          if len(self.chunk_metadata) == len(self.chunk_embeddings) and \
-            len(self.documents) > 0:
-              return self.chunk_embeddings
-
-      return self.build_chunk_embeddings(documents)
-
-  def search_chunks(self, query, limit):
-    if self.chunk_embeddings is None or self.chunk_metadata is None:
-        raise RuntimeError("Chunk embeddings not loaded. Call load_chunk_embeddings() first.")
-
-    query_embedding = self.generate_embedding(query)
-    embeddings = self.chunk_embeddings
-
-    sims = cosine_similarity(embeddings,query_embedding)
-
-    movie_max_scores = {}
-    for idx, sim in enumerate(sims):
-        meta = self.chunk_metadata[idx]
-        movie_id = meta['movie_idx']
-        if sim > movie_max_scores.get(movie_id, -1.0):
-            movie_max_scores[movie_id] = sim
-
-    top_movies = sorted(movie_max_scores.items(), key=lambda x: x[1], reverse=True)[:limit]
-
-    results = []
-    for movie_id, score in top_movies:
-        doc = self.docmap[movie_id]
-        results.append({
-            "id": doc['id'],
-            "title": doc['title'],
-            "document": doc['description'][:100],
-            "score": round(score, SCORE_PRECISION),
-        })
-    return results
+    if self.chunk_embeddings_path.exists() and self.chunk_metadata_path.exists():
+        self.chunk_embeddings = np.load(self.chunk_embeddings_path)
+        with open(self.chunk_metadata_path, 'r') as f:
+            data = json.load(f)
+            self.chunk_metadata = data["chunks"]   # extract the list
+    else:
+        self.chunk_embeddings = self.build_chunk_embeddings(documents)
+    return self.chunk_embeddings
 
 def verify_embeddings():
   ss = SemanticSearch()
@@ -170,10 +134,10 @@ def cosine_similarity(vec1,vec2) -> float:
     return dot_product / (norm1 * norm2) #returns the cosine angle bw 2 vectors
 
 def search(query, limit=5):
-  css = ChunkedSemanticSearch()
+  ss = SemanticSearch()
   movies = load_data()
-  css.load_chunk_embeddings(movies)
-  return css.search_chunks(query, limit)
+  ss.load_embeddings(movies)
+  return ss.search(query, limit)
 
 def chunk_text(text, chunk_size=200, overlap=0):
   words = text.split()
@@ -188,34 +152,17 @@ def chunk_text(text, chunk_size=200, overlap=0):
           break
   return chunks
 
-def semantic_chunking(text, max_chunk_size, overlap):
-  text = text.strip()
-  if not text:
-      return []
 
-  sentences = re.split(r"(?<=[.!?])\s+", text)
-
-  # 3. If the split produced exactly one sentence and that sentence
-  #    does NOT end with ., !, or ?, treat the entire original text as one sentence
-  if len(sentences) == 1 and not sentences[0].rstrip().endswith(('.', '!', '?')):
-      sentences = [text]
-
-  # 4. Strip each sentence and discard any that become empty
-  sentences = [s.strip() for s in sentences if s.strip()]
-  if not sentences:
-      return []
-
+def semantic_chunking(text,max_chunk_size,overlap):
+  words = re.split(r"(?<=[.!?])\s+",text)
+  chunks = []
   step = max_chunk_size - overlap
   if step <= 0:
       raise ValueError("Overlap must be less than chunk size")
-
-  chunks = []
-  for i in range(0, len(sentences), step):
-      chunk_sentences = sentences[i:i + max_chunk_size]
-      chunk_text = " ".join(chunk_sentences).strip()
-      if chunk_text:
-          chunks.append(chunk_text)
-      if i + max_chunk_size >= len(sentences):
+  for i in range(0, len(words), step):
+      chunk = words[i:i + max_chunk_size]
+      chunks.append(" ".join(chunk))
+      if i + max_chunk_size >= len(words):
           break
   return chunks
 
