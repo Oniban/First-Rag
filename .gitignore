@@ -12,7 +12,7 @@ wheels/
 #useless files
 /cli/test_gemini.py
 .env
-/cache
+/cache/
 /cli/lib/__pycache__
 /cli/lib/test.py
 pyproject.toml
