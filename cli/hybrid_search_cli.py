@@ -41,6 +41,18 @@ def main() -> None:
       default=5,
       help="Maximum number of results"
     )
+    rrf_search_parser.add_argument(
+    "--enhance",
+    type=str,
+    choices=["spell","rewrite","expand"],
+    help="Query enhancement method",
+    )
+    rrf_search_parser.add_argument(
+    "--rerank_method",
+    type=str,
+    choices=["individual","batch","cross_encoder"],
+    help="re ranking results",
+)
     args = parser.parse_args()
 
     match args.command:
@@ -53,9 +65,14 @@ def main() -> None:
           for doc_id in results:
               print(f"({doc_id}) {results[doc_id][0]['title']} {results[doc_id][3]:.4f}")
         case "rrf_search":
-          results = rrf_search(args.query,args.k,args.limit)
-          for doc_id in results:
-            print(f"({doc_id}) {results[doc_id][0]['title']} {results[doc_id][3]:.4f}")
+          results = rrf_search(args.query,args.k,args.limit,args.enhance,args.rerank_method)
+          if args.rerank_method == "batch":
+            for doc_id in results:
+              print(f"({doc_id}) {results[doc_id][0]} Ranking:{results[doc_id][1]}")
+          else:
+            for doc_id in results:
+              print(f"({doc_id}) {results[doc_id][0]['title']} {results[doc_id][3]:.4f}")
+
         case _:
             parser.print_help()
 

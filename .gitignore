@@ -10,6 +10,8 @@ wheels/
 .venv
 
 #useless files
+/cli/test_gemini.py
+.env
 /cache
 /cli/lib/__pycache__
 /cli/lib/test.py

@@ -1,7 +1,19 @@
-import os
+import os,json,torch
 from .keyword_search import InvertedIndex
 from .semantic_search import ChunkedSemanticSearch
 from .search_utils import load_data
+from dotenv import load_dotenv
+from google import genai
+from sentence_transformers import CrossEncoder
+
+load_dotenv()
+
+api_key = os.environ.get("GEMINI_API_KEY")
+
+if not api_key:
+    raise RuntimeError("GEMINI_API_KEY environment variable not set")
+
+client = genai.Client(api_key=api_key)
 
 class HybridSearch():
     def __init__(self, documents: list[dict]) -> None:
@@ -65,13 +77,13 @@ class HybridSearch():
                 rf_score=0
                 rf_score += rrf_score(bm25_rank,k)
                 rf_score += rrf_score(semantic_rank,k)
-                ranks[doc_id]=(doc,bm25_rank,semantic_rank,rf_score)
+                ranks[doc_id]=[doc,bm25_rank,semantic_rank,rf_score]
             elif not semantic_rank and bm25_rank!=None:
                 rf_score = rrf_score(bm25_rank,k)
-                ranks[doc_id]=(doc,bm25_rank,semantic_rank,rf_score)
+                ranks[doc_id]=[doc,bm25_rank,semantic_rank,rf_score]
             elif not bm25_rank and semantic_rank!=None:
                 rf_score = rrf_score(semantic_rank,k)
-                ranks[doc_id]=(doc,bm25_rank,semantic_rank,rf_score)
+                ranks[doc_id]=[doc,bm25_rank,semantic_rank,rf_score]
 
         sorted_ranks = dict(sorted(ranks.items(),key=lambda x: x[1][3],reverse=True)[:limit]) # {doc_id : (doc,bm_rank,sem_rank,rrf_score)}
         return sorted_ranks
@@ -80,11 +92,6 @@ def hybrid_search(query, alpha, limit):
     movies = load_data()
     hs = HybridSearch(movies)
     return hs.weighted_search(query, alpha, limit) # {doc_id : (doc,bm25_score,ss,hybrid)}
-
-def rrf_search(query, k, limit):
-    movies = load_data()
-    hs = HybridSearch(movies)
-    return hs.rrf_search(query, k, limit) # {doc_id : (doc,bm_rank,sem_rank,rrf_score)}
 
 def normalize(scores: list[float]) -> list[float]:
     if not scores:
@@ -103,3 +110,120 @@ def hybrid_score(bm25_score: float, semantic_score: float, alpha: float = 0.5) -
 
 def rrf_score(rank: int, k: int = 60) -> float:
     return 1 / (k + rank)
+
+def rrf_search(query, k, limit, method, rerank):
+    movies = load_data()
+    hs = HybridSearch(movies)
+
+    if method == "spell":
+        res = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=f"""Fix any spelling errors in the user-provided movie search query below.
+                    Correct only clear, high-confidence typos. Do not rewrite, add, remove, or reorder words.
+                    Preserve punctuation and capitalization unless a change is required for a typo fix.
+                    If there are no spelling errors, or if you're unsure, output the original query unchanged.
+                    Output only the final query text, nothing else.
+                    User query: "{query}""")
+        query = res.text
+    if method == "rewrite":
+        res = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=f"""Rewrite the user-provided movie search query below to be more specific and searchable.
+                        Consider:
+                        - Common movie knowledge (famous actors, popular films)
+                        - Genre conventions (horror = scary, animation = cartoon)
+                        - Keep the rewritten query concise (under 10 words)
+                        - It should be a Google-style search query, specific enough to yield relevant results
+                        - Don't use boolean logic
+
+                        Examples:
+                        - "that bear movie where leo gets attacked" -> "The Revenant Leonardo DiCaprio bear attack"
+                        - "movie about bear in london with marmalade" -> "Paddington London marmalade"
+                        - "scary movie with bear from few years ago" -> "bear horror movie 2015-2020"
+
+                        If you cannot improve the query, output the original unchanged.
+                        Output only the rewritten query text, nothing else.
+                        User query: "{query}"
+            """)
+        query = res.text
+    if method == "expand":
+        res = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=f"""Expand the user-provided movie search query below with related terms.
+                        Add synonyms and related concepts that might appear in movie descriptions.
+                        Keep expansions relevant and focused.
+                        Output only the additional terms; they will be appended to the original query.
+
+                        Examples:
+                        - "scary bear movie" -> "scary horror grizzly bear movie terrifying film"
+                        - "action movie with bear" -> "action thriller bear chase fight adventure"
+                        - "comedy with bear" -> "comedy funny bear humor lighthearted"
+                        User query: {query}""")
+        query = res.text
+    if rerank == "individual":
+        results = hs.rrf_search(query, k, limit*5)
+        for doc_id in results:
+            res = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=f"""Rate how well this movie matches the search query.
+                    Query: "{query}"
+                    Movie: {results[doc_id][0].get("title", "")} - {results[doc_id][0].get("document", "")}
+
+                    Consider:
+                    - Direct relevance to query
+                    - User intent (what they're looking for)
+                    - Content appropriateness
+
+                    Rate 0-10 (10 = perfect match).
+                    Output ONLY the number(float) in your response, no other text or explanation.
+
+                    Score:""")
+            results[doc_id][3]=float(res.text)
+            sorted_results = dict(sorted(results.items(),key=lambda x: x[1][3],reverse=True)[:limit])
+            return sorted_results
+    if rerank == "batch":
+        results = hs.rrf_search(query, k, limit*5)
+        docs = ""
+        for doc_id in results:
+            docs+=results[doc_id][0]['title']+results[doc_id][0]['description'] #load documents
+        res = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=f"""Rank the movies listed below by relevance to the following search query.
+                        Query: "{query}" Movies: {docs}
+                        Return the movie IDs in order of relevance, best match first.
+                        Your response must be a raw JSON array of integers.
+                        Do not wrap the JSON in Markdown. Do not use a ```json code block.
+                        Do not include any explanatory text.
+
+                        For example:
+                        [75, 12, 34, 2, 1]
+                        Ranking:""")
+        results = json.loads(res.text)
+        docmap = hs.idx.docmap
+        batch_results= {}
+        for ranking,doc_id in enumerate(results):
+            doc = docmap.get(doc_id)
+            batch_results[doc_id] = [doc.get('title'),ranking+1]
+        return batch_results
+    if rerank == "cross_encoder":
+        results = hs.rrf_search(query, k, limit*5)
+        pairs = []
+        if torch.cuda.is_available():
+            machine = "cuda"
+        elif torch.backends.mps.is_available():
+            machine = "mps"
+        else:
+            machine = "cpu"
+        cross_encoder = CrossEncoder("cross-encoder/ms-marco-TinyBERT-L2-v2", device = machine)
+        for doc_id in results:
+            pairs.append([query,f"{results[doc_id][0]['title']}+{results[doc_id][0]['description']}"])
+        # `predict` returns a list of numbers, one for each pair
+        scores = cross_encoder.predict(pairs)
+        ce_results = {}
+        for score,doc_id in zip(scores,results):
+            stuff = results[doc_id]
+            ce_results[doc_id] = [stuff[0],stuff[1],stuff[2],score]
+        sorted_ce_results = dict(sorted(ce_results.items(),key=lambda x: x[1][3],reverse=True)[:limit])
+        return sorted_ce_results
+    return hs.rrf_search(query, k, limit) # {doc_id : (doc,bm_rank,sem_rank,rrf_score)}
+
