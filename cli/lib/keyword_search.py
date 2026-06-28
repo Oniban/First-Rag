@@ -25,16 +25,22 @@ class InvertedIndex():
     self.doc_lengths[f"{doc_id}"]=len(tokens)
 
   def __get_avg_doc_length(self):
-    total_length=0
-    docs=0
-    for doc_id in self.docmap:
-      total_length+=self.doc_lengths[f"{doc_id}"]
-      docs+=1
-    return total_length/docs
+    if not hasattr(self, '_avg_doc_length') or self._avg_doc_length is None:
+      if not self.docmap:
+        return 0.0
+      total_length = sum(self.doc_lengths.get(f"{doc_id}", 0) for doc_id in self.docmap)
+      self._avg_doc_length = total_length / len(self.docmap)
+    return self._avg_doc_length
 
   def get_tf(self, doc_id, term):
-    if doc_id in self.index.get(term, set()):
-        return self.tf[str(doc_id)].get(str(term), 0) #.get prevents the code to stop if KeyError
+    try:
+      doc_id_int = int(doc_id)
+    except (ValueError, TypeError):
+      doc_id_int = doc_id
+    doc_id_str = str(doc_id)
+
+    if doc_id_int in self.index.get(term, set()) or doc_id_str in self.index.get(term, set()):
+        return self.tf.get(doc_id_str, {}).get(str(term), 0)
     return 0
 
   def get_documents(self,token) -> list:
@@ -47,10 +53,14 @@ class InvertedIndex():
     return math.log((total_doc_count - term_match_doc_count + 0.5) / (term_match_doc_count + 0.5) + 1)
 
   def get_bm25_tf(self, doc_id, term, k1=BM25_K1,b=BM25_B):
-    doc_length = self.doc_lengths[f"{doc_id}"]
+    doc_length = self.doc_lengths.get(f"{doc_id}", 0)
     avg_doc_length = self.__get_avg_doc_length()
+    if avg_doc_length == 0:
+        return 0.0
     length_norm = 1 - b + b * (doc_length / avg_doc_length)
     tf = self.get_tf(doc_id,term)
+    if tf == 0:
+        return 0.0
     tf = (tf * (k1 + 1)) / (tf + k1 * length_norm) #implemented saturation and length normalization
     return tf
 
@@ -62,14 +72,22 @@ class InvertedIndex():
     tokens = tokenizer(query)
     # Pre‑compute IDF for each query token
     idf_values = {token: self.get_bm25_idf(token) for token in tokens}
+    
+    # Get only documents that contain at least one query token
+    candidate_doc_ids = set()
+    for token in tokens:
+        candidate_doc_ids.update(self.index.get(token, set()))
+        
     scores = {}
-    for doc_id in self.docmap:
+    for doc_id in candidate_doc_ids:
         total = 0
         for token in tokens:
             tf_component = self.get_bm25_tf(doc_id, token)
             total += idf_values[token] * tf_component
         scores[doc_id] = total
-    return scores[:limit]
+        
+    sorted_items = sorted(scores.items(), key=lambda x: x[1], reverse=True)
+    return dict(sorted_items[:limit])
 
   def build(self):
     movies = load_data()

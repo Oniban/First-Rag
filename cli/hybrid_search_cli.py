@@ -1,5 +1,5 @@
 import argparse
-from lib.hybrid_search import normalize,hybrid_search
+from lib.hybrid_search import (normalize,hybrid_search,rrf_search)
 def main() -> None:
     parser = argparse.ArgumentParser(description="Hybrid Search CLI")
     subparsers = parser.add_subparsers(dest="command", help="Available commands")
@@ -20,7 +20,6 @@ def main() -> None:
       "--alpha",
       type=float,
       default=0.5,
-      help="Maximum number of results"
     )
     hybrid_search_parser.add_argument(
       "--limit",
@@ -29,6 +28,19 @@ def main() -> None:
       help="Maximum number of results"
     )
 
+    rrf_search_parser = subparsers.add_parser("rrf_search")
+    rrf_search_parser.add_argument("query",type=str)
+    rrf_search_parser.add_argument(
+      "-k",
+      type=int,
+      default=60,
+    )
+    rrf_search_parser.add_argument(
+      "--limit",
+      type=int,
+      default=5,
+      help="Maximum number of results"
+    )
     args = parser.parse_args()
 
     match args.command:
@@ -37,9 +49,13 @@ def main() -> None:
             print(f"Original scores:   {args.scores}")
             print(f"Normalized scores: {[round(s, 4) for s in normalized_scores]}")
         case "hybrid_search":
-            results = hybrid_search(args.query,args.alpha,args.limit)
-            for doc_id in results:
-                print(f"{doc_id} {results[doc_id][0]['title']} {results[doc_id][3]}")
+          results = hybrid_search(args.query,args.alpha,args.limit)
+          for doc_id in results:
+              print(f"({doc_id}) {results[doc_id][0]['title']} {results[doc_id][3]:.4f}")
+        case "rrf_search":
+          results = rrf_search(args.query,args.k,args.limit)
+          for doc_id in results:
+            print(f"({doc_id}) {results[doc_id][0]['title']} {results[doc_id][3]:.4f}")
         case _:
             parser.print_help()
 

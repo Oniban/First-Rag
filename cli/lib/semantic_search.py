@@ -96,6 +96,66 @@ class ChunkedSemanticSearch(SemanticSearch):
         self.chunk_embeddings = self.build_chunk_embeddings(documents)
     return self.chunk_embeddings
 
+  def search(self, query, limit):
+    if self.chunk_embeddings is None or self.documents is None:
+      raise RuntimeError("Chunk embeddings not loaded. Call load_chunk_embeddings() first.")
+    
+    query_embedding = self.generate_embedding(query)
+    # Group by movie_idx to find the max similarity score for each movie
+    movie_scores = {}
+    for idx, emb in enumerate(self.chunk_embeddings):
+      score = cosine_similarity(emb, query_embedding)
+      meta = self.chunk_metadata[idx]
+      movie_id = meta["movie_idx"]
+      if movie_id not in movie_scores or score > movie_scores[movie_id]:
+        movie_scores[movie_id] = score
+        
+    results = []
+    for movie_id, score in movie_scores.items():
+      if movie_id in self.docmap:
+        results.append((score, movie_id, self.docmap[movie_id]["title"]))
+      
+    return sorted(results, key=lambda x: x[0], reverse=True)[:limit]
+
+  def search_chunks(self, query, limit) -> list[dict]:
+    if self.chunk_embeddings is None or self.documents is None:
+      raise RuntimeError("Chunk embeddings not loaded. Call load_chunk_embeddings() first.")
+    
+    query_embedding = self.generate_embedding(query)
+    similarities = []
+    for idx, emb in enumerate(self.chunk_embeddings):
+      score = cosine_similarity(emb, query_embedding)
+      similarities.append((score, idx))
+      
+    similarities.sort(key=lambda x: x[0], reverse=True)
+    top_similarities = similarities[:limit]
+    
+    results = []
+    for score, idx in top_similarities:
+      meta = self.chunk_metadata[idx]
+      movie_id = meta["movie_idx"]
+      chunk_idx = meta["chunk_idx"]
+      doc = self.docmap.get(movie_id)
+      if not doc:
+        continue
+      
+      desc = doc.get("description", "")
+      if not desc.strip():
+        desc = "No Description"
+      chunks = semantic_chunking(desc, max_chunk_size=4, overlap=1)
+      
+      if 0 <= chunk_idx - 1 < len(chunks):
+        chunk_text = chunks[chunk_idx - 1]
+      else:
+        chunk_text = desc
+        
+      results.append({
+        "score": score,
+        "title": doc["title"],
+        "document": chunk_text
+      })
+    return results
+
 def verify_embeddings():
   ss = SemanticSearch()
   movies = load_data()
@@ -171,4 +231,10 @@ def embed_chunks():
   css = ChunkedSemanticSearch()
   chunks_embeddings = css.load_chunk_embeddings(movies)
   return len(chunks_embeddings) if chunks_embeddings is not None else 0
+
+def search_chunked_cmd(query, limit=5):
+  css = ChunkedSemanticSearch()
+  movies = load_data()
+  css.load_chunk_embeddings(movies)
+  return css.search_chunks(query, limit)
 
