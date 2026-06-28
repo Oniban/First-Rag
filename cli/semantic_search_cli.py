@@ -87,8 +87,8 @@ def main():
     case "search":
       results = search(args.query)
       counter=1
-      for score,title in results:
-        print(f"{counter}. {title} - {score:.2f}")
+      for score,id,title in results:
+        print(f"{counter}. {id} {title} - {score:.2f}")
       counter+=1
     case "chunk":
       text = chunk_text(args.text,args.chunk_size,args.overlap)

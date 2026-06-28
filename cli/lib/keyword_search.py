@@ -58,7 +58,7 @@ class InvertedIndex():
     bm25 = self.get_bm25_idf(term)*self.get_bm25_tf(doc_id,term)
     return bm25
 
-  def bm25_search(self, query):
+  def bm25_search(self,query,limit):
     tokens = tokenizer(query)
     # Pre‑compute IDF for each query token
     idf_values = {token: self.get_bm25_idf(token) for token in tokens}
@@ -69,7 +69,7 @@ class InvertedIndex():
             tf_component = self.get_bm25_tf(doc_id, token)
             total += idf_values[token] * tf_component
         scores[doc_id] = total
-    return scores
+    return scores[:limit]
 
   def build(self):
     movies = load_data()
@@ -165,7 +165,7 @@ def build_cmd():
 def bm25search_cmd(query, limit=5):
     idx = InvertedIndex()
     idx.load()
-    scores = idx.bm25_search(query)
+    scores = idx.bm25_search(query,limit)
     # Sort by score descending
     sorted_items = sorted(scores.items(), key=lambda x: x[1], reverse=True)
     results = []

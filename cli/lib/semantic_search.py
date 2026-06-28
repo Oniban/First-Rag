@@ -47,7 +47,7 @@ class SemanticSearch():
     query_embedding = self.generate_embedding(query)
     similarities = []
     for idx, emb in enumerate(self.embeddings):
-      similarities.append((cosine_similarity(emb, query_embedding), self.documents[idx]["title"]))
+      similarities.append((cosine_similarity(emb, query_embedding),self.documents[idx]['id'],self.documents[idx]["title"]))
     return sorted(similarities, key=lambda x: x[0], reverse=True)[:limit]
 
 class ChunkedSemanticSearch(SemanticSearch):
