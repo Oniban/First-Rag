@@ -1,6 +1,7 @@
 import argparse
 from lib.hybrid_search import (normalize,hybrid_search,rrf_search)
-def main() -> None:
+
+def main():
     parser = argparse.ArgumentParser(description="Hybrid Search CLI")
     subparsers = parser.add_subparsers(dest="command", help="Available commands")
 

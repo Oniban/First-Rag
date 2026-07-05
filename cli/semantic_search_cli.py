@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import argparse
-from lib.semantic_search import (verify_model,embed_text,verify_embeddings,embed_query_text,search,chunk_text,semantic_chunking,embed_chunks,search_chunked_cmd)
+from lib.semantic_search import (verify_model,embed_text,verify_embeddings,embed_query_text,search_cmd,chunk_text,semantic_chunking,embed_chunks,search_chunked_cmd)
 
 def main():
   parser = argparse.ArgumentParser(description="Semantic Search CLI")
@@ -85,7 +85,7 @@ def main():
     case "embed_query":
       embed_query_text(args.query)
     case "search":
-      results = search(args.query, args.limit)
+      results = search_cmd(args.query, args.limit)
       for index, (score, id, title) in enumerate(results, 1):
         print(f"{index}. {id} {title} - {score:.2f}")
     case "chunk":
