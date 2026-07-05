@@ -19,14 +19,29 @@ class HybridSearch():
     def __init__(self, documents: list[dict]) -> None:
         self.documents = documents
         self.semantic_search = ChunkedSemanticSearch()
-
         self.semantic_search.load_chunk_embeddings(documents)
         self.idx = InvertedIndex()
 
         if not os.path.exists(self.idx.index_path):
             self.idx.build()
             self.idx.save()
-        self.idx.load()  # Load once here
+        self.idx.load()
+
+        self._cross_encoder = None  # lazy-loaded
+
+    @property
+    def cross_encoder(self):
+        if self._cross_encoder is None:
+            if torch.cuda.is_available():
+                machine = "cuda"
+            elif torch.backends.mps.is_available():
+                machine = "mps"
+            else:
+                machine = "cpu"
+            self._cross_encoder = CrossEncoder(
+                "cross-encoder/ms-marco-TinyBERT-L2-v2", device=machine
+            )
+        return self._cross_encoder
 
     def _bm25_search(self, query: str, limit: int) -> dict:
         return self.idx.bm25_search(query,limit) # {doc_id: score}
@@ -64,7 +79,7 @@ class HybridSearch():
         all_doc_ids = set(bm25_results.keys()).union(set(semantic_lookup.keys()))
 
         bm25_rank_lookup = {doc_id: rank for rank, doc_id in enumerate(bm25_results)}
-        semantic_rank_lookup = {doc_id: rank for rank, doc_id in enumerate(semantic_results)}
+        semantic_rank_lookup = {movie_id: rank for rank, (score, movie_id, title) in enumerate(semantic_results)}
 
         ranks = {}
 
@@ -112,10 +127,10 @@ def hybrid_search(query, alpha, limit):
     hs = HybridSearch(movies)
     return hs.weighted_search(query, alpha, limit) # {doc_id : (doc,bm25_score,ss,hybrid)}
 
-def rrf_search(query, k, limit, method, rerank):
+def rrf_search(query, k, limit, method, rerank, evaluate):
     movies = load_data()
     hs = HybridSearch(movies)
-
+    f_results = None
     if method == "spell":
         res = client.models.generate_content(
             model="gemini-2.5-flash",
@@ -180,13 +195,16 @@ def rrf_search(query, k, limit, method, rerank):
 
                     Score:""")
             results[doc_id][3]=float(res.text)
-            sorted_results = dict(sorted(results.items(),key=lambda x: x[1][3],reverse=True)[:limit])
-            return sorted_results
+        f_results = dict(sorted(results.items(),key=lambda x: x[1][3],reverse=True)[:limit])
+
     if rerank == "batch":
         results = hs.rrf_search(query, k, limit*5)
-        docs = ""
+        doc_lines = []
         for doc_id in results:
-            docs+=results[doc_id][0]['title']+results[doc_id][0]['description'] #load documents
+            title = results[doc_id][0]['title']
+            description = results[doc_id][0]['description']
+            doc_lines.append(f"ID: {doc_id}\nTitle: {title}\nDescription: {description}")
+        docs = "\n\n".join(doc_lines)
         res = client.models.generate_content(
             model="gemini-2.5-flash",
             contents=f"""Rank the movies listed below by relevance to the following search query.
@@ -199,34 +217,64 @@ def rrf_search(query, k, limit, method, rerank):
                         For example:
                         [75, 12, 34, 2, 1]
                         Ranking:""")
-        results = json.loads(res.text)
+        results = json.loads(res.text.strip().removeprefix("```json").removesuffix("```").strip())
         docmap = hs.idx.docmap
         batch_results= {}
         for ranking,doc_id in enumerate(results):
             doc = docmap.get(doc_id)
             batch_results[doc_id] = [doc.get('title'),ranking+1]
-        return batch_results
+        f_results = batch_results
+
     if rerank == "cross_encoder":
         results = hs.rrf_search(query, k, limit*5)
         pairs = []
-        if torch.cuda.is_available():
-            machine = "cuda"
-        elif torch.backends.mps.is_available():
-            machine = "mps"
-        else:
-            machine = "cpu"
-
-        cross_encoder = CrossEncoder("cross-encoder/ms-marco-TinyBERT-L2-v2", device = machine)
 
         for doc_id in results:
-            pairs.append([query,f"{results[doc_id][0]['title']}+{results[doc_id][0]['description']}"])
-        # `predict` returns a list of numbers, one for each pair
-        scores = cross_encoder.predict(pairs)
-        ce_results = {}
-        for score,doc_id in zip(scores,results):
-            stuff = results[doc_id]
-            ce_results[doc_id] = [stuff[0],stuff[1],stuff[2],score]
-        sorted_ce_results = dict(sorted(ce_results.items(),key=lambda x: x[1][3],reverse=True)[:limit])
-        return sorted_ce_results
-    return hs.rrf_search(query, k, limit) # {doc_id : (doc,bm_rank,sem_rank,rrf_score)}
+            pairs.append([query, f"{results[doc_id][0]['title']}+{results[doc_id][0]['description']}"])
 
+        scores = hs.cross_encoder.predict(pairs)
+        ce_results = {}
+
+        for score, doc_id in zip(scores, results):
+            stuff = results[doc_id]
+            ce_results[doc_id] = [stuff[0], stuff[1], stuff[2], score]
+        sorted_ce_results = dict(sorted(ce_results.items(), key=lambda x: x[1][3], reverse=True)[:limit])
+        f_results = sorted_ce_results
+
+    if not f_results:
+        f_results = hs.rrf_search(query, k, limit)
+
+    if evaluate:
+        result_titles = []
+        for doc_id in f_results:
+            first = f_results[doc_id][0]
+            # "batch" stores a title string at index 0; other methods store the full doc dict
+            title = first.get("title") if isinstance(first, dict) else first
+            result_titles.append(title)
+
+        res = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=f"""Rate how relevant each result is to this query on a 0-3 scale:
+                Query: "{query}"
+
+                Results:
+                {chr(10).join(result_titles)}
+
+                Scale:
+                - 3: Highly relevant
+                - 2: Relevant
+                - 1: Marginally relevant
+                - 0: Not relevant
+
+                Do NOT give any numbers other than 0, 1, 2, or 3.
+
+                Return ONLY the scores in the same order you were given the documents. Return a valid JSON list, nothing else. For example:
+
+                [2, 0, 3, 2, 0, 1]""")
+        results = json.loads(res.text.strip().removeprefix("```json").removesuffix("```").strip())
+        print("The LLM Evaluated these Results with the following scores: ")
+        for index, title in enumerate(result_titles):
+            print(f"{title} :{results[index]}")
+        print()
+
+    return f_results

@@ -54,6 +54,11 @@ def main():
     choices=["individual","batch","cross_encoder"],
     help="re ranking results",
 )
+    rrf_search_parser.add_argument(
+    "--evaluate",
+    type=str,
+    help="evaluating results",
+)
     args = parser.parse_args()
 
     match args.command:
@@ -66,14 +71,13 @@ def main():
           for doc_id in results:
               print(f"({doc_id}) {results[doc_id][0]['title']} {results[doc_id][3]:.4f}")
         case "rrf_search":
-          results = rrf_search(args.query,args.k,args.limit,args.enhance,args.rerank_method)
+          results = rrf_search(args.query,args.k,args.limit,args.enhance,args.rerank_method,args.evaluate)
           if args.rerank_method == "batch":
             for doc_id in results:
               print(f"({doc_id}) {results[doc_id][0]} Ranking:{results[doc_id][1]}")
           else:
             for doc_id in results:
               print(f"({doc_id}) {results[doc_id][0]['title']} {results[doc_id][3]:.4f}")
-
         case _:
             parser.print_help()
 
