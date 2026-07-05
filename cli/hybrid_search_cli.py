@@ -1,5 +1,5 @@
 import argparse
-from lib.hybrid_search import (normalize,hybrid_search,rrf_search)
+from lib.hybrid_search import (normalize,hybrid_search,rrf_search_cmd)
 
 def main():
     parser = argparse.ArgumentParser(description="Hybrid Search CLI")
@@ -71,10 +71,10 @@ def main():
           for doc_id in results:
               print(f"({doc_id}) {results[doc_id][0]['title']} {results[doc_id][3]:.4f}")
         case "rrf_search":
-          results = rrf_search(args.query,args.k,args.limit,args.enhance,args.rerank_method,args.evaluate)
+          results = rrf_search_cmd(args.query,args.k,args.limit,args.enhance,args.rerank_method,args.evaluate)
           if args.rerank_method == "batch":
             for doc_id in results:
-              print(f"({doc_id}) {results[doc_id][0]} Ranking:{results[doc_id][1]}")
+              print(f"({doc_id}) {results[doc_id][1]} Ranking:{results[doc_id][2]}")
           else:
             for doc_id in results:
               print(f"({doc_id}) {results[doc_id][0]['title']} {results[doc_id][3]:.4f}")

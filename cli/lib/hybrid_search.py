@@ -103,6 +103,7 @@ class HybridSearch():
 
         sorted_ranks = dict(sorted(ranks.items(),key=lambda x: x[1][3],reverse=True)[:limit]) # {doc_id : (doc,bm_rank,sem_rank,rrf_score)}
         return sorted_ranks
+
 # UTILITY FUNCTIONS
 def normalize(scores: list[float]) -> list[float]:
     if not scores:
@@ -127,7 +128,7 @@ def hybrid_search(query, alpha, limit):
     hs = HybridSearch(movies)
     return hs.weighted_search(query, alpha, limit) # {doc_id : (doc,bm25_score,ss,hybrid)}
 
-def rrf_search(query, k, limit, method, rerank, evaluate):
+def rrf_search_cmd(query, k, limit, method, rerank, evaluate):
     movies = load_data()
     hs = HybridSearch(movies)
     f_results = None
@@ -222,7 +223,7 @@ def rrf_search(query, k, limit, method, rerank, evaluate):
         batch_results= {}
         for ranking,doc_id in enumerate(results):
             doc = docmap.get(doc_id)
-            batch_results[doc_id] = [doc.get('title'),ranking+1]
+            batch_results[doc_id] = [doc,doc.get('title'),ranking+1]
         f_results = batch_results
 
     if rerank == "cross_encoder":
