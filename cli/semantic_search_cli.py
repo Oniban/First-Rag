@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import argparse
-from lib.semantic_search import (verify_model,embed_text,verify_embeddings,embed_query_text,search,chunk_text,semantic_chunking,embed_chunks)
+from lib.semantic_search import (verify_model,embed_text,verify_embeddings,embed_query_text,search_cmd,chunk_text,semantic_chunking,embed_chunks,search_chunked_cmd)
 
 def main():
   parser = argparse.ArgumentParser(description="Semantic Search CLI")
@@ -85,11 +85,9 @@ def main():
     case "embed_query":
       embed_query_text(args.query)
     case "search":
-      results = search(args.query)
-      counter=1
-      for score,id,title in results:
-        print(f"{counter}. {id} {title} - {score:.2f}")
-      counter+=1
+      results = search_cmd(args.query, args.limit)
+      for index, (score, id, title) in enumerate(results, 1):
+        print(f"{index}. {id} {title} - {score:.2f}")
     case "chunk":
       text = chunk_text(args.text,args.chunk_size,args.overlap)
       print(text)
@@ -100,7 +98,7 @@ def main():
       length = embed_chunks()
       print(f"Generated {length} chunked embeddings")
     case "search_chunked":
-      results = search(args.query,args.limit)
+      results = search_chunked_cmd(args.query,args.limit)
       for i,result in enumerate(results):
         print(f"\n{i+1}. {result['title']} (score: {result['score']:.4f})")
         print(f"{result['document']}...")

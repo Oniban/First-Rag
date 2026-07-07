@@ -15,3 +15,8 @@ def load_words():
   with open(WORDS_PATH,"r") as f:
     words=f.read().splitlines()
   return words
+
+def load_golden_data() -> list[dict]:
+  with open(DATA_PATH, "r") as f:
+    d = json.load(f)
+  return d["test_cases"]

@@ -17,29 +17,24 @@ class InvertedIndex():
     self.tf_path = CACHE_PATH/'tf.pkl'
     self.doclength_path = CACHE_PATH/'doc_lengths.pkl'
 
+  # constructs index,tf,doclength
   def __add_document(self,doc_id,text):
     tokens = tokenizer(text)
     for token in tokens:
-      self.index[f"{token}"].add(doc_id)
-    self.tf[f"{doc_id}"]=Counter(tokens)
-    self.doc_lengths[f"{doc_id}"]=len(tokens)
+      self.index[token].add(doc_id)
+    self.tf[doc_id]=Counter(tokens)
+    self.doc_lengths[doc_id]=len(tokens)
 
+  # gets avg doc length
   def __get_avg_doc_length(self):
-    total_length=0
-    docs=0
-    for doc_id in self.docmap:
-      total_length+=self.doc_lengths[f"{doc_id}"]
-      docs+=1
-    return total_length/docs
+    if not hasattr(self, '_avg_doc_length') or self._avg_doc_length is None: # CACHING AVG DOC LENGTH
+      if not self.docmap:
+        return 0.0
+      total_length = sum(self.doc_lengths.get(f"{doc_id}", 0) for doc_id in self.docmap)
+      self._avg_doc_length = total_length / len(self.docmap)
+    return self._avg_doc_length
 
-  def get_tf(self, doc_id, term):
-    if doc_id in self.index.get(term, set()):
-        return self.tf[str(doc_id)].get(str(term), 0) #.get prevents the code to stop if KeyError
-    return 0
-
-  def get_documents(self,token) -> list:
-     return sorted(list(self.index[f"{token}"]))
-
+  # BM 25 UTILITY METHODS
   def get_bm25_idf(self, term):
     term = single_tokenizer(term)
     total_doc_count = len(self.docmap)
@@ -47,30 +42,38 @@ class InvertedIndex():
     return math.log((total_doc_count - term_match_doc_count + 0.5) / (term_match_doc_count + 0.5) + 1)
 
   def get_bm25_tf(self, doc_id, term, k1=BM25_K1,b=BM25_B):
-    doc_length = self.doc_lengths[f"{doc_id}"]
+    doc_length = self.doc_lengths.get(doc_id, 0)
     avg_doc_length = self.__get_avg_doc_length()
+
     length_norm = 1 - b + b * (doc_length / avg_doc_length)
-    tf = self.get_tf(doc_id,term)
+    tf = self.tf.get(doc_id, {}).get(term, 0)
+
     tf = (tf * (k1 + 1)) / (tf + k1 * length_norm) #implemented saturation and length normalization
     return tf
 
-  def bm25(self,doc_id,term):
-    bm25 = self.get_bm25_idf(term)*self.get_bm25_tf(doc_id,term)
-    return bm25
-
+  # BM25 SEARCH
   def bm25_search(self,query,limit):
     tokens = tokenizer(query)
     # Pre‑compute IDF for each query token
     idf_values = {token: self.get_bm25_idf(token) for token in tokens}
+
+    # Get only documents that contain at least one query token
+    candidate_doc_ids = set()
+    for token in tokens:
+        candidate_doc_ids.update(self.index.get(token, set()))
+
     scores = {}
-    for doc_id in self.docmap:
+    for doc_id in candidate_doc_ids:
         total = 0
         for token in tokens:
             tf_component = self.get_bm25_tf(doc_id, token)
             total += idf_values[token] * tf_component
         scores[doc_id] = total
-    return scores[:limit]
 
+    sorted_items = sorted(scores.items(), key=lambda x: x[1], reverse=True)
+    return dict(sorted_items[:limit])
+
+  # UTILITY METHODS
   def build(self):
     movies = load_data()
     for movie in movies:
@@ -106,7 +109,13 @@ class InvertedIndex():
 
     except FileNotFoundError as e:
         raise RuntimeError(f"Required cache file is missing: {e.filename}") from e
+# BUILD CACHE
+def build_cmd():
+  idx = InvertedIndex()
+  idx.build()
+  idx.save()
 
+# QUERY PROCESSING FUNCTIONS
 def text_processing(text):
   text=text.lower()
   text=text.translate(str.maketrans("","",string.punctuation))
@@ -123,28 +132,8 @@ def tokenizer(text):
 def single_tokenizer(text):
   tokens = tokenizer(text)
   return tokens[0] if tokens else ''
-
-def idf_cmd(term):
-  idx = InvertedIndex()
-  idx.load()
-  term = single_tokenizer(term)
-  total_doc_count = len(idx.docmap)
-  term_match_doc_count = len(idx.index.get(term,set()))
-  idf = math.log((total_doc_count + 1) / (term_match_doc_count + 1))
-  return idf
-
-def tfidf_cmd(doc_id,term):
-  return tf_cmd(doc_id,term)*idf_cmd(term)
-
-def tf_cmd(doc_id,term):
-  term = single_tokenizer(term)
-  idx = InvertedIndex()
-  idx.load()
-  if not term:
-    return 0
-  return idx.get_tf(doc_id, term)
-
-def bm25_cmd(term):
+# BM25 UTILITY FUNCTIONS
+def bm25_idf_cmd(term):
    idx = InvertedIndex()
    idx.load()
    bm25 = idx.get_bm25_idf(term)
@@ -157,11 +146,7 @@ def bm25_tf_cmd(doc_id,term,k1=BM25_K1,b=BM25_B):
   bm25_tf = idx.get_bm25_tf(doc_id,term)
   return bm25_tf
 
-def build_cmd():
-  idx = InvertedIndex()
-  idx.build()
-  idx.save()
-
+# BM25 SEARCH
 def bm25search_cmd(query, limit=5):
     idx = InvertedIndex()
     idx.load()
@@ -173,7 +158,7 @@ def bm25search_cmd(query, limit=5):
         title = idx.docmap[doc_id]["title"]   # doc_id is int, works
         results.append((doc_id, bm25_score, title))
     return results
-
+# NORMAL SEARCH
 def search_cmd(query, n_commands):
   idx = InvertedIndex()
   idx.load()
