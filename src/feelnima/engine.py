@@ -1,0 +1,148 @@
+from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+
+from . import llm
+from .keyword import InvertedIndex
+from .paths import load_movies
+from .semantic import SemanticIndex, pick_device
+
+MODES = ("rrf", "weighted", "bm25", "semantic")
+ENHANCERS = tuple(llm.ENHANCE)
+RERANKERS = ("cross_encoder", "individual", "batch")
+STYLES = tuple(llm.ANSWER)
+
+CANDIDATES = 500  # per retriever, before fusion
+RERANK_POOL = 5   # rerankers see limit * RERANK_POOL candidates
+
+
+@dataclass(slots=True)
+class Result:
+    doc: dict
+    score: float
+    bm25_rank: int | None = None  # 1-based; None = not retrieved by BM25
+    sem_rank: int | None = None   # 1-based; None = not retrieved semantically
+
+    @property
+    def title(self) -> str:
+        return self.doc["title"]
+
+
+def normalize(scores: list[float]) -> list[float]:
+    if not scores:
+        return []
+    lo, hi = min(scores), max(scores)
+    if lo == hi:
+        return [1.0] * len(scores)
+    return [(s - lo) / (hi - lo) for s in scores]
+
+
+def format_docs(results: list[Result]) -> str:
+    # numbered so citations like [1], [2] map back to a result
+    return "\n\n".join(f"[{i}] {r.title}: {r.doc['description']}" for i, r in enumerate(results, 1))
+
+
+def _to_float(text: str) -> float:
+    try:
+        return float(text)
+    except ValueError:
+        return 0.0  # unparseable LLM reply ranks last
+
+
+class Engine:
+    """Loads data, indexes and models once. The only object a UI needs."""
+
+    def __init__(self):
+        self.movies = load_movies()
+        self.docmap = {m["id"]: m for m in self.movies}
+        self.keyword = InvertedIndex.load_or_build(self.movies)
+        self.semantic = SemanticIndex(self.movies)
+        self._cross_encoder = None
+
+    @property
+    def cross_encoder(self):
+        if self._cross_encoder is None:
+            from sentence_transformers import CrossEncoder
+
+            self._cross_encoder = CrossEncoder("cross-encoder/ms-marco-TinyBERT-L2-v2", device=pick_device())
+        return self._cross_encoder
+
+    # --- pipeline stages (callable one by one, e.g. to show progress) ---
+
+    def enhance(self, query: str, method: str | None) -> str:
+        if not method:
+            return query
+        out = llm.generate(llm.ENHANCE[method].format(query=query))
+        return f"{query} {out}" if method == "expand" else out
+
+    def retrieve(self, query: str, mode: str = "rrf", limit: int = 5, k: int = 60, alpha: float = 0.5) -> list[Result]:
+        if mode == "bm25":
+            return [Result(self.docmap[d], s, bm25_rank=i)
+                    for i, (d, s) in enumerate(self.keyword.search(query, limit), 1)]
+        if mode == "semantic":
+            return [Result(self.docmap[d], s, sem_rank=i)
+                    for i, (d, s) in enumerate(self.semantic.search(query, limit), 1)]
+
+        bm25 = self.keyword.search(query, CANDIDATES)
+        sem = self.semantic.search(query, CANDIDATES)
+        bm25_rank = {d: i for i, (d, _) in enumerate(bm25, 1)}
+        sem_rank = {d: i for i, (d, _) in enumerate(sem, 1)}
+
+        if mode == "weighted":
+            bm25_norm = dict(zip(bm25_rank, normalize([s for _, s in bm25])))
+            sem_score = dict(sem)
+            def score(d): return alpha * bm25_norm.get(d, 0.0) + (1 - alpha) * sem_score.get(d, 0.0)
+        elif mode == "rrf":
+            def score(d): return sum(1 / (k + ranks[d]) for ranks in (bm25_rank, sem_rank) if d in ranks)
+        else:
+            raise ValueError(f"unknown mode {mode!r}, expected one of {MODES}")
+
+        results = [Result(self.docmap[d], score(d), bm25_rank.get(d), sem_rank.get(d))
+                   for d in bm25_rank.keys() | sem_rank.keys()]
+        results.sort(key=lambda r: r.score, reverse=True)
+        return results[:limit]
+
+    def rerank(self, query: str, results: list[Result], method: str, limit: int) -> list[Result]:
+        if method == "cross_encoder":
+            pairs = [(query, f"{r.title}: {r.doc['description']}") for r in results]
+            for r, s in zip(results, self.cross_encoder.predict(pairs)):
+                r.score = float(s)
+        elif method == "individual":
+            prompts = [llm.RERANK_ONE.format(query=query, title=r.title, description=r.doc["description"])
+                       for r in results]
+            with ThreadPoolExecutor(8) as pool:
+                for r, reply in zip(results, pool.map(llm.generate, prompts)):
+                    r.score = _to_float(reply)
+        elif method == "batch":
+            docs = "\n\n".join(f"ID: {r.doc['id']}\nTitle: {r.title}\nDescription: {r.doc['description']}"
+                               for r in results)
+            order = llm.parse_json(llm.generate(llm.RERANK_BATCH.format(query=query, docs=docs)))
+            by_id = {r.doc["id"]: r for r in results}
+            ranked = {int(i): by_id[int(i)] for i in order if str(i).isdigit() and int(i) in by_id}  # drop made-up IDs
+            results = list(ranked.values())
+            for n, r in enumerate(results):
+                r.score = float(len(results) - n)
+        else:
+            raise ValueError(f"unknown reranker {method!r}, expected one of {RERANKERS}")
+        results.sort(key=lambda r: r.score, reverse=True)
+        return results[:limit]
+
+    # --- convenience: the whole pipeline ---
+
+    def search(self, query: str, mode: str = "rrf", limit: int = 5, k: int = 60, alpha: float = 0.5,
+               enhance: str | None = None, rerank: str | None = None) -> tuple[str, list[Result]]:
+        """Returns (query actually searched, results)."""
+        query = self.enhance(query, enhance)
+        if not rerank:
+            return query, self.retrieve(query, mode, limit, k, alpha)
+        pool = self.retrieve(query, mode, limit * RERANK_POOL, k, alpha)
+        return query, self.rerank(query, pool, rerank, limit)
+
+    def answer(self, query: str, results: list[Result], style: str = "rag") -> Iterator[str]:
+        """Streams the generated answer as text chunks."""
+        return llm.stream(llm.ANSWER[style].format(query=query, docs=format_docs(results)))
+
+    def judge(self, query: str, results: list[Result]) -> list[int]:
+        """LLM relevance grade (0-3) per result."""
+        titles = "\n".join(r.title for r in results)
+        return llm.parse_json(llm.generate(llm.JUDGE.format(query=query, titles=titles)))
