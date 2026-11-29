@@ -1,10 +1,12 @@
-# 🎬 RAG Movie Search Engine
+# RAG Movie Search Engine
 
-A hybrid movie search engine with retrieval-augmented answers: **BM25** keyword search and **chunked dense retrieval** (MiniLM) fused with **Reciprocal Rank Fusion**, optional **cross-encoder / LLM reranking**, and **Gemini**-generated answers with citations.
+A hybrid movie search engine with retrieval-augmented answers: **BM25** keyword search and **chunked dense retrieval** (bge-small) fused into one hybrid ranking, optional **cross-encoder / LLM reranking**, and streamed **Gemini** answers with citations, all in a terminal UI.
+
+![Feelnima TUI: search view](docs/tui-search.svg)
 
 ---
 
-## 📐 Architecture Overview
+## Architecture Overview
 
 One long-lived `Engine` (`src/feelnima/engine.py`) loads the data, indexes and models once and runs the pipeline:
 
@@ -12,16 +14,16 @@ One long-lived `Engine` (`src/feelnima/engine.py`) loads the data, indexes and m
 graph LR
     Q[Query] --> E[enhance<br/>spell / rewrite / expand]
     E --> BM25[BM25<br/>inverted index]
-    E --> SEM[Semantic<br/>MiniLM chunk embeddings]
+    E --> SEM[Semantic<br/>bge-small chunk embeddings]
     BM25 --> F[Fuse<br/>RRF or weighted]
     SEM --> F
-    F --> R[rerank<br/>cross-encoder / LLM]
+    F --> R[rerank<br/>cross-encoder blend / LLM]
     R --> A[answer<br/>Gemini, streamed]
 ```
 
 ---
 
-## ⚙️ Local Setup & Environment Configuration
+## Local Setup & Environment Configuration
 
 ### Prerequisites
 * **Python**: `>= 3.13` (The project specifies `requires-python = ">=3.13"` in `pyproject.toml` and `.python-version` is set to `3.13`).
@@ -88,50 +90,36 @@ If you prefer to use the standard Python toolchain:
    ```
 
    > [!NOTE]
-   > Alternatively, you can install the individual required packages manually if you prefer:
+   > pip ignores the uv-specific PyTorch source, so on **Windows** it installs a CPU-only build. For NVIDIA GPU
+   > support, install PyTorch first, then the project:
    > ```bash
-   > pip install "nltk==3.9.1" "numpy==2.3.3" "sentence-transformers>=5.6.0"
+   > pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+   > pip install -e .
    > ```
 
 ---
 
-### ⚡ GPU Acceleration (NVIDIA CUDA Setup)
+### Platforms and GPU support
 
-By default, the standard installation may install a CPU-only version of PyTorch, which is slower for dense semantic embedding and search. If you have an NVIDIA GPU, you can configure the environment to use **CUDA 12.4** for hardware acceleration.
+| Platform | PyTorch build `uv sync` installs | Device used |
+|---|---|---|
+| Linux x86_64 | CUDA 12.4 | NVIDIA GPU if present, otherwise CPU |
+| Windows x64 | CUDA 12.4 | NVIDIA GPU if present, otherwise CPU |
+| macOS on Apple Silicon | PyPI build | Apple GPU (MPS) |
 
-#### Option A: Using `uv` (Recommended)
-If you are using `uv` to manage your environment, do the following:
+Intel Macs and ARM Linux aren't supported: PyTorch 2.6 publishes no Python 3.13 wheels for them.
+The device is picked automatically at startup (`src/feelnima/semantic.py: pick_device`) and shown in the TUI's top bar.
 
-1. Open `pyproject.toml` and ensure `"torch==2.6.0"` is explicitly added to the `dependencies` list:
-   ```toml
-   dependencies = [
-       "nltk==3.9.1",
-       "numpy==2.3.3",
-       "sentence-transformers>=5.6.0",
-       "torch==2.6.0",
-   ]
-   ```
-2. Save the file, then synchronize and reinstall PyTorch:
-   ```bash
-   uv sync --reinstall-package torch
-   ```
-
-#### Option B: Using Standard `pip`
-If you are using the standard Python toolchain, activate your virtual environment and install the CUDA-enabled PyTorch directly:
+Check what PyTorch sees:
 ```bash
-pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+uv run python -c "import torch; print('cuda', torch.cuda.is_available(), '| mps', torch.backends.mps.is_available())"
 ```
 
-#### Verifying CUDA Support
-Check that PyTorch detects your GPU:
-```bash
-uv run python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else '')"
-```
-If configured correctly, it will output `True` followed by your NVIDIA GPU's name.
+For the TUI on Windows, use Windows Terminal; the legacy console host renders colours and box drawing poorly.
 
 ---
 
-## 📦 Core Packages Installed
+## Core Packages Installed
 
 Here are the key dependencies configured in `pyproject.toml` that make this RAG engine function:
 
@@ -139,45 +127,143 @@ Here are the key dependencies configured in `pyproject.toml` that make this RAG 
 | :--- | :--- | :--- |
 | **`nltk`** | `3.9.1` | Provides natural language processing utilities, specifically the `PorterStemmer` for normalization. |
 | **`numpy`** | `2.3.3` | Handles high-performance multi-dimensional array operations, vector operations, and cosine similarity calculations. |
-| **`sentence-transformers`** | `>=5.6.0` | Powers the dense vector search using pre-trained transformer models (specifically `all-MiniLM-L6-v2`). |
+| **`textual`** | `>=8.2` | The terminal UI. |
+| **`sentence-transformers`** | `>=5.6.0` | Powers the dense vector search using pre-trained transformer models (`BAAI/bge-small-en-v1.5` embeddings, `ms-marco-TinyBERT-L2-v2` cross-encoder). |
 
 ---
 
-## 🚀 Usage
+## Usage
 
-Everything runs through one command, `feelnima`, from anywhere inside the repo:
+### Terminal UI
+
+```bash
+uv run feelnima
+```
+
+Indexes and models load in the background behind a splash screen. Type a description, even a vague one, and press
+Enter. Results show *why* each movie ranked: a score bar plus its rank in BM25 (violet) and semantic search (teal).
+The details pane highlights your query terms in the plot.
+
+| Key | Action |
+|---|---|
+| `/` · `Esc` | Focus the search box · the results (shortcuts work from the results) |
+| `m` | Cycle retrieval: hybrid weighted → hybrid RRF → BM25 → semantic |
+| `e` | Cycle LLM query rewrite: off → spelling → rewrite → expand |
+| `r` | Cycle reranker: off → cross-encoder → LLM per movie → LLM batch |
+| `a` | Cycle answer style: off → recommend → summary → with citations → Q&A (streams in) |
+| `c` | Compare view: BM25, semantic and hybrid side by side |
+| `1`–`9` · `y` | Jump to result *n* (handy for `[n]` citations) · copy the selected title |
+
+The status bar shows timings for each stage (rewrite, retrieve, rerank, answer).
+
+![Compare view](docs/tui-compare.svg)
+
+### CLI
+
+Everything is also available as plain commands:
 
 ```bash
 uv run feelnima build                                   # (re)build keyword index + chunk embeddings
 uv run feelnima search "that bear movie where leo gets attacked"
-uv run feelnima search "dreams heist" --mode bm25       # rrf (default) | weighted | bm25 | semantic
+uv run feelnima search "dreams heist" --mode bm25       # weighted (default) | rrf | bm25 | semantic
 uv run feelnima search "scary bear" --rerank cross_encoder
 uv run feelnima ask "funny movies about bears" --style citation   # rag | summarize | citation | question
 ```
 
-Options shared by `search` and `ask`: `--limit`, `-k` (RRF constant), `--alpha` (BM25 weight in weighted mode),
+Options shared by `search` and `ask`: `--limit`, `-k` (RRF constant), `--alpha` (BM25 weight in weighted mode, default 0.2),
 `--enhance spell|rewrite|expand`, `--rerank cross_encoder|individual|batch`, `--judge` (LLM grades each result 0-3).
 
 BM25, semantic and cross-encoder search work offline. `--enhance`, the LLM rerankers, `--judge` and `ask` need
 `GEMINI_API_KEY` in your environment or a `.env` file.
 
-The first run builds `cache/` automatically (about 73k chunk embeddings: quick on a GPU, several minutes on CPU).
+The first run builds `cache/` automatically (about 73k chunk embeddings: quick on a GPU, roughly 45 minutes on CPU).
 
 ---
 
-## 📁 Directory Structure
+## Retrieval Evaluation
+
+```bash
+uv run feelnima eval                    # TREC/MS tip-of-the-tongue benchmark, k=10
+uv run feelnima eval --dataset golden -k 5
+```
+
+**Tip-of-the-tongue benchmark (`data/tot_benchmark.json`, 138 queries).** These are real questions people posted
+while trying to recall a movie ("saw it on VHS in the 90s, a boy and a man hiding in a shed from flying metal balls…"),
+each with exactly one correct answer. They come from the
+[TREC 2023 Tip-of-the-Tongue track](https://trec-tot.github.io/guidelines-2023) (train + dev) and
+[MS-ToT](https://github.com/microsoft/Tip-of-the-Tongue-Known-Item-Retrieval-Dataset-for-Movie-Identification)
+(Arguello et al., CHIIR 2021, CC BY-SA 4.0). Only questions whose answer exists in `movies.json` are kept,
+matched by Wikipedia title, and titles shared by two movies are dropped.
+
+### Tuning: what moved the numbers
+
+Settings were picked on the **90 MS-ToT questions** and checked on the **48 held-out TREC questions**, so the
+gains aren't just fitted to the test set.
+
+| Change (all 138 questions) | R@10 | MRR | nDCG@10 |
+|---|---:|---:|---:|
+| Starting default: RRF, MiniLM embeddings | 0.268 | 0.136 | 0.167 |
+| Best starting method: weighted α=0.5, MiniLM | 0.283 | 0.150 | 0.181 |
+| + `bge-small-en-v1.5` with query instruction, α=0.2 | 0.283 | 0.179 | 0.203 |
+| **+ cross-encoder blended at 30%** (current default for `--rerank cross_encoder`) | **0.290** | **0.190** | **0.214** |
+
+| Experiment | Tuning split (nDCG@10) | Held-out split (nDCG@10) | Kept? |
+|---|---:|---:|---|
+| Semantic alone: MiniLM → bge-small + instruction | 0.086 → 0.125 | 0.066 → 0.165 | Yes, biggest win |
+| Weighted fusion α: 0.5 → 0.2 | 0.179 → 0.189 | 0.185 → 0.202 | Yes |
+| Cross-encoder: replace score → blend 30% | 0.130 → 0.199 | 0.156 → 0.241 | Yes, reranking went from hurting to helping |
+| BM25 k1/b grid, RRF k sweep, splitting queries into sentences | ± noise | ± noise | No, left at defaults |
+
+Overall: **+28% nDCG@10 and +40% MRR** over the starting default. The right movie isn't found much more
+often, but it lands much nearer the top.
+
+<details>
+<summary>Baseline tables before tuning (MiniLM embeddings, CPU latencies)</summary>
+
+| Method (tip-of-the-tongue, k=10) | P@10 | R@10 | MRR | nDCG@10 | p50 ms | p95 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| BM25 | 0.024 | 0.239 | 0.119 | 0.147 | 144 | 319 |
+| Semantic (MiniLM, chunked) | 0.012 | 0.123 | 0.066 | 0.079 | 171 | 241 |
+| Weighted hybrid (α=0.5) | 0.028 | 0.283 | 0.150 | 0.181 | 202 | 364 |
+| RRF (k=60) | 0.027 | 0.268 | 0.136 | 0.167 | 215 | 400 |
+| RRF + cross-encoder (score replaced) | 0.019 | 0.188 | 0.105 | 0.125 | 648 | 1034 |
+
+| Method (golden, 10 short queries, k=5) | P@5 | R@5 | MRR | nDCG@5 | p50 ms | p95 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| BM25 | 0.420 | 0.546 | 0.783 | 0.667 | 4 | 9 |
+| Semantic | 0.320 | 0.464 | 0.758 | 0.551 | 153 | 481 |
+| Weighted hybrid (α=0.5) | 0.420 | 0.532 | 0.883 | 0.681 | 146 | 181 |
+| RRF (k=60) | 0.440 | 0.572 | 0.808 | 0.678 | 145 | 191 |
+| RRF + cross-encoder (score replaced) | 0.360 | 0.486 | 0.950 | 0.649 | 306 | 350 |
+
+</details>
+
+**Notes**
+- On tip-of-the-tongue questions, random guessing finds the movie in the top 10 only 0.2% of the time
+  (10 out of 5,000 movies).
+- The tuning rows were measured with offline sweep scripts that use the same retrieval logic, on CPU.
+  Regenerate the full table with latencies through the shipped code by running `uv run feelnima eval`, ideally on a GPU.
+- The cross-encoder (`ms-marco-TinyBERT-L2-v2`) was trained on short web search queries. Used on its own it
+  misranks these long, rambling questions, but as a 30% blend it adds a useful signal.
+
+---
+
+## Directory Structure
 
 ```text
 rag-search-engine/
 ├── src/feelnima/
 │   ├── engine.py     # Engine + Result: retrieve, fuse (RRF / weighted), rerank, answer, judge
 │   ├── keyword.py    # Tokenizer, inverted index, BM25
-│   ├── semantic.py   # Sentence chunking, MiniLM embeddings, vectorized cosine search
+│   ├── semantic.py   # Sentence chunking, bge-small embeddings, vectorized cosine search
+│   ├── evaluate.py   # P@k, Recall@k, MRR, nDCG@k + latency per method
+│   ├── tui.py        # Textual app (tui.tcss = its stylesheet)
 │   ├── llm.py        # Lazy Gemini client, cached calls, streaming, all prompts
 │   ├── paths.py      # Data / cache paths and loaders
 │   └── cli.py        # `feelnima` command
 ├── tests/test_engine.py
-├── data/             # movies.json, golden_dataset.json, stopwords.txt
+├── data/             # movies.json, tot_benchmark.json, golden_dataset.json, stopwords.txt
+├── docs/             # TUI screenshots
 ├── cache/            # Generated indexes (gitignored)
 └── pyproject.toml
 ```

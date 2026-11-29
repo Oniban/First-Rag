@@ -1,0 +1,120 @@
+Screen {
+    background: $background;
+}
+
+/* ---------- splash ---------- */
+Splash {
+    align: center middle;
+}
+#splash {
+    width: 60;
+    height: auto;
+    padding: 1 2;
+    border: round $primary;
+    background: $surface;
+}
+#logo {
+    width: 100%;
+    content-align: center middle;
+    text-style: bold;
+    color: $primary;
+}
+#tagline {
+    width: 100%;
+    content-align: center middle;
+    color: $text-muted;
+    margin-bottom: 1;
+}
+#splash LoadingIndicator {
+    height: 1;
+    color: $primary;
+}
+#steps {
+    height: auto;
+    margin-top: 1;
+}
+
+/* ---------- main ---------- */
+#topbar {
+    height: 1;
+    padding: 0 1;
+    background: $panel;
+}
+#brand {
+    width: 1fr;
+}
+#sysinfo {
+    width: auto;
+}
+
+#query {
+    margin: 1 1 0 1;
+    border: round $panel-lighten-2;
+    background: $surface;
+}
+#query:focus {
+    border: round $primary;
+}
+#searched-as {
+    height: auto;
+    padding: 0 1;
+}
+
+#controls {
+    height: auto;
+    padding: 0 1;
+}
+.control {
+    width: 1fr;
+    height: auto;
+    padding-right: 1;
+}
+.control-label {
+    color: $text-muted;
+    padding: 0 1;
+}
+.control Select {
+    margin: 0 1;
+}
+
+#views {
+    height: 1fr;
+    margin: 0 1;
+}
+#search-view, #compare-view {
+    height: 1fr;
+}
+
+#results, #detail-scroll, .cmp, #answer-scroll {
+    border: round $panel-lighten-2;
+    border-title-color: $text-muted;
+    border-subtitle-color: $text-muted;
+    background: $surface;
+}
+#results:focus, .cmp:focus, #detail-scroll:focus, #answer-scroll:focus {
+    border: round $primary;
+    border-title-color: $primary;
+}
+#results {
+    width: 3fr;
+}
+#detail-scroll {
+    width: 2fr;
+    padding: 0 1;
+}
+.cmp {
+    width: 1fr;
+}
+
+#answer-scroll {
+    height: 9;
+    margin: 0 1;
+    padding: 0 1;
+    border: round $secondary 50%;
+    border-title-color: $secondary;
+}
+
+#status {
+    height: 1;
+    padding: 0 2;
+}

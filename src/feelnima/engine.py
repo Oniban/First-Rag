@@ -1,4 +1,4 @@
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
@@ -7,13 +7,16 @@ from .keyword import InvertedIndex
 from .paths import load_movies
 from .semantic import SemanticIndex, pick_device
 
-MODES = ("rrf", "weighted", "bm25", "semantic")
+MODES = ("weighted", "rrf", "bm25", "semantic")
 ENHANCERS = tuple(llm.ENHANCE)
 RERANKERS = ("cross_encoder", "individual", "batch")
 STYLES = tuple(llm.ANSWER)
 
 CANDIDATES = 500  # per retriever, before fusion
 RERANK_POOL = 5   # rerankers see limit * RERANK_POOL candidates
+# Tuned on the MS-ToT half of data/tot_benchmark.json, checked on the held-out TREC half
+DEFAULT_ALPHA = 0.2  # BM25 weight in weighted fusion (semantic gets 1 - alpha)
+CE_BLEND = 0.3       # cross-encoder share of the final score; replacing the first-stage score outright hurt
 
 
 @dataclass(slots=True)
@@ -52,10 +55,13 @@ def _to_float(text: str) -> float:
 class Engine:
     """Loads data, indexes and models once. The only object a UI needs."""
 
-    def __init__(self):
+    def __init__(self, progress: Callable[[str], None] = lambda step: None):
+        progress("Loading movies")
         self.movies = load_movies()
         self.docmap = {m["id"]: m for m in self.movies}
+        progress("Loading keyword index")
         self.keyword = InvertedIndex.load_or_build(self.movies)
+        progress("Loading embedding model and chunk vectors")
         self.semantic = SemanticIndex(self.movies)
         self._cross_encoder = None
 
@@ -75,7 +81,8 @@ class Engine:
         out = llm.generate(llm.ENHANCE[method].format(query=query))
         return f"{query} {out}" if method == "expand" else out
 
-    def retrieve(self, query: str, mode: str = "rrf", limit: int = 5, k: int = 60, alpha: float = 0.5) -> list[Result]:
+    def retrieve(self, query: str, mode: str = "weighted", limit: int = 5, k: int = 60,
+                 alpha: float = DEFAULT_ALPHA) -> list[Result]:
         if mode == "bm25":
             return [Result(self.docmap[d], s, bm25_rank=i)
                     for i, (d, s) in enumerate(self.keyword.search(query, limit), 1)]
@@ -105,8 +112,10 @@ class Engine:
     def rerank(self, query: str, results: list[Result], method: str, limit: int) -> list[Result]:
         if method == "cross_encoder":
             pairs = [(query, f"{r.title}: {r.doc['description']}") for r in results]
-            for r, s in zip(results, self.cross_encoder.predict(pairs)):
-                r.score = float(s)
+            ce = normalize([float(s) for s in self.cross_encoder.predict(pairs)])
+            first = normalize([r.score for r in results])
+            for r, c, f in zip(results, ce, first):
+                r.score = CE_BLEND * c + (1 - CE_BLEND) * f
         elif method == "individual":
             prompts = [llm.RERANK_ONE.format(query=query, title=r.title, description=r.doc["description"])
                        for r in results]
@@ -129,7 +138,7 @@ class Engine:
 
     # --- convenience: the whole pipeline ---
 
-    def search(self, query: str, mode: str = "rrf", limit: int = 5, k: int = 60, alpha: float = 0.5,
+    def search(self, query: str, mode: str = "weighted", limit: int = 5, k: int = 60, alpha: float = DEFAULT_ALPHA,
                enhance: str | None = None, rerank: str | None = None) -> tuple[str, list[Result]]:
         """Returns (query actually searched, results)."""
         query = self.enhance(query, enhance)

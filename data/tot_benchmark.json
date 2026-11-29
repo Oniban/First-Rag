@@ -1,0 +1,1247 @@
+{
+ "source": "Queries from TREC 2023 Tip-of-the-Tongue track (train+dev, NIST) and MS-ToT (Arguello et al. 2021, CC BY-SA 4.0), filtered to answers present in movies.json by Wikipedia title.",
+ "test_cases": [
+  {
+   "source": "trec-tot-2023-train",
+   "id": "293",
+   "query": "This was a movie from at least 10 years ago. The lead actor and actress are on a first date and eating at a burger stand or shop of some sort and the guy mentions how hard dates are because the guy worries the whole time about whether he will get a kiss or not. So the female says lets just kiss now and get it out of the way. I dont recall how long ago it was, any of the actors or what else happened in the movie. i think it was a romantic comedy of sorts.",
+   "wikipedia": "Good Will Hunting",
+   "relevant_ids": [
+    2922
+   ]
+  },
+  {
+   "source": "trec-tot-2023-train",
+   "id": "115",
+   "query": "Netflix within three years ago. Colour. English. Cinematography suggests somewhere around the 90s. I saw a movie a while back and I can\u2019t find it again. It was weird and dark, very Tim Burtony. It\u2019s an inn or boardinghouse by the sea. The residents ate crappy food and that\u2019s what kept them ill. They started eating better food and started getting better. There was a bit about a boat at the end of the pier, but I can\u2019t remember. I think that\u2019s how people got off the island that the inn was on?",
+   "wikipedia": "Guest House Paradiso",
+   "relevant_ids": [
+    2108
+   ]
+  },
+  {
+   "source": "trec-tot-2023-train",
+   "id": "1015",
+   "query": "Ok so all i can remember from this movie is\u2026 Its like a group or a family who end up at this strange haunted raggedy looking house an I remember it had alot of cars parked in the front and the family that lives there are a bunch of weirdos. There is one baled old man who walks with a cane and i believe they run an inn or have rooms that the group of people rent. The family looks like a bunch of hillbillies and they taunt the people that rent a room. I believe it is a twisted comedy I know this isnt much help but i just cant remember anything specifically. ALSO it has a well know actor in it.",
+   "wikipedia": "Nothing but Trouble (1991 film)",
+   "relevant_ids": [
+    1528
+   ]
+  },
+  {
+   "source": "trec-tot-2023-train",
+   "id": "588",
+   "query": "Hi I remember a movie it had to be an ifc film i seen about 4 years ago It was a little girl and her father in a big house in the desert or Texas the little girl was in a dirty white dress most of the movie and I think she played in a train car box and her father kept saying he was going scuba diving when he would \u201cshoot heroin\u201d do drugs and I think they had the dead body of her mother or grandmother in the house\u2026..strange film that me and the other person remember watching but can\u2019t figure out what it was.please help!!!",
+   "wikipedia": "Tideland (film)",
+   "relevant_ids": [
+    971
+   ]
+  },
+  {
+   "source": "trec-tot-2023-train",
+   "id": "971",
+   "query": "I\u2019m trying to figure out the ne of aovie I saw, I have no idea where it was made but I feel like it was at lest semi-recent. Anyways what I member is this. This old lady lives in this amazing old mansion, but it\u2019s like in serious disrepair, and she doesn\u2019t seem to notice like she\u2019s living in the past. Anyways she\u2019s raising her niece, and there\u2019s this lil boy who like hangs around because he\u2019s a gardener or something and him and the niece end up falling in love. The niece paints, and the aunt smokes a lot and sheakes the two of the dance together in the ballroom. She warns the boy that the girl will break his heart. And she moves away and he still visits the old lady sometimes\u2026 that\u2019s all I know. I could swear the girl is played by cate blanchet but I don\u2019t see any films in her filmography that seem to match! Please help!!!",
+   "wikipedia": "Great Expectations (1998 film)",
+   "relevant_ids": [
+    4834
+   ]
+  },
+  {
+   "source": "trec-tot-2023-train",
+   "id": "187",
+   "query": "Ok so this was a weird movie I picked out when I was a kid in Blockbuster. It was on VHS and I watched it in the 90s but it could have been made in the late 80s. All I remember is it was either one or two guys kind of stoner like getting stuck in a white maze. I can\u2019t remember if the whole movie is about them getting out of the maze. The parts I remember are there was like an Easter Bunny, a weird grandma, and a grim reaper. My description sounds like I\u2019m getting ready to tell a joke but that\u2019s what I remember about the movie.",
+   "wikipedia": "Bill & Ted's Bogus Journey",
+   "relevant_ids": [
+    95
+   ]
+  },
+  {
+   "source": "trec-tot-2023-train",
+   "id": "408",
+   "query": "This has been bugging the heck out me. It\u2019s a horror movie I believe. It starts out in black and white (more of a grayish tone) at a small restaurant. A girl walks in with a red hoodie on (the hoodie may be the only thing in color, maybe not). Everyone in the restaurant seems to recognize her when she walks in. Her face is badly disfigured. People seem to be uncomfortable with her being in the room while they\u2019re trying to eat their meals. The people in the restaurant also seem to stare at her and whisper about her till a she gets to a point she can\u2019t stand anymore. She stands up and yells something out like \u201cIs this what you want\u201d and takes off her hoodie to show her disfigured face, then the opening credits start to roll. This is how I think the opening starts. I\u2019ve looked through my movie selections for months to try and find it, with no luck. I had a head injury a few years ago so sometimes I don\u2019t put information back together correctly. I hope I can an answer here. Thanks in advance for any help.",
+   "wikipedia": "The Final (film)",
+   "relevant_ids": [
+    4550
+   ]
+  },
+  {
+   "source": "trec-tot-2023-train",
+   "id": "239",
+   "query": "I saw the movie in the early 90s, English language, and in color. I watched it on TV, but I believe it was a feature film. The ending involved a young boy, probably 8-10 years old, walking around a burnt out house. I think there were firefighters walking around in full gear, ignoring the boy. The house was burned enough that it was exposed to the outside. I don\u2019t know if his family was dead or simply gone, but he was apparently left alone after returning from some adventure. I believe the whole movie had a somber, sad tone and may have been a fantasy in line with the Jim Henson movies of that time period (Dark Crystal, Labyrinth, etc). Unfortunately I cannot remember anything else about the plot or characters. Any help is much appreciated. This has been bothering me for at least 15 years.",
+   "wikipedia": "Time Bandits",
+   "relevant_ids": [
+    4714
+   ]
+  },
+  {
+   "source": "trec-tot-2023-train",
+   "id": "278",
+   "query": "Hi everyone! I remember watching this movie at a theater somewhat around 1976-79. Most likely it was in black and white and of a Western genre. The plot is not that different from the well known \u201cCurly Sue\u201d, \u201cAlice in the Cities\u201d or even \u201cTrue Grit\u201d and revolves around a journey of a middle-aged man and a little girl through the Wild West. I remember this man as a corpulent black-bearded cowboy taking care of a girl who was either his daughter or some orphaned child. All I recall is just this one scene: The man and the girl are making pancakes (or tortillas), and the man is showing the girl some sort of a trick \u2013 he throws the pancake up into the air, then catches it, then throws and catches it again. At some point, he throws the pancake and it disappears. Then both man and girl lift their eyes and see that the pancake is stuck to the ceiling. Several years ago, I\u2019ve been told that this film is, perhaps, \u201cThe Paper Moon\u201d by \u201cPeter Bogdanovich\u2026 However, I rewatched it a few years back and never saw such a scene. Any help on identificating this movie is highly appreciated!",
+   "wikipedia": "Shoot Out",
+   "relevant_ids": [
+    1454
+   ]
+  },
+  {
+   "source": "trec-tot-2023-train",
+   "id": "1088",
+   "query": "Hi everyone, I have this dark wizard movie/ adventure to ask for the title. There was this dark wizard who was terrorising a whole small village I think it was. He was trying to get a little boy from them. I think in order to train him in the end. He held them hostages in a building. The main actor/ wizard was an old man with white hair. I can\u2019t remember the actor or the rest of them. Or anything apart from this little plot that I already typed above. I would appreciate it if I had any answers on this one. Thank you in advance.",
+   "wikipedia": "Storm of the Century",
+   "relevant_ids": [
+    3322
+   ]
+  },
+  {
+   "source": "trec-tot-2023-train",
+   "id": "144",
+   "query": "I remember watching this movie in the 90\u2019s. I can remember the movie as being animated with typical cartoon human characters. I remember one of the first scenes as having a boy being chased by a steam locomotive pulling a train of passenger cars. The train chases him across a lake. The boy escapes to his home, then answers a knock at the door only to see that it is the train. He wakes up from the dream, picks up a toy locomotive and mutters, \u201cTrains\u201d. The film was, I believe, a Christmas type film and was a bit on the dark side as far as those films go. Maybe someone else has seen it?",
+   "wikipedia": "Little Nemo: Adventures in Slumberland",
+   "relevant_ids": [
+    4985
+   ]
+  },
+  {
+   "source": "trec-tot-2023-train",
+   "id": "116",
+   "query": "I\u2019m looking for an old black & white movie about a woman that visits a small town where she checks into an Inn. There is a trap door in the floor of her room at the inn. There is a run down old church on the town square. Also, there is an antique shop where the visiting lady borrows an old book. Some of the towns people are evil but the old preacher in the church is not. I think the lady that runs the antiques shop is the daughter of the old preacher. The movie set is very simple but very creepy. The towns people are equally as creepy. I think the evil towns people meet once a year",
+   "wikipedia": "The City of the Dead (film)",
+   "relevant_ids": [
+    3072
+   ]
+  },
+  {
+   "source": "trec-tot-2023-train",
+   "id": "952",
+   "query": "The movie I am looking for is from the 80\u2019s. A women\u2019s two children (son and daughter) are kidnapped by her ex-husband, that she thought was dead, while playing on their swing in the yard (mom is in the shower). She had two children with the ex that he killed and she was accused of the crime. Some people think that she killed the two that are missing now. The ex has them in a large house, that one of the women\u2019s friends have rented to him. She finds the children after her friend gives her a glove that her daughter was wearing the morning she went missing. They fight on a catwalk at the house, at the end of the movie and he falls to his death. In color, set in New England I think.",
+   "wikipedia": "Where Are the Children?",
+   "relevant_ids": [
+    4892
+   ]
+  },
+  {
+   "source": "trec-tot-2023-train",
+   "id": "291",
+   "query": "Please help me figure this out! It\u2019s been driving me crazy for months. It\u2019s a movie I watched within the past 10-15 years. The only part I remember is the main character (a man who was possibly a writer) was trying to hide his thoughts or memories from a bad guy in a fictional library (?) inside his mind? I remember him running around a circular room pushing files that were his thoughts or memories and trying to lock doors before the bad guy could in to his subconscious. It seems like there was a woman there helping him. That\u2019s all I can remember! I know it\u2019s very vague and I could be a little off on some of the story line, but I\u2019m hoping someone remembers! Thanks!",
+   "wikipedia": "Dreamcatcher (2003 film)",
+   "relevant_ids": [
+    1274
+   ]
+  },
+  {
+   "source": "trec-tot-2023-train",
+   "id": "795",
+   "query": "I watched this movie a long time ago, when I was a kid (it was far from a kid\u2019s movie) around 2007, so details may be partially incorrect. The movie was likely created around this time. I don\u2019t recall the exact premise, the woman seemed to be a former human test subject on the run. I recall a scene where the main character is having a nightmare. In the dream, the woman is curled up inside a blue bubble-shaped container filled with water or other clear liquid. She is unconscious, eyes closed with an oxygen mask on her face. Black tubes/wires surround the bubble. A scientist in a white lab coat is walking around the bubble, examining her.",
+   "wikipedia": "Resident Evil: Extinction",
+   "relevant_ids": [
+    4851
+   ]
+  },
+  {
+   "source": "trec-tot-2023-train",
+   "id": "657",
+   "query": "I was born in 81 and I saw this film as a kid as a video rental. It had a modern family but they went on some sort of magical adventure. I remember several key things that would identify it. There was a focus on a mailbox or something in the mailbox that caused magical things. There was a desert with bones in it. There was a glass wall, like an invisible wall. I\u2019ve already done a lot of web searches, it\u2019s probably not an obvious or common movie.",
+   "wikipedia": "Time Bandits",
+   "relevant_ids": [
+    4714
+   ]
+  },
+  {
+   "source": "trec-tot-2023-train",
+   "id": "109",
+   "query": "This is an old movie. As far as I remember, the plot was the following: Some guys stole/found a truck from a military convoy that turns out it had an alien inside. The alien was done by a guy in a bright green suit, kind of silly looking. They decided to kill the alien, by cutting him in parts and burning them in the crematorium. I think, when they cut his hand and other limbs they noticed they remained moving, so it couldn\u2019t be killed. They burnt the body. After which, the smoke from the fire went in the atmosphere, turned into a cloud and rained down over the cemetery. Which of course lead to infecting the dead bodies and they becoming zombies. I think the movie ended as the government nuked the town. Saw this movie a few years back, it looked like 50s \u2013 60s movie. It was in color. I watched it on the MGM channel, so I suspect it is MGM movie. The movie was in English language.",
+   "wikipedia": "The Return of the Living Dead",
+   "relevant_ids": [
+    1853
+   ]
+  },
+  {
+   "source": "trec-tot-2023-train",
+   "id": "259",
+   "query": "i remember this film quite well, just not the title. its about a group of high school students who are constantly bullied. at one point the bullies corner 2 guys in the bathroom and break one of their cameras. so they all retaliate by throwing a party, in disguise, and knocking them all out with chemicals in the punch. they all wake up chained up. the main characters are in disguise. the main one has a trench coat and gas mask, a girl has a butterfly mask. and a black kid has a clown suit. at one point the black kid wants to opt out so gas mask guy stabs him and he dies. the way they torture their victims include: making a fat guy chop off a girl\u2019s fingers, using a nail shooter thing (like in no country for old men) on a guy\u2019s leg and face, and putting a slowly working acid on a girl\u2019s face. eventually one of them escapes (a black jock i think) and tries to get help. the cop he finds gets killed and there is a quad chase. when they are found by the cops they kill themselves. the girl they put acid on is seen in a coffee shop, scarred, in the intro and conclusion of the film. her scenes are in black and white. thanks in advance",
+   "wikipedia": "The Final (film)",
+   "relevant_ids": [
+    4550
+   ]
+  },
+  {
+   "source": "trec-tot-2023-train",
+   "id": "595",
+   "query": "Ok. My dad had this movie when I was a kid in the 80\u2019s. It\u2019s set in the future (like the 2000s) It\u2019s also really colorful, live action. There is this family that I believe lives under ground. I remember weird food comes through hoses or pipes. The food is either slimy or colorful and I think the family may be mutated. I think the name is like the weird something or the freaky something. But I haven\u2019t seen it since the late 80\u2019s early 90\u2019s.",
+   "wikipedia": "Meet the Hollowheads",
+   "relevant_ids": [
+    4451
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "1099",
+   "query": "All I remember about this movie is the music video that I used to watch in the early 80s. The movie was either from the late 70s or the early 80s. It was a wild comedy. I\u2019m not sure about the plot but judging from the scenes in the music video, it was people in a town and they were affectd by either a drug or some sort of magic that made them go crazy. There was a rock band or a concert or sthg. The lyrics were something like \u201cit\u2019s a crazy world\u201d In the video there are a lot of people doing crazy stuff, and ther is a guy kicking a (fake) dog over a balcony. It ends in a crescendo and the music is very cheerful",
+   "wikipedia": "Get Crazy",
+   "relevant_ids": [
+    4333
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "714",
+   "query": "I dont remember most of this scene in this movie. I watch this movie about 2004-2005. the movie is about 3 men whose lost their money and they were suspecting a group of women. So, in order to investigate the women, they disguise themselve as woman and make excuse to live with the women. The scene that remember the most is where a man taking bath at night and suddenly a woman joined him. But the girl didnt realizes that the man is a man caused she didnt wear her glasses. And in the movie, the men fall in love with the group of women they live with. [SUBMITTED A FEW MINUTES LATER:\u2013ed.] I watch this movie in 2004-2006, There were 3 men(if im not mistaken). They lost their money and they suspecting a group of ladies. Hence they disguise as ladies in order to investigate them. I dont realy remember all the scene. But there is a scene when the man take bath and suddenly a lady enter the bathroom and take bath together. The lady is not wearing her glass so she didnt find out that she was taking bath with the man. Then somewhere in the movie the men fall in love the ladies",
+   "wikipedia": "Sorority Boys",
+   "relevant_ids": [
+    3345
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "681",
+   "query": "I\u2019m not sure if it was a movie or t.v. show. It had anatomically correct female robots that were music players. Teenage boys were getting their privates mutilated because they tried to have sex with these inanimate machines. I would have seen this within the last five years. That is not the entire premise of the movie/show just the part that I can remember.",
+   "wikipedia": "Movie 43",
+   "relevant_ids": [
+    4482
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "832",
+   "query": "All I remember of this film is that there is a kid in a house holding a bow and arrow and facing his father. Father tells him to put the bow down but the kid shoots him in the belly with the arrow and kills him. Any ideas?",
+   "wikipedia": "Mikey (film)",
+   "relevant_ids": [
+    3018
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "345",
+   "query": "I hope someone here can help me! it\u2019s a movie that i saw around 6 ago on tv (not sure). its a movie about a group people (5) that Break Into a house ans accidentally kill a woman, they had weird white masks. in the end of the movie one of the mans is in hospital bed . I remember that the movie had a bad ending. The hole movie wasn\u2019t really happy. The jumping between scenes was also very strange. Rooms with to mush color and conversations about thing that didn\u2019t fit in the movie. I saw the movie when I was 12 or something, so its also possible that i just didn\u2019t understand the context of the hole movie. It was a very long movie 3+hour including commercial breaks. I hope someone here can help ?",
+   "wikipedia": "A Clockwork Orange (film)",
+   "relevant_ids": [
+    4207
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "252",
+   "query": "A movie about a young girl being kidnapped and forced to dance in a club, but everytime she dances she imagines she\u2019s in a different world to escape real life. This movie I saw approximately 3 years ago(2012) It was an English, color movie that described the life of a younger girl who taken from her home as a young girl. When she is older, she is forced to dance in a gentleman\u2019s club. When she is chosen to do private dances, she closes her eyes and imagines a separate world. These worlds are always exciting and actiony, and always have a goal that relates back to a larger plan for her and the other dancers to escape the club. Some of the worlds range from a snowy mountain-top where she is fighting ninjas and samurai, to worlds where it is war-torn and in flames. In the end, only one of the girls escapes(She is not the main character described above). As she boards a bus, the driver(Who appears in every world the Main Character thinks up) welcomes her and we hear a voice-over that says something like \u201cSometimes you find out that you are not the main character of your own story. You are simply a supporting character in another\u2019s.\u201d",
+   "wikipedia": "Sucker Punch (2011 film)",
+   "relevant_ids": [
+    3840
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "902",
+   "query": "All I remember about the movie was that what seemed like the last people alive on Earth were living in a junkyard fighting over who got the broken TV and other things \u2013 it seemed like the cast were British or Australian.",
+   "wikipedia": "The Bed Sitting Room (film)",
+   "relevant_ids": [
+    2192
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "153",
+   "query": "Hear me out on this one, but I am pretty sure this was a real movie: Martial arts movie where the human is fighting aliens. Obviously not a fair fight, so there was a way that they adjusted their strengths so even the whole thing. I think there were big puppets for some of the aliens. I had to have seen this movie in the mid-90s, if in fact it is real.",
+   "wikipedia": "Arena (1989 film)",
+   "relevant_ids": [
+    849
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "281",
+   "query": "I re-call a scene in a film where there is a desolate road with a Badger sniffing around the tarmac and a car speeds toward it on a curve. The car runs over the badger and comes to a halt. A woman gets out and stares into the horizon, where there is a city or town with smoke plumes and the sound of gunfire and explosions akin to military weapons. She shows no concern for the dead badger, staring vacantly into the distance. It was in colour, maybe european. Anyone know the film`s name?",
+   "wikipedia": "Black Moon (1975 film)",
+   "relevant_ids": [
+    626
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "270",
+   "query": "Ok. I remember this movie that I think I watched on Netflix maybe about 5 years ago. I\u2019m not sure that\u2019s when the movie came out. All I remember about it is there was this really odd twist where some kids were tricked into a couple\u2019s house and then the couple was going to force them into making a child pornography movie, but some lady came and saved them.",
+   "wikipedia": "Running Scared (2006 film)",
+   "relevant_ids": [
+    1040
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "482",
+   "query": "Hi, I saw a movie, probably 2 years ago, about a group of friends who end up in a small village. In this village live a few older residents who wear masks of animals during the whole movie (at least, I think it were masks), a pig\u2019s head is one of the images that I remember clearly. The group of friends are being haunted the entire movie, trying to not get killed by the older residents most of the time. The last thing I know is that the movie ends with the original citizens betting over wich \u201dfriend\u201d will be able to run the longest time over a grassfield that leads them out of the city. At last, I want to apologize for the poor grammar and vocabulary of this post, I\u2019m not really used to speak English\u2026 Anyone know what I\u2019m taking about? Please help me ?",
+   "wikipedia": "Inbred (film)",
+   "relevant_ids": [
+    51
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "622",
+   "query": "I have been trying to figure this one out forever and just can\u2019t! I don\u2019t have a lot of information to put forth so I apologize. I watched it when I was around 15 I think so I saw it around 12 years ago. I don\u2019t think it was playing on regular TV because I don\u2019t remember commercial interruptions, I may have seen it on HBO but once again I\u2019m not sure. I\u2019m pretty sure it hails from the 80\u2019s but I\u2019m not 100% positive. All I can remember is this: The movie was set in a futuristic society. There is one scene where \u201cthe mother\u201d in the movie is scolding her teenage daughter for overuse of a product they call jelly. It\u2019s something that is used for cosmetic reasons. The only other scene I remember is of the son I think \u2013 he has a black eye and uses a machine that removes it possibly by some sort of sucking mechanism. That\u2019s all I\u2019ve got. I\u2019ve tried many times looking for it on Google using those two scenes I described but have obviously not been successful. I\u2019ve gone through countless lists like \u201c50 weird SciFi movies from the 80\u2019s\u201d and still nothing. I hope this clicks for someone out there so I can finally rewatch this movie! Thank you.",
+   "wikipedia": "Meet the Hollowheads",
+   "relevant_ids": [
+    4451
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "693",
+   "query": "Hello hive mind, Can anyone help me remember the name of a deeply low budget indie/arthouse/weirdo film from the \u201990s that was \u2013 i think? \u2013 filmed on low res video in black and white (ie, not pixelvision but maybe one step up) and was basically about some weird kind of slug-like creature being born and maybe crawling up the side of a mountain. No dialog, just a weird kind of droning soundtrack and a lot of grainy b&w squirming. It probably had some heavy religious symbolism. I remember renting it on VHS in the mid-\u201990s and for some reason I associate it with the time around which I would\u2019ve seen the first Tetsuo: Iron Man film. The title, if I recall correctly, was one word \u2013 either XXX or The XXX \u2013 and I want to say it started with the letter \u201cI.\u201d I could be totally making that up though. Please help.",
+   "wikipedia": "Begotten (film)",
+   "relevant_ids": [
+    4775
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "993",
+   "query": "The color movie that I believe I saw in the 90s. . The movie was probably made around that time of the nineties as well. I saw it on television. Some friends were traveling from Canada to Louisiana I believe. I believe they were traveling to Louisiana to pick up a friend\u2019s body for a funeral. The movie takes place in Canada with the main character who claims to be Satan, would find some bum on the street and offer him $5 for his signature as sale of his soul. There were some good laughs as he was the leader of his terrible neighborhood band. He also had interest in the friends corpse , as he believed it belongs to him because he had purchased the soul for $5. He had a bunch of pictures of the souls he had purchased pinned up on his wall. It was not a horror movie at all I guess you would call it dark humor. It may very well have been a Canadian movie I don\u2019t know.",
+   "wikipedia": "Highway 61 (film)",
+   "relevant_ids": [
+    4273
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "391",
+   "query": "It was an old black and white movie I saw many years ago, there was a lady who worked in an office I believe she got fired for going out with a fellow worker, which was a company policy. I think the guy was a poor Spanish, they had gone to his cousins farm or vineyard. Their boss saw them together on the way there. Now I believe this is the same movie, she has a friend who is a secretary to a guy writing a book? I believe he was kind of rich. Both Of the girls want to get married, but the writer doesn\u2019t see that his secretary is in love with him. One of the girls gets frustrated and is ready to leave town, but the other one comes up with a plot to keep her, and get her married. At the end of the movie the secretary is going to marry the writer guy and the other girl gets a guy too. That\u2019s all I can remember , thanks",
+   "wikipedia": "Three Coins in the Fountain (film)",
+   "relevant_ids": [
+    712
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "786",
+   "query": "ok, this movie is about a group of young people (3 girls and 1 boy) (the boy lead the camera), in vacation they go to a house in the forest, in the way to that house, a van is chasing them in the road, later the van show in the place they eating. they arrive to the house, but a days after, knock the door and leave a vhs with a film: one person enter the house and shoot while the group is sleeping, after that cut light, and the people of the van, get in the house I think that they never appear again. I saw a years ago In English Was a movie In color",
+   "wikipedia": "Evil Things",
+   "relevant_ids": [
+    3258
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "770",
+   "query": "I saw this movie probably 25 years ago or so, and it was old then. Although I seem to remember it being a Twilight Zone movie, I have started second guessing myself as I can\u2019t find any record of it\u2026 I remember it as a full length movie with the Twilight Zone theme, but older than most Twilight Zone episodes. It was a black and white movie, and the main character (man) was a guest at a manor house or castle I think. He went out to a beach (lake or sea?), where suddenly a woman emerges from the the deep water and walks up on the beach. I don\u2019t remember much else apart from there being a portrait of the woman inside the manor house, and that at the end it turns out the woman has been dead for a long time, and she ages very quickly in front of the man, her skin and muscles start melting away and she turns into a skeleton (and dust?). Ringing a bell, anyone? I would love to see it again!",
+   "wikipedia": "The Terror (1963 film)",
+   "relevant_ids": [
+    4055
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "959",
+   "query": "Hi, I only saw the very beginning of this movie (first ten minutes) back in 2013 on YouTube. It was one of those cheap (possibly american italian) exploitation horrors made in late 60s-70s. It all took place in some kind of town/countryside and it was about two guys who were sent to kill the infected/brainwashed citizens. It started with a scene where guy no.1 talked to guy no.2 over the phone. Guy no.2 was standing inside a phone booth and then one of the citizens attacked him. Citizens wore blue jumpsuits and acted violently for whatever reason. I don\u2019t know if it had to do something with some \u201calien mind-control\u201d or an infection but I\u2019m pretty sure it wasn\u2019t a zombie movie. It was extra gory too. There was a scene where one of the guys sticked a machine gun through citizen\u2019s chest and then started to shoot the other infected/brainwashed people. I\u2019d be really surprised if anyone can find this\u2026",
+   "wikipedia": "Bad Taste",
+   "relevant_ids": [
+    4167
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "905",
+   "query": "I cant stop thinking about this movie. I watched it on netflix in about 2010 or 2011 but i cant remember the title. It was from the 80s or 90s or possibly the 70s and all i can remember is there was a man who wore white face powder and he kidnapped a girl and kept her in this cage like thing in his room or another room in his house. Her dad or boyfriend found her and the guy who kidnapped her went to prison but he got out sometime at the end of the movie. Please help!!",
+   "wikipedia": "Strangeland (film)",
+   "relevant_ids": [
+    1696
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "309",
+   "query": "I saw it in the early 90s. I remember a scene where a man was hiding in a closet with white doors with air gaps. When the man stepped out of the closet, he had his pointing finger made out of metal with a hole. This metal finger was a gun. Another scene from this movie is where some kind of ship is being shrinked (by 1000 times) and entered some pink/orange tunnels (maybe a human body..).",
+   "wikipedia": "Innerspace",
+   "relevant_ids": [
+    1595
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "458",
+   "query": "So the detail I have for this movie is limited, so I apologise. Also it\u2019s a little all over the place. I remember the climax of the movie being like two grown men (possibly a Dad and a teacher \u2013 or they could\u2019ve been next door neighbours) fighting in a school gym at night, and they end up on some kind of rock face/waterfall and someone falls, but no one dies! The following scene shows the family leaving the neighbourhood and the teacher/neighbour covered in plaster casts. I saw this movie on Sky Movies in the early 00s, I think I remember it being shown a lot. It was probably made in the late 90s. It was an American family movie. I\u2019m pretty sure it started with the family moving into the neighbourhood with a pretty full car. And if I remember rightly, the Dad was quite a weighty/hefty dude. Sorry I haven\u2019t included much detail but this is all I can remember! Hopefully the fight scene will ring some bells with somebody. Thanks!",
+   "wikipedia": "Big Bully (film)",
+   "relevant_ids": [
+    2742
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "1068",
+   "query": "I was a kid when I saw this on TV in the 70s so my memory of it is sketchy. It scared the crap out of me. It had something to do with the mystery of the Bermuda Triangle. There are people on a boat where one by one they die after they rescue someone from the ocean. I think that rescued person is a evil entity that ends up taking over the body of each dead person like a meat suit to continue killing people. There\u2019s a scene where a dead person seems to be levitating in the air, but as the camera pans, you can see that the body is actually speared by a swordfish that is mounted on the wall of the boat. Some how they are able to call the Coast Guard and get rescued. Except the bad person (who made it onto the helicopter) managed to cause the chopper to go down killing everyone. You see the dead bodies floating in the water \u2026 camera zooms to one of the dead Guardsman with his face in the water. But then he lifts his head and gives a evil grin showing he\u2019s alive. So basically the evil that has been haunting the Bermuda Triangle continues on in the one entity that moves from one dead body to another.",
+   "wikipedia": "Satan's Triangle",
+   "relevant_ids": [
+    179
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "552",
+   "query": "The main character is a girl with black hair and she is just coming home from the asylum. She lives with her dad, her sister, and her dad\u2019s creepy new gf. Their mom died or something and the whole time you think it\u2019s the dads mistress who killed her. Then I remember at the end the girl is running around rampantly and she finally finds herself in front of a mirror with a knife in her hand and blood all over her and realizes that she was the antagonist the whole time and then it ends. SUCH A GOOD ENDING OMG. X/",
+   "wikipedia": "The Uninvited (2009 film)",
+   "relevant_ids": [
+    2725
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "568",
+   "query": "I saw this movie back in the 80\u2019s. The only scene I remember is there are hikers going up an icy mountain and one slips and knocks his head off the ice. I don\u2019t know how he doesn\u2019t notice this but below the blood stain is Dracula buried in plain sight. I think he feeds off the blood and re-awakens. I would like to know the name and year-if possible-of this film.",
+   "wikipedia": "Dracula Has Risen from the Grave",
+   "relevant_ids": [
+    529
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "735",
+   "query": "Okay, I don\u2019t remember how this movie starts off but I remember the main events that happened. It is a movie and I\u2019m pretty sure I seen it in around 2010-2013 but I\u2019m not sure. So pretty much this is a love story of complications between this married couple, the husband is the one messing up and the wife is the one who keeps putting up with it. He has an addiction to porn, the wife finds out and I think it really upset her. So the husband goes to his dad for advice, to figure how to fight for someone who doesn\u2019t love you anymore. The dad and mom are very Christian. The dad gives his son the idea of a book of I think 100 things to try and by the end of the book, he should win his wife\u2019s love back. (That\u2019s not an accurate count.) well he does it, surprises her with flowers, I think some breakfast and tries to take her out to dinner. By the end of the movie, he wins his wife and conquers his problem. At the end of the movie his father tells him that him and his mom had gone through the same thing, one lost love for the other and the other fought for the love back. The plot twist was that, even though the father was giving his son the advice he needed as if he had done the same thing, he actually tells his son that [he] had been the one to lose love for his mother and his mother was the one who had fought to get it back. Then the son goes back into his house where his mother and wife were, crying and apologized and hugged his mom. I believe it was because he had been avoiding her and didn\u2019t want anything to do with her assuming that she had put his through what he had gone. But that might not be correct. I hope that\u2019s enough to the answer of the title of this movie, I remember it and I\u2019ve been trying 1 year to find it and figure it out but I can\u2019t. If you know it or have any possible ideas that will lead me to it, let me know please. Thank you in advanced!",
+   "wikipedia": "Fireproof (film)",
+   "relevant_ids": [
+    3430
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "303",
+   "query": "The movie starts like this, a man(say Alex, not exact name though) invents a machine that is used to into a criminally accused man\u2019s mind and see his memories if he has really committed the crime or not. So one day, he goes into a man\u2019s mind but this time the machine fails and Alex remains trapped in man\u2019s mind virtually where he can travel any part of man\u2019s memory remaining in coma physically. He notices a glitch that if the man remembers a memory and Alex also stays in same memory then Alex can interacts with him. By this he asks man to help him and fixes the machine and finally proves that man is innocents and gets out of his mind",
+   "wikipedia": "Extracted",
+   "relevant_ids": [
+    2918
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "637",
+   "query": "Okay\u2026 I have a really weird movie memory! This was definitely a Rated R or NR movie as there were lots of relations going on\u2026 Beware!! I watched this movie on the IFC channel (cable) in 2007 or 2008. It was in color and in English. One memory \u2013 an opening scene shows a guy in the shower pleasuring himself and his mom interrupts him by knocking on the door\u2026 Another memory\u2026 a brother and a sister both having relations with their partners in different cars, and the brother is screaming \u201cmommy\u201d while the sister is screaming \u201cdaddy\u201d\u2026 yes I know this sounds weird, believe me! Aren\u2019t all IFC movies weird?! And yet another memory involving weird relations\u2026 a young girl with an older guy who is making out with her armpit\u2026 And finally, the last memory I have and the most important one I think, is that in the ending scene, someone turns into a giant lizard or some kind of alien and climbs out the window\u2026 or something!",
+   "wikipedia": "Nowhere (film)",
+   "relevant_ids": [
+    4432
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "563",
+   "query": "I saw this on TV at my grandparents\u2019 house likely sometime around 2005-2006. It was in color, and the scene I most vividly remember is one where a little girl is struggling to climb out of a small hole in the ground filled with water. She\u2019s blonde and I believe she was wearing some kind of red clothing. The setting of all this looked like a parking garage, but it may have had some more abstract scenery as well. A couple finds the girl in the pool, and they rush to her aid. But as they\u2019re pulling her out, a pair of green hands grabs onto the back of her clothes and tries to pull her back in. That\u2019s all I can remember, but I hope it\u2019s enough.",
+   "wikipedia": "Poltergeist III",
+   "relevant_ids": [
+    3544
+   ]
+  },
+  {
+   "source": "trec-tot-2023-dev",
+   "id": "834",
+   "query": "I remember a movie this is what I can remember though: American movie, between 2007-20012 i watched it, It was in english coloured movie Action movie Father and Daughter Father finds out job is fake, He helps preventing deposit box robberies and they were just using him to break into a deposit box There is one scene he is in a car with a man and his daughter, he tells his daughter to fasten her seat belt and then crashes the car of a main road",
+   "wikipedia": "Erased (2012 film)",
+   "relevant_ids": [
+    2873
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "425",
+   "query": "I just re,ember this one specific scene in a 1980\u2019s action movie that starred a actor who does action moves (can\u2019t remember who it was). The scene has these bad guys chasing them in a small town. They break into a gun store or military surplus store and steal guns and stuff. One of the guy get a LAW (light anti-tank weapon) and shots it into one of the businesses on the street. He then yells \u201cI LIKE IT!!!\u201d Then they take off to do more damage.",
+   "wikipedia": "RoboCop",
+   "relevant_ids": [
+    1841
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "379",
+   "query": "Seems like this might have been an afterdark horrorfest or similar\u2026 main scene I remember is a woman waking up hanging in a barn, her friend is hanging next to her, the \u201cfarmer\u201d comes in a sharpens a knife and places a mask over the friends head and a bucket underneath I think he ends up killing the friend\u2026 later the woman gets away, but it turns out because the monster wasnt fed it comes out of the cellar and starts killing everyone\u2026 sorry I cant remember more\u2026 posted once before but went unanswered plz help me figure this one out\u2026 THANX",
+   "wikipedia": "Rites of Spring (film)",
+   "relevant_ids": [
+    904
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "553",
+   "query": "The movie was in the 90\u2019s maybe late 80\u2019s. There were two kids swinging at their home while their mom was inside. A man pulled up. I think he may have been driving a station wagon. He took the two children. One of the kids mittens fell off and stayed stuck in the swing. The mother looked out and noticed them missing. When she went out all that was there was a glove/mitten in the chain of the swing. I am thinking the man that took them was bald on top but had gray hair on the sides with a full gray beard. I have been looking for title to this movie for yeara. Please help it is driving me nuts!",
+   "wikipedia": "Where Are the Children?",
+   "relevant_ids": [
+    4892
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "1089",
+   "query": "Caught on late afternoon tv in Greater New York/tri-state area in late \u201960\u2019s or very early \u201970\u2019s. All I remember is a dark scaly monster, the size of a large human, walking down a day-lit street with a bloody human head in its claw, palming it like a basketball. I was less than 12 years old; haven\u2019t seen it since. Can\u2019t speak to colors; only had black & white tv! Not much to go on, I know, but if anyone can help, please do!",
+   "wikipedia": "The Monster of Piedras Blancas",
+   "relevant_ids": [
+    2894
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "501",
+   "query": "Could have been a made-for-TV movie about a family\u2019s struggle to survive after an atomic explosion. The youngest child dies after awhile from radiation. One scene, the mother runs back into their house to frantically search for the child\u2019s favorite doll. The family finally leaves the area and at the end they find others who have come together to survive.",
+   "wikipedia": "Testament (1983 film)",
+   "relevant_ids": [
+    534
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "349",
+   "query": "All I can recall is a large weird gnarled tree/plant that was inside a living room and not much else unfortunately (it may have been an anthology but . It was on British TV during the 80\u2019s and I have not seen it since\u2026\u2026",
+   "wikipedia": "Tales That Witness Madness",
+   "relevant_ids": [
+    1286
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "339",
+   "query": "I got another one for you guys\u2026this one comes from my Aunt. She said she saw it some time in the 80\u2019s, most likely mid-80\u2019s It was in Color, and in English. The film was about a group of college kids who go out to this island to stay with a friend. One by one they all start dying\u2026well, she said she thinks they\u2019re all murdered, but she remembers one of them falling off a boat and getting killed by the propellers. She also remembers one of them being found dead in a well and she said it was a scary scene because someone goes down in the well to get the body and almost gets stuck. She doesn\u2019t remember the ending very well, but said she thinks one of the friends is orchestrating all the killings.",
+   "wikipedia": "April Fool's Day (1986 film)",
+   "relevant_ids": [
+    757
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "1040",
+   "query": "Here\u2019s the things that I remember: as kids me and my cousin found a random horror video and we became obsessed and watched it several times. The teens in the movie decide to host a horror movie fest in a theater. The number one thing I remember about this movie is there was smell-o-vidion while they were watching the movies and I believe it may have been 3d as well. The teens I believe we\u2019re in costumes and the majority died in the end.",
+   "wikipedia": "Popcorn (1991 film)",
+   "relevant_ids": [
+    466
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "217",
+   "query": "I remember a scene from a movie, but it has been years and I fear my memory may be playing tricks on me because I can\u2019t seem to find this movie. What I remember is 80s or 90s style sci-fi. Not scary, a bit weird. There is group of kids/teens with people from the other world. One was dwarf-like. I recall towards the end of the movie, they are in an electronics store and there is a battle, maybe some lightning. They have a gold cylinder, about 2 feet long and 6 inches in diameter that when activated has spinning multi-color lights and plays a melody I can\u2019t get out of my mind. I think it may be for traveling. That\u2019s all I can remember, not much, but would love some help figuring this out if you have any ideas.",
+   "wikipedia": "Masters of the Universe",
+   "relevant_ids": [
+    2412
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "1053",
+   "query": "Hello everyone. I remember this scene, a girl was chased by some toys (probably dolls, carts, etc) and things (like chairs, wardrobes, tables, I don\u2019t know). I remember that, this girl went up the stairs and locked herself in a room. The lively things began to break the door, and she, frightened, threw herself out the window. That\u2019s the only memory I have of that movie. It\u2019s from the 2000s (or older), and it was color. I thank you very much if you helped me find the name of the film.",
+   "wikipedia": "Alice (1988 film)",
+   "relevant_ids": [
+    1033
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "624",
+   "query": "A film I must have seen about thirty years ago now? I know I was little at any rate. All I remember with any clarity is it was about a little boy who made friends with an alien. The only other thing that comes to mind is that the alien might of had glowing fingers",
+   "wikipedia": "E.T. the Extra-Terrestrial",
+   "relevant_ids": [
+    2615
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "825",
+   "query": "Hi, its been years im looking for this movie. I saw it like in 2006 maybe, when i was 7. I saw it various times in tv (i think in iSat, or something like that), It looked like a 2000 movie, it wasnt too old. It looked like an action movie and has this blue or green cold color palet. What i remember is a woman that found a mirror in an alley or backstreet, she gets through that and enter to this world that look like a big big kinda abandoned city. I think she meets up with a men that wears a rabbit head, that knew that everyone was looking for her and that she was in danger, so he helped her. I remember an scene where they were like walking by a giant building like in the corner because there was a big void or something, it was huge and they were filmmed like from an up view In a part of the movie they both meet this weird pot druggy guy that has like a place with a lot of plants or something along that lines? This guy i think give them something. Then the next thing i remember is this girl and the rabbit man running from something, and they get into a train and the rabbit man was hurted ? and something wanted to kill them but the rabbit man sacrificed himself to save \u201dAlice\u201d (she had another name, but everyone called her Alice) OH! and another thing that i remember was this weird human chess game, with powerfull people that controlled the people on the chessboard with electrodes in their heads, and this \u201dAlice\u201d whats to liberate them but she get in trouble. Sorry if my english is not that good, my main languaje is spanish ? Thank you in andvance!",
+   "wikipedia": "Alice (miniseries)",
+   "relevant_ids": [
+    1033
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "1080",
+   "query": "The movie, from what I remember; is about a male ghost dressed in Victorian era garments(full ruffled collar and embroidered suit) haunting his former mansion and still grief stricken about the loss of his wife from his former life. The only scene I remember is; in order to get the ghost to show himself a man sets up a projector and projects an image of the ghosts\u2019 wife. The ghost then appears and is mesmerized by the hologram like projection. The projection then stops and the ghost then becomes angered, yelling at the man to: \u201cbring her back!\u201d The man with the projection equipment then begins to collapse and appears to have a heart attack. The only other thing about this movie I remember is the ghost seems to bond with young girl who is in the mansion for some reason. I remember watching this movie a couple of times on television in the mid 90\u2019s. I\u2019m not sure if it was a made for t.v. movie; but from the production quality I would assume it is from the 1980\u2019s. If anyone knows the title and can help me out I would be most appreciative. I would love to watch this movie again and see if it is as good as I recall.",
+   "wikipedia": "The Canterville Ghost (1986 film)",
+   "relevant_ids": [
+    886
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "1081",
+   "query": "I saw it around 2000s, it is a movie in color. There was these prisoner working outside maybe, digging something and the sheriff decided to kill them. and cover them in cement. They came back from the dead to kill the sheriff and also one of the prisoners son was in danger maybe.",
+   "wikipedia": "Route 666 (film)",
+   "relevant_ids": [
+    2673
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "1049",
+   "query": "I saw this movie in the early 90\u2019s on tv. I think the setting was in Australia. The movie started in a single room school house in the outback when some thugs came and took them and led them to find something. It goes through their adventure of the school children of varying ages and their female teacher taking care of each other, surviving, aluding their captors and overcoming them. I remember the final scene back in the school house with a body part in a glass container. I loved the survival aspect of it and how they worked together. I wish I could see it again.",
+   "wikipedia": "Fortress (1985 film)",
+   "relevant_ids": [
+    967
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "1054",
+   "query": "I saw part of this film that my friend hired about 10 years ago and never got a chance to see the title. It was in full-color, English-speaking film. Mellow and a bit tragic in genre \u2013 probably rated M. The main character was quiet, young guy (roughly 20) who was bald and very pale. There was something slightly supernatural about him. Evident in a scene where he\u2019s tagging along on a hunting trip. He strongly disapproves of the activity because of the killing and after seeing a deer be shot, but not fatally, he transfers the panicked feeling from the deer to the shooter by putting his hands on them both. The film ends with him (spoiler alert) running across field under a thunder storm and being struck by lighting. Any help recalling this would be cool. Thanks in advance.",
+   "wikipedia": "Powder (film)",
+   "relevant_ids": [
+    4422
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "362",
+   "query": "I remember seeing a move trailer several years ago, but I can\u2019t remember exactly when it was playing. The trailer (I THINK, because all this info is from memory) was a man talking over a speaker to someone who appeared to be in some sort of puzzle game/maze/weird environment with strange colors and a very bizarre esthetic. I remember seeing a lot of bright colors and a guy with white hair-keep in mind this was a while ago and my memory of it isnt complete) I believe it was a foreign film but if I remember correctly, they were playing the trailer at some major american movie theaters. It very much reminded me of A Clockwork Orange/Dark side of the moon type visual experience. I think it was within the last 10 years but I could be wrong. I have been trying to think of the name, which is possibly just one word, and it is driving me crazy! Please help!",
+   "wikipedia": "Beyond the Black Rainbow",
+   "relevant_ids": [
+    2013
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "294",
+   "query": "This movie haunts me. In the movie, there is a brother and sister that live in a trailer. The brother is very bad and it is revealed later that he raped his sister. At some point he forces her to be the get away driver for him after he robs a bank. The sister is saved by a friend of the brother and the brother ends up being shot in a shoot out between him and the police at his trailer. Random details that I remember: -a wanted poster goes up and the sister ends up cutting her long hair short -the guy the saves her, I think, was trying to buy a car from her brother Thanks for any input!",
+   "wikipedia": "F.T.W. (film)",
+   "relevant_ids": [
+    2355
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "687",
+   "query": "i saw this american horror film on tv when i was quite little so probably around 2005. all i can remember is: a bunch of teenagers or get trapped or sent to this underground bunker in the woods. throughout the film it switches between their personal stories of them afterwords in therapy. they are being recorded when they\u2019re underground by camera and microphones. either they are already friends or they form alliances when they are forced together some of them have fights and i think two of them have sex which really upsets someone.. if someone recognises this please tell me i always think about it and no one else knows what i\u2019m talking about!!",
+   "wikipedia": "The Hole (2001 film)",
+   "relevant_ids": [
+    2842
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "881",
+   "query": "Hey everyone, this is my first time posting here so I hope I do things right here. So a few years ago I saw a thriller on tv about a father, whos kid was kidnapped. The dad had his suspicions on a certain guy, but the police couldn\u2019t really find anything on him. But the father was so sure it was the guy, he ended up kidnapping him, trapping him inside of a rundown building and eventually even torturing him. The last info is a spoiler for the movie so heads up: In the end (I think) it turned out to have been the mother of the guy the dad kidnapped and whom he had visited to question on her son multiple times. End Spoiler I honestly don\u2019t remember any actors from the movie but I am fairly certain it\u2019s an american movie that is probably not older than say 15 years? Alright thanks to any answers in advance.",
+   "wikipedia": "Prisoners (2013 film)",
+   "relevant_ids": [
+    3618
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "138",
+   "query": "Okay, so, I remember watching this movie on a tape cassete (I think you call them VHS?). Cartoon. I\u2019m rpetty sure it begins with a giant walkignt hrough a street at night, with a suitcase. He might have been doing something with stardust? I think he\u2019s an alchemist or magician. He kidnaps a boy, or the boy falls into his suitcase somehow. The boy had red hair and round glasses (I think). The movie then carries on in the Giants cave. I\u2019m not sure about what else happens. I saw this three or four times in several places, maybe around 2006-2007 (I could be wrong).",
+   "wikipedia": "The BFG (1989 film)",
+   "relevant_ids": [
+    3190
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "461",
+   "query": "\u201cCreature\u201d horror movie (e.g. like The Relic or Razorback) from the 80\u2019s or 90\u2019s, probably an adaptation from some Stephen King\u2019S book or a similar author. What I remember from this movie is that the creature is something like a giant bat. In the final acts, they are inside something like a coal mine, and while chasing the main character, its tail gets stuck in a stone crusher machine. The main character turns on the machine and the creature gets crushed. As I mentioned in the title the movie felt much like an adaptation of a S. King\u2019s book or alike, with MId/low budget.",
+   "wikipedia": "Graveyard Shift (1990 film)",
+   "relevant_ids": [
+    1272
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "342",
+   "query": "I remember this movie\u2026 Pretty sure that it was an old Dracula movie. At the very beginning there\u2019s a man? is a little village, and he goes to ring the (church?) bell, and when he does, a dead woman\u2019s body falls out. Hope you can help.",
+   "wikipedia": "Dracula Has Risen from the Grave",
+   "relevant_ids": [
+    529
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "268",
+   "query": "Depressing French film from the 90\u2019s where a young woman lives in a caravan on the outskirts of a town. She works in a food truck, making burgers. At the end of the film she commits suicide by leaving the gas stove on in the caravan and falling asleep, after eating a boiled egg.",
+   "wikipedia": "Rosetta (film)",
+   "relevant_ids": [
+    866
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "841",
+   "query": "old black and white dracula movie. there is a scene in which a character descends into the catacombs and he finds the coffins of vampires. as he turns to leave, he sees dracula at the door, blocking his only escape. as dracula shuts the door, and the scene fades to black, there is a single piercing scream\u2026 what\u2019s the name of this movie. thanks.",
+   "wikipedia": "Dracula (1958 film)",
+   "relevant_ids": [
+    4157
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "706",
+   "query": "I watched this movie on Israel Channel 2, sometime around 1995. It was not in English language (maybe dubbed). Seeing all the nudity and off-screen sex scenes, it was definitely not a US film. Film starts with a glasses wearing scrawny looking guy who visits a friend or someone he knows. The latter was always wearing nothing but a robe and panties. Had a huge collection of nude catalogues and sex position materials. He was probably a man that gets paid to have sex with women. Soon, he gets picked by ambulance and hands over his panties to the first guy. Fun starts here: I do not know how, but he runs into a (homeless?) girl. She moved in. Seduces him. One scene in particular she spat milk over her own body. Milk flowed down and she opened her robe to reveal she was waearing nothing (breasts & nipples). Man started licking milk off her body. Next scene they are both inside shower behind frosted glass. They had many sex encounters. Then got into an argument where she left/or got thrown out. Few days later she comes back as she had no where else to go I think. He let her in, yet keep on humiliating her by having fun with other girls when she is around and force her to serve as a maid. Near the end the man tricks her by leaving his seat inside the airplane and let her fly alone.",
+   "wikipedia": "Bitter Moon",
+   "relevant_ids": [
+    2621
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "522",
+   "query": "Okay so watched this movie, probably in the 2012 or around that time. It was in english. The story was about a woman who has escape from something and she has taken a bus, she\u2019s changed her looks; short chestnut hair, glasses etc. She shifts to a beach side settlement, where she goes to a grocery and she meets a small kid(I\u2019m not sure is it was a girl or boy), then she meets the kids father. She rents a wooden cottage near the woods and she plans to paint it. She has a bicycle. She goes to the grocery to buy paint and she meets the kids father again. They become good friends (the guy is almost her age). He helps he paint her cottage and the floorboards break and they paint it pale yellow. They both fall in love with each other. And she frequently visits them and they all go on picnins and all. They show that she is very discreet about her past and they show a man looking for her and he tracks her down to the beach side settlement. After that I do not remember. I really want to watch that movie again, but I don\u2019t seem to recollect the name. So if you guys know any similar movie please let me know ? ? thank you",
+   "wikipedia": "Safe Haven (film)",
+   "relevant_ids": [
+    645
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "709",
+   "query": "I saw this movie in the late 80\u2019s, or maybe even the early 90\u2019s\u2026I think I saw it on HBO, but it could have been VHS \u2013 I was at a friend\u2019s house and I was pretty young so I can\u2019t completely remember. This wizard guy steals a baby and his mother has to go find him and get him back through some crazy fantasy land. If she doesn\u2019t get him back by a certain time, the baby has to stay there forever\u2026.the woman keeps getting tricked by the wizard but she eventually outsmarts him and gets her baby back. It was kind of strange, and I\u2019ve never heard of it afterwards so it might have been low budget or something.",
+   "wikipedia": "Labyrinth (1986 film)",
+   "relevant_ids": [
+    551
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "237",
+   "query": "There was a father in a custody battle over his daughter with his ex who remarried and is now a porn star. Two detectives are chasing the guy and all three fall down a hillside and end up on a beach.",
+   "wikipedia": "Swordfish (film)",
+   "relevant_ids": [
+    689
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "224",
+   "query": "I\u2019m as certain as I can be this is not The Craft. It\u2019s about some (teenage) girls, learning witch craft as a way to gain power in school. The scene I remember was all the girls having dinner together, and the course is snails. One of the girls (I think she was the \u201cput upon\u201d girl) shows her total disgust at the thought of snails and slugs. Cue meaningful looks from the other girls. She goes back to her room, and finds one slug in her bed. It disappears, so she relaxes. She goes to bed and suddenly she\u2019s covered in slugs and snails. One goes inside her mouth and you see her biting down on it. This\u2019ll be an easy one for you guys, I\u2019m sure, but Googling just brings up \u201cThe Craft\u201d and \u201cSlugs\u201d.",
+   "wikipedia": "Aenigma (film)",
+   "relevant_ids": [
+    1212
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "331",
+   "query": "I remember watching a movie in the early 90s where a character put on some glasses and earphones, and connected himself to a machine where he could \u201cfeel like a woman\u201d, I think in a sexual manner. The movie was old but presented like being in the future, that\u2019s why that was possible. The scenes were dark and maybe loud music, that\u2019s all I can remember. I watched it in a color TV.",
+   "wikipedia": "Strange Days (film)",
+   "relevant_ids": [
+    98
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "1006",
+   "query": "This was a short movie I saw either on YT or Vimeo, not sure. Cannot find it now for the love of\u2026 A girl in a red dress enters a bizarre shop, to buy a present for her boyfriend (she says so), goes downstairs and inspects a shelf full of strange artifacts, when the shop owner chloroforms her and chains her. She wakes up and finds a way to cut herself loose, but she doesn\u2019t fight the owner, who chains her again and makes her get dressed in a pink ball dress. Thats pretty much it ? Thanks.",
+   "wikipedia": "The Collector (1965 film)",
+   "relevant_ids": [
+    3014
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "158",
+   "query": "About 3-4 years ago i watched this english action movie, it definitely was a movie and no TV Episode. Some Girl with some Power flees from the bad guys and at a time in the film from the good guy as well, but in the end both of them end up defeating their enemys at some kind of an indoor building site. I don\u2019t remember what exactly the power of the girl was, but i think it had to do with the future and sensing it or something similar like sensing the intentions other people. The girl was small and had something braided into a strand of her curly hair.",
+   "wikipedia": "Push (2009 film)",
+   "relevant_ids": [
+    1900
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "223",
+   "query": "Can anyone remember this strange film where a man wants to sleep with a woman and after she leaves, his Penis mutates into a big monster, that bites into his face and kills him? I think in that movie, there were strange crawling creatures, that looked like trilobites or giant isopods. They came from a strange aparatus which could have been a time machine, portal to another dimension or something like that. In one scene you could see a monster in this machine, that looked somewhat like the creature from \u201cnightbeast\u201d. One other scene, I remeber was that sombody takes off his shirt and the chest is full of moving segments like his body is mutating into one of these isopod like creatures. And in another scene, a woman awakens in a sickroom and touches the roses that have been given to her from visitors and these roses shrivel and wither like they have been put into liquid nitrogen and freeze dried. I think it was this woman, who turned the mans penis into the giant carnivorous worm creature and mabe she was like that because she was attacked by one of the strange isopods. But my memories are very blurred, I cant even remember a single dialogue. But I can remeber, that the penis scene frightened me to death and after that, I stoped watching. I saw this movie long time ago. When I was a child, my parents used to buy old VHS cassets from garage sales. Normaly we used them to record TV films, but some of them contained watchable movies. One of them had this strange film on it and was so frightening to me back then. It has been around 1995 to 1998, that I watched it, but the record must have been older. My memories are blurred, I think it was in german language, but probably just a translation. I would guess it was some kind of an american 80\u2019s science fiction horror B-Movie. The Movie was definitely in color and looked like rather low budget, but heavily loaded with absurd body horror and strange mutations. The scenes I remember are scattered and probably twisted, because so much time passed since than and I never saw this movie again. I hope, I dont mix two films together. But I can clearly say, that it is not \u201cTromeo and Juliet\u201d, which is the only other movie with a \u201cpenis monster\u201d, that I know. My parents dont remember the title either, but they recall the movie to be over the top and gruesome and I doubt they will find the original VHS record any time soon. Maybe they have been so disgusted, that they deleted it. I would be very happy if anyone could help me with this film, because I could not manage to find the movie with the help of Google or IMDB, although I searched for days.",
+   "wikipedia": "Kamillions",
+   "relevant_ids": [
+    3901
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "1000",
+   "query": "I watched portions of this movie on a trip to Mexico in 2008 when I was about 12. It was an American movie from the 90s to early 00s. A scene that stuck to my mind was the wealthy girl and the main guy leaving the girl\u2019s mansion after meeting up with her dad. They drove back to the college in a convertible and there was a jump cut to her riding his dick in a forest and then it jumped back to them driving back to the college. While at the college I guess he tried acid for the first time and there were several scenes shot from his perspective. I think he also might have been on a basketball team. It\u2019d be great to know what this movie is, I\u2019d like to actually watch it. Thanks in advance",
+   "wikipedia": "Harvard Man",
+   "relevant_ids": [
+    1044
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "703",
+   "query": "Can anyone help me The movie was in color and English language It\u2019s a horror/sci-if movie. I was young in the 90s. Me and my dad watched it on tv and all I can remember about this movie was it started I think as a ride there was either 4 or 2 teens 2 girls and 2 boys or just a girl and a boy. Anyway they get on this ride and it\u2019s supposed to be a normal ride they enter either a devil face or clown pretty sure it was devil. Sorry it\u2019s a vague memory. So anyway I remember them going thru the ride then stopped in front of this creature like sweaty fat guy who controls the ride? Then the people realize theyr in trouble n the sweaty, overweight like rediculous overweight half naked guy after telling them that they are doomed pulls the lever and they all drop down. N this place is like filled with monsters or whatever n plans I think on eating the people. Anyway next thing I remember is that the one guy was able to get away but it\u2019s all hill n no one around like deserted he was away from the place n he decides to go back n get the girl. Idk it\u2019s a long shot but it\u2019s been bothering me forever. I hope anyone can help me out sorry it\u2019s not much to go on.",
+   "wikipedia": "Nothing but Trouble (1991 film)",
+   "relevant_ids": [
+    1528
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "526",
+   "query": "I remember this movie where a phone is hacked or something ( i say so coz there is a voice or a program thay os interacting with the actors and the male actor is knowledgeable about technology). This particular scene where the PROGRAM is on a videoconference with a male actor and a female actor, and is forcing the actress to strip naked for him even when the actress is denying and is threatening her. Don\u2019t remember more",
+   "wikipedia": "Open Windows (film)",
+   "relevant_ids": [
+    318
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "819",
+   "query": "This is a terrible movie to ask for help in remembering but it was a little traumatic for me me seeing a scene as a young child at the time and for whatever reason,I(and my husband)cannot find the name searching online. It's just driving me nuts because it seems to not exist. I remember really only 2 brief snippets of scenes. I'm thinking early-mid 90s maybe. It doesn't seem to be any of the leprechaun movies but I remember a leprechaun. There was a part of the movie where it's set in an older building,maybe a hotel. A room turns into a forest or jungle....a young woman(maybe in a white dress?)and the leprechaun in there. Another scene,(the traumatic one)...the leprechaun cuts on(or cuts off)a woman's breast with knife or something. Not sure how far he goes with it because I remember covering my eyes. ?",
+   "wikipedia": "Troll (film)",
+   "relevant_ids": [
+    3451
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "970",
+   "query": "About 2 months ago I saw a horror movie about a woman being stalked by a deer like demon. I saw a lot of movies that night, mostly foreign horror movies from scandinavian countries and some european countries. I don\u2019t remember if it was in english or not since I saw it with subtitles. The main character is a blonde short hair woman that moves or lives in a small rural town. I don\u2019t remember if she kills her husband/boyfriend but she does kill someone. I do remember the ending since that\u2019s what made me want to watch it (a friend recommended it). The woman wakes up naked and goes to the door, walks out to the forest near her house and there the demon slowly materializes, revealing that it has a deer skull for a head. That\u2019s all I can remember. The movie was made in some where in the line of 2009-2013. I just remembered about it and want to see it again, but my hdd crashed and I no longer have the list of movies I made to watch. Thanks in advance.",
+   "wikipedia": "Lovely Molly",
+   "relevant_ids": [
+    749
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "456",
+   "query": "Hi everyone, I was talking with friends about movies and TV shows that really scared us as kids and ever since then this as been driving me mad. The movie starts with a cult chaining up a tree on a stormy night and then the tree starts to shake. Then a group of kids decide to build a tree house on this tree and they awaken an ancient monster and it escapes from the ground and attacks them. Other than that, all I can remember is the kids fill up squirt guns with milk they stole from the grocery store and they then kill the monster with the milk. I think the monster itself was the scary part, not the plot or anything. The monster had horns I think. Thanks everyone for your time and help!",
+   "wikipedia": "Ernest Scared Stupid",
+   "relevant_ids": [
+    230
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "883",
+   "query": "Movie from the mid to late 80\u2019s where there was a street race against time I think where the guy has a device that will change the lights to green and pulls into a car wash to change the color of his car (and then a ton of other cars full of his friends pull out of too) so that the helicopter can\u2019t follow him to impede his progress.",
+   "wikipedia": "Catch Me If You Can (1989 film)",
+   "relevant_ids": [
+    1537
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "1031",
+   "query": "I remember a movie with a Miles Davis song in the soundtrack. All I remember is a section from the perspective of a child in the back of a car (the narrator was an adult) and he appeared to be from a \u2018made\u2019 family of Italian-American gangsters. They had just passed a church; the boy sees his father cross himself and he follows suit. That\u2019s all I remember.",
+   "wikipedia": "A Bronx Tale",
+   "relevant_ids": [
+    676
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "111",
+   "query": "I watched this great action movie about 20 years ago. The main character,Danko, has a plot to kill the president. He fights against 2 brothers, 1 of them is in FBI. First Danko kills their father, than kidnapped one of the brothers and forces the other to kill the president. At the end both them fight Danko in a storage area for little planes. I really miss this movie",
+   "wikipedia": "No Retreat, No Surrender 3: Blood Brothers",
+   "relevant_ids": [
+    3832
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "772",
+   "query": "so I don\u2019t remember too much about this film, but in my searches I found transporter 3 which was very similar in my opinion. basically the movie is about this guy who is a transporter for rare stuff goes to a place with nuns and stuff in it, who want something delivered. Turns out its this girl who has never been out into the world before, and I\u2019m pretty sure of of the nun people came with them. There was this memorable scene where they are in a massive crowd, going to a train station or something, but the girl starts running away. The station then blows up, and they find out about her psychic abilities. I remember near the end of the film, after doing the sexy time, the girl stabs and kills the transporter, to stop a heat seeking missile from finding him, then he comes back to life or something. This part could have been another film, in which case, I would also like to know this one! i watched this like 3 or 4 years ago maybe? I know it is not very recently produced, and it was definitely in the action genre. if anyone knows this film, please comment, my mind can\u2019t handle not knowing",
+   "wikipedia": "Babylon A.D.",
+   "relevant_ids": [
+    3403
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "820",
+   "query": "A few years ago I happened upon a Japanese movie \u2013 quite recent, in color and very well done. It involved a Japanese police homicide detective who went to work every day on a ferry, and as he travelled he began to see a face in the window of an abandoned warehouse. The face became more and more clear every day, and it to be a woman screaming for help. Of course, he investigated the warehouse, but found nothing on the first trip. He returned, and the woman materialized out of a puddle of water on the floor, and then disappeared again. After this, she would appear everytime he spilled water or tea on the floor of his apartment, or walked by a rain puddle in the street. Very weird, and unfortunately I had someplace to go and never saw the end of it. Dying to know if anyone recognizes it. Thanks!",
+   "wikipedia": "Retribution (2006 film)",
+   "relevant_ids": [
+    3020
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "783",
+   "query": "5-4 years ago I watched loads of weird, mindfucking (less or more movies) and recently one of them can\u2019t get off of my mind; I have no idea how I found it, it\u2019s not popular at all \u2013 really disturbing one. I remember a few things about it: 1. it was in color and seemed to be made in 80\u2019s or 90\u2019s 2.it was american 3.the action took place in LA (possibly Hollywood) 4.the characters were teenagers, they were wandering around some deserted areas with lots of graffitis and deserted buildings, in one of which there was a club (?) 5.one of the characters younger brother (also teenager) with his girlfriend drove a red cadillack to some hill during the night on one of their dates, I remember they were really fucked up psychos (can\u2019t remember why, maybe they killed someone) 6.one night the teenagers took the new kid to a party with them (or somewhere else, I remember it was an event witch bunch of people), it was in someplace that looked like a magasine or something, and suddenly the new kid turned into a giant lizard please help me out, I hope someone has seen it ?",
+   "wikipedia": "Nowhere (film)",
+   "relevant_ids": [
+    4432
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "620",
+   "query": "I saw this movie back in the 80\u2019s, it was an older Dracula movie and it may have been in black and white. The only scene I remember is there are hikers going up an icy mountain and one slips and knocks his head off the ice. I don\u2019t know how he doesn\u2019t notice this but where he knocked his head off the ice there is a bit of blood and below the blood stain is Dracula buried in plain sight. I think he feeds off the blood and re-awakens. I would like to know the name and year-if possible-of this film.",
+   "wikipedia": "Dracula Has Risen from the Grave",
+   "relevant_ids": [
+    529
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "172",
+   "query": "I watched a weird movie in the \u201980\u2019s where the main character wore a strange white helmet with handles throughout the entire movie. I think the helmet with may have been some sort of camera and the guy was filming his life. I also remember that the main character also directed the movie and may have also wrote the script. I remember liking the movie, but for the life of me, I cannot remember what the movie was. I actually watched it several times because it was shown on The Movie Channel a lot in their early days of broadcasting on cable.",
+   "wikipedia": "Real Life (1979 film)",
+   "relevant_ids": [
+    4980
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "405",
+   "query": "I watched this movie on HBO back in the 80\u2019s and I believe it was relatively recent at the time. In color and English. The basic premise of the movie was that a group of scientists found a way to record a person\u2019s experiences (emotion, sight, touch, sound, etc.) onto a tape. A different person viewing the tape would then re-live these experiences as though they were that person. One of the scientists, an elderly woman, is working late one night when she realizes she is beginning to have a massive heart attack. Realizing that she\u2019s about to die, she puts on the headset, records the experience, and is found dead the next morning. Anyone playing her tape proceeds to have a heart attack just like she did. Another scientist manages to isolate just the visual part of the recording so it doesn\u2019t kill him. Playing the tape reveals the woman\u2019s experience after death. After death she leaves her body, re-lives several special moments of her life, then takes a journey through a hellish landscape before arriving at a bright light.",
+   "wikipedia": "Brainstorm (1983 film)",
+   "relevant_ids": [
+    1758
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "126",
+   "query": "so the movie I saw had monsters. It had color, and was I\u2019m English, I distinctly remember a flying monster kidnap a male teen and kill him then at them end the teens eyes are poked out and the monster is looking threw them. The monster could fly, and green (I think) I think I saw it on TV but I\u2019m not 100% I was fairly young I\u2019m 18 right now so if that gives an indication other than that I think some teens die from a variety of other monsters (but that last part could be a different movie). Thanks in advance",
+   "wikipedia": "Jeepers Creepers (2001 film)",
+   "relevant_ids": [
+    2075
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "198",
+   "query": "I watched a part of this movie when I was very young, probadly in the late 90\u2019s or early 00\u2019s. It was a colour movie, and the actors spoke english. I saw it on the TV and am pretty sure it was a movie. I only remember two scenes: \u2013 the lead character (or one of them) is getting a blowjob by a rollerskating girl \u2013 this is in the middle or end of the movie. \u2013 another character shoots at his wife/girlfriend whilst in bed with a man, when he discovers she is cheating on him. In an earlier scene we see her cheat on him as well, where he also discovers it. I remember the plot being about a young boy, that due to certain \u201ctalents\u201d becomes an pornactor, and is given the name Dick. But I\u2019m not entirely sure. Hope you can help. Thanks",
+   "wikipedia": "Boogie Nights",
+   "relevant_ids": [
+    734
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "979",
+   "query": "What\u2019s the name of the English speaking movie that came out in the last few years about a boy who has a crush on his girl neighbor across the street and she ends up talking to him or something and she convinces him to do a list of things he was afraid to do or wanted to do. Then after they become closer and complete his list or whatever it was, she vanishes and nobody knows what happened to her. I only remember the trailer not the movie so there may be more to it of course.",
+   "wikipedia": "Paper Towns (film)",
+   "relevant_ids": [
+    3884
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "301",
+   "query": "I look for a movie in which everything goes wrong. There are a lot of movies like this , but this one is champion . Literally every 3-5 minutes something bad happens , making the life of the main heroes worse , and ultimately the movie does not have happy ending. It\u2019s not tragedy or comedy , it\u2019s quite normal movie actually. It was about two men and one blonde woman living in house , maybe somewhere in the suburbs. In the begging everything looks fine , around the 15-20 minute the things start to go wrong , with little stuff like somebody breaking his hand. Accidentally the two guys kill the woman , put her in trunk , and later bury the body in someones backyard , and if I remember right someone find it. If I am not wrong also included planned wedding and trip to Las Vegas. In the end one of the guys was alive but the police probably charged him. I watched it 10 years ago.",
+   "wikipedia": "Very Bad Things",
+   "relevant_ids": [
+    4555
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "516",
+   "query": "The movie focused around a single father and his daughter. The daughter was gonna perform at a school show and wanted the father to perform with her, but he was having problems and didn\u2019t know if he could make it. Ya know you\u2019re usual plot. But in the end of the movie he was able to make it to the performance and started singing and acting what I think was a Sweeney Todd musical or something really similar to it cause the play ended with one of them cutting the throat of an old man. everyone was shocked but they clapped cause this very young girl decided to do a dark play. there were also 3 old men who were like friends of the father or related to him or something. They were probably in their 60s. They were in the play too and helping the girl practice for her play. I think the dad had a love interest but I doubt it since the story revolved around the growing bond between the father and daughter. They were having familial trouble because the mom divorced or moved away or died or something (I think. I only really remember the ending with the play.)",
+   "wikipedia": "Jersey Girl (2004 film)",
+   "relevant_ids": [
+    561
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "448",
+   "query": "Help. I watched this movie on Netflix 7-8 years ago. It was a strangely romantic movie where a guy falls in love with a girl, is devastated when she dies, so he takes a trip with her dead body and still talks to her as if she were alive. Very colorful film. The couple seemed to be in their early 20\u2019s. It\u2019s not Dead Leaves, I\u2019ve seen it and it\u2019s not it. Help!",
+   "wikipedia": "Camille (2008 film)",
+   "relevant_ids": [
+    1349
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "231",
+   "query": "I hope someone can help. I saw this movie, oh 7-10 years ago on late night Turner Classic Movies. I didn\u2019t see much of the film, so I don\u2019t really have any idea what it is about. The only thing I remember is a hilarious gun fight shot in the desert with large men in drag. Very bizarre. The movie was filmed in color, and was probably filmed in the 1970\u2019s. If anyone has an idea it would be appreciated.",
+   "wikipedia": "Sonny Boy (1989 film)",
+   "relevant_ids": [
+    818
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "776",
+   "query": "this movie is pretty recent. shot around maybe 2010? maybe a little later? either way it can\u2019t be more than 10 years old it\u2019s about a girl and her mom (I think) who move to a new town, and all her neighbors talk about how what happened in that house was bad. I think there is one scene where a boy she meets in the town are making out in an old house? not sure. the scene I remember for sure is that the boy locks her up in a room, and he ties her up with some kind of electronic cord. I believe the boy starts to record her, and I remember she ends up escaping. I want to say it was on a channel like lifetime or something similar",
+   "wikipedia": "House at the End of the Street",
+   "relevant_ids": [
+    4879
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "1064",
+   "query": "Hi everyone, I am looking for the following movie. Any help would be greatly appreciated. 1980\u2019s movie. Probably 1983-1986 based on characters wardrobe. Plot revolved around a guy who was stuck/ lost in Brooklyn (?) after dark. He had returned to a bar or club to collect his wallet or something and was left stranded by the taxi. He bumped into a girl who knew him but he couldn\u2019t remember her and she refused to tell him how they knew each other. They wandered around looking for a taxi together but kept coming back to the same spot. Strange things happened and maybe there were vampires(?). The girl wore a top and her strap kept falling down. The whole movie is set over 1 night where he tries to get home. I watched this movie as a kid and can\u2019t remember any more. Thanks so much.",
+   "wikipedia": "Vamp (film)",
+   "relevant_ids": [
+    4743
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "815",
+   "query": "Hey there, I am looking for a movie of a given description: Movie plot was presenting a story of a pair: man and a woman, who were traveling at late sunset and night on a freeway. They had an accident and have hit someone. Then they decided to bury the body in the bushes aside of a freeway. There were also scenes at a freeway restroom: a pair sitting out side on a table and in the car, flickering streetlight with a swarm of bugs. There might been a thing that cops have found a watch maybe? Then the police got in the plot and the pair decided to unbury the body but when they went back the body was gone. It might be important that thier car lights were lighting that area. Then the man was running away from the cops. There was a car chase and finally a man had a car crash. His body was throwed away from the car and he suffered multiple damage to his skin since he was sliding on the asphalt. His body was disfigured but he was still alive. Any way he looked like a bloody mess. Most important clue is that after his car crash he was walking down the road for a bit and then suddenly he was hit by a same car as he owned. Shockingly the people who hit the man were revealed to be the same pair from the begining. So the whole idea of the movie was some sort strange time loop. So: pair hits someone then that someone appears to be the man from the pair Whole story takes place at desert highway and at night. Also the movie was described as \u201cnoir\u201d but was done probably after 2005 it was done with real life actors but had strong comic-ish design. It was in English, probably produced in USA. It was in color. Main actors were in thier late 20s early 30s. Car might been kinda vintage.",
+   "wikipedia": "Dark Country",
+   "relevant_ids": [
+    4007
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "886",
+   "query": "Ok so I don\u2019t really remember anything but one scene, so I will try to give as much detail as I can. I saw this movie when I was very young and only remember this scene because (from what I remember) I don\u2019t think I actually watched most of the movie because I found it pretty scary, so it is probably not a children/family movie. I think I watched it in 2006 (mid-end of the year probably) and it was on a tv in someone\u2019s house, so it was old enough to be released on tv/dvd (not still in cinemas). It was in English and colour I\u2019m pretty sure. So this scene: There was a (or multiple) giant robot-like things and I think they were sort of sphere shaped. It was destroying a city and going around picking people up (possible killing them?) in giant net-like things i think. There was a father and daughter (i think it was a daughter) and they ended up getting separated because the father got picked up by the robot thing. When the robot thing was picking people up there was a lot of red liquid stuff (quite possibly blood, but maybe something else?). In the end I think the father made it back to the daughter. And that is all I remember, sorry if it is vague, but really hope someone can help.",
+   "wikipedia": "War of the Worlds (2005 film)",
+   "relevant_ids": [
+    4920
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "1071",
+   "query": "The opening scene of the film has a girl with a scarred faced and it\u2019s in black and white at a diner. Everyone in the diner is disgusted by her appearance (not only her physical appearance, but her presence in the room). I\u2019ve been on this website before looking for the name of the film, and I found it once, I just can\u2019t remember the name of it again. Thanks!",
+   "wikipedia": "The Final (film)",
+   "relevant_ids": [
+    4550
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "130",
+   "query": "In this movie, a group of people are kidnapped in a plane. There is a snake on the onboard screens that asks them one by one to come to the restrooms and he gives them orders. The snake has obviously gone through their internet history and blames them. This is as good as I can remember, please help.",
+   "wikipedia": "Panic Button (2011 film)",
+   "relevant_ids": [
+    1127
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "1051",
+   "query": "I watched this movie so long ago .Maybe 5 or 6 years ago .I don\u2019t remember much about it at all .But it is Ana ction movie and has some romance in it .It was about a young teenage boy that I think he was either chinese or Japanese, but I think he was chinese and he had powers and he didn\u2019t know how to use them and so eventually in the movie he gets with an older chinese guy that is helping him control and use his power and their is a young girl that is beautiful that he begins to fall for and she helps him to control and use this power also.I know this is not much info sbout the movie but please help if you can .Thanks .",
+   "wikipedia": "Dragonball Evolution",
+   "relevant_ids": [
+    1290
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "234",
+   "query": "I don\u2019t know the name of this movie, but it begins with a man and his wife driving in a car on a country road and they run out of gas. They walk to a nearby farmhouse and ask the farmer if he has any spare gas. He tells them he\u2019ll help them, but insists that they look at his quartz cave and animals that he has on the property. He lures them into the cave, and the next thing they know they are locked in a cell with other people also being held captive and the farmer divulges he is holding them to be food for his \u201ccreature\u201d, which looks just like the creature from the black lagoon, except it isn\u2019t the creature from the black lagoon. I fell asleep before it was over, so I don\u2019t know how it ends or the name of the movie. Can anyone help?",
+   "wikipedia": "It's Alive! (1969 film)",
+   "relevant_ids": [
+    1531
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "523",
+   "query": "I have been wracking my brain over this title for years. There are only 4 characters that I remember, but I dont remember their names, so lets call them; good guy, bad guy, fat guy, and ladyface. So the plot as far as I remember is that good guy, and bad guy work in the same labratory together, making biohazard super suits. Good guy and ladyface are bf/gf or husband/wife. And then there is fat guy who if I remember right only serves to be the creepy stalker guy for ladyface. Ok something goes down in the lab between good guy and bad guy, and while good guy is in a test cell bad guy burns him alive to try and take credit for all of their work and to steal ladyface from good guy. Well good guy is badly burned, but not dead, and his super suit is damaged, leaking this white paste, but still operational. Well good guy goes on a murder death kill rampage and one thing leads to another and good guy is in an alley way with fat guy in a car. Well fat guy tries his luck at running good guy over and to no avail. Good guy quickly turns the tables on fat guy and pushes the car and crushes the poor fat bastard in his car like a tube of tooth paste. Then naturally the good guy and the bad guy have a final showdown in their super suits. Hopefully that is enough info for you guys to help me figure this out.",
+   "wikipedia": "The Vindicator (film)",
+   "relevant_ids": [
+    3280
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "615",
+   "query": "I need help to find this movie based on this scenes. I\u2019m not sure if it was a movie or tv show, but it was sure a comedy and it was in English. There was two actors (possibly federal agents or somethings like it) in some kind of silent/quiet/soundproof room/chamber to discuss something secret. Instead of voice/sound came out from their mouth, it was a bunch of color letters picture forming words (literally) and at some point they were frustated about it and tried to get rid of the words by bit/chomp them in a comical way. Please, does anyone know the title of that movie/tv show?",
+   "wikipedia": "Get Smart, Again!",
+   "relevant_ids": [
+    2149
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "539",
+   "query": "When an old lady dies, the cat inherits everything. The family and the servants all try to kill the cat. In the end, the cat kills them all!",
+   "wikipedia": "The Shadow of the Cat",
+   "relevant_ids": [
+    2838
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "249",
+   "query": "This movie is more modern, 2000\u2019s and up; probably 2006 and up. Language is English I think, although may have been an accented cast. Campy, not theatre released. The film I am looking for is NOT Asian film \u201cNoroi, The Curse.\u201d It is American/English based. A village is abandoned and eventually floods from the new dam that is built nearby. There is some supernatural or spiritual happenings and our main characters discover witchcraft or some demonic happenings still going on underwater, despite it being flooded. I remember there are several sequences of the camera moving through the underwater town, and one of the buildings having red/orange light coming through the windows. Main characters eventually dive down and go into that building, which is where the source of the evil is. Please help me find the title!",
+   "wikipedia": "Beneath Still Waters",
+   "relevant_ids": [
+    4142
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "871",
+   "query": "What I remember about this movie that I\u2019m trying to hunt down is that this girl was cursed or something and on her birthday she was gonna die or change or something. And her friend(s) were trying to save her and they learn more about her curse there\u2019s a cult of rich bad people who want her to join them and in the end she does, and turns instantly bad and a little sassy towards her friends who were trying to help her.",
+   "wikipedia": "The Haunting of Molly Hartley",
+   "relevant_ids": [
+    1730
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "287",
+   "query": "Ok I remember seeing a movies back in 80s wasn\u2019t a major motion picture it was color in English about a good space pirate in the one scene I remember the good pirate is in a sword fight with his nemesis as they enter a wormhole they fast forward through the fight and rapidly grow older to a point where good pirate has s son that shows up to join fight",
+   "wikipedia": "The Ice Pirates",
+   "relevant_ids": [
+    744
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "202",
+   "query": "I saw this movie in the early 90\u2019s as a rental, but I think it was from the late 80\u2019s or even the 70\u2019s. Color, lots of yellow and brown. Story follows a young boy, living in a rural dust bowl somewhere, whose friend is murdered. I just remember bits and pieces: a menacing guy who drives around in a black car, the father is under suspicion and may be gay, the mother tries to get the boy to stop wetting the bed by making him drink glass after glass of water and stand in the kitchen for hours without peeing. And I think the father kills himself. Very sparse narrative. That\u2019s all I can remember\u2026",
+   "wikipedia": "The Reflecting Skin",
+   "relevant_ids": [
+    2849
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "582",
+   "query": "Strange movie/tv show from a long time ago. I probably saw this in the late 90\u2019s, so I was super young. All I remember was a white male with blond hair sitting on the floor in the corner of a room. There were a bunch of bobble heads or figurines of some sort surrounding him. He looks terrified, tries to get up, grabs an American flag and the bobbleheads attack. You hear him scream and see a bead of blood on one of the bobble heads. Another scene ( maybe episode?) showed the same male going up against some alley wall , kind of fusing with the wall(I know, sounds crazy) while some force caused a bunch of needles to go shooting to the wall,kind of like stabbing him, but he\u2019s fused with the wall It\u2019s been driving me crazy for years",
+   "wikipedia": "Tales from the Hood",
+   "relevant_ids": [
+    4009
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "984",
+   "query": "Hi. I am looking for the name of this strange movie I watched years ago. (probably 2006-2010) The movie was in English, on IFC and in Color. The plot was very weird but from what I can remember it started with a Fat girl/lady who hated her life. She at one point runs away and lies on a rock. A guy in a truck stops and has sex with her. From that point she is pregnant and soon gives birth to her daughter named Candy/Candi. The movie continues to show that the lady is miserable and wants to be a icon or famous or a model. Eventually her next door neighbors or some people she knows use her for murders and crimes and make it seem like they are agents and she is doing art or \u201cpreforming\u201d. Eventually I think Candy/Candi is killed off by her mom. The neighbor people go on trial to convict the main character of her crimes, the main character is killed off by the electric chair. I know this is rather vague but I hope this is enough information. This is all I can remember. Thanks for any help.",
+   "wikipedia": "Female Trouble",
+   "relevant_ids": [
+    3132
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "419",
+   "query": "The movie was animated or CGI. A boy gets shrunk and meets the bugs. I think he gets to live in a shoe. I saw it during the early 2000\u2019s, but it could have been made earlier. I saw it in English with subtitles in Swedish. I saw it on a TV but is almost sure it was a movie and not TV episode. It was in colour. It was a pretty scary movie as a kid. I\u2019ve been looking around and i can\u2019t find the movie so it isn\u2019t very well known.",
+   "wikipedia": "James and the Giant Peach (film)",
+   "relevant_ids": [
+    3845
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "846",
+   "query": "I saw a movie years ago (early 2000\u2019s-ish?). Definitely in color, possibly in English. It was a very surreal, dream-like movie and the only scene I can remember is someone (maybe female) walking through a room with a live horse in it. As the person walks past the horse, it\u2019s suddenly sliced vertically into several sections. The sections separate from each other, staying in place in the air. It reminded me of an anatomy book diagram showing you where the organs are in relation to the body. The horse is still alive and doesn\u2019t seem to have noticed what\u2019s happened to it. In one of the sections you can see it\u2019s still-beating heart. That\u2019s really all I can remember. To this day I\u2019m still not certain if this was a real movie or simply a fragment of a dream I had years ago.",
+   "wikipedia": "The Cell",
+   "relevant_ids": [
+    648
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "476",
+   "query": "This movie was about a teen who was adopted. He starts to notice weird stuff going on around town and starts to suspect some of the town folk are monsters. He tells his family and they don\u2019t believe him. Some of this movie revolves around a party that was for his sister. It was some kind of coming of age party. Turns out he was right. Most of the town are some kind of monsters and even his own family are monsters. It turns out they eat humans.",
+   "wikipedia": "Society (film)",
+   "relevant_ids": [
+    2690
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "432",
+   "query": "I remember seeing this movie on TV in 1985-1986. There is this nerdy guy with glasses who is trailing this guy, who I think is a killer or at least a really bad guy. I think the nerdy guy is foreign because he does not know where things are and he meets this woman who says \u201cWhat did you do? Put a pin in a map? When the bad guy finds out who the other guy is, there is a scene where he removes the guy\u2019s glasses and then punches him in the face.",
+   "wikipedia": "Time After Time (1979 film)",
+   "relevant_ids": [
+    1576
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "765",
+   "query": "Ok. All I remember was there were a few teenagers and they were driving in the rain. Then this girl, one of the teenagers, getting chased by something. And a scene where she was in a class and her nose started bleeding and it bled so much it ran down her leg. Then the ending. She woke up and was in a wrecked car, the one from the beginning, and was the only one alive. All of her other friends were dead. It was late 90s to early 2000\u2019s when I saw it.",
+   "wikipedia": "Soul Survivors",
+   "relevant_ids": [
+    1893
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "541",
+   "query": "I wiill be very schematic. The movie is quite recent (I would say not older than 10 years but is probably a lot more recent than that). kids A and B are playing the garden kids A asks his father (father A) if they can play with the bow father A says yeah no problem do what you want I\u2019m on the phone (or something like that, he was quite busy and careless, wife is not home) one of the kids (kids B) ends up with an arrow in the chest or something. goes to the hospital and probably into a coma father B (father of the kid in the hospital) will blame father A for being such an irresponsible idiot father A was careless and irresponsible because he was either on the phone with his lover (cheating) or even speaking with the woman who was hiding in the house. Something like that\u2026.pleeeeeease.",
+   "wikipedia": "We Need to Talk About Kevin (film)",
+   "relevant_ids": [
+    518
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "877",
+   "query": "I recall a scene or two from a black and white movie in which an insane mother tortures her young daughter by giving her laxatives and enemas and ties her to a chandalier. I believe it was from the 1980\u2019s.",
+   "wikipedia": "Sybil (1976 film)",
+   "relevant_ids": [
+    667
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "451",
+   "query": "When I was younger, I watched a terrible 80s movie that was in American English and in color. The only things I really remember from the movie were that there was a male character with brown hair who was engaged to be married. His bride-to-be also had brown, typical 80s curly/permed hair. The man drove a nice car, could have been an 80s model Lamborghini, and I also recall it had a car phone. Anyway, the man ate some sketchy food, and ended up getting feeling very sick that night. In his feverish dreams, he had a dream that his fiancee was inside his spleen or something. I believe she was wearing a wedding dress in his dream. That\u2019s pretty much all I remember.",
+   "wikipedia": "It Takes Two (1988 film)",
+   "relevant_ids": [
+    2797
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "348",
+   "query": "For years I\u2019ve been trying to remember something I would have seen on cable TV probably in the 80s. I\u2019m not sure if it was a scene from a movie or perhaps an anthology horror TV show. From what little I remember it looked like it was set in England in the same period that a lot of Hammer horror was. I don\u2019t remember if there was a real vampire in the story at all or not, but I think not. I basically just recall someone tricking a man into staking another man to death under the pretense that he was a vampire\u2026 So I think the guy kills someone, then draws some blood from the neck with a syringe. He then drugs or knocks out some other guy and ends up dumping him in a crate in the attic, and uses the syringe to leave trickles of blood from this guy\u2019s mouth. Then he goes and gets another person (an older superstitious man) and takes him up to the attic and is like \u201clook! a vampire!\u201d so the other guy stakes him to death. This has been a memory fragment of mine for a LONG time so I\u2019d be very grateful for any help! Thanks!",
+   "wikipedia": "Dead of Night",
+   "relevant_ids": [
+    3761
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "245",
+   "query": "In college (early to mid 90s) I remember seeing a film on Cinemax under their Vanguard Cinema umbrella about a young boy in a small farming community whose father is accused of being a killer/serial killer. The kid then sets out to prove his father\u2019s innocence. There\u2019s one scene that stands out where he passes two nuns in the road who stare at him and make strange animal noises (clucking maybe?). In the end the boy finds out his dad is the killer and he raises his hands in the air and screams \u201cnoooo!\u201d It wasn\u2019t in English and I thought the name of the film was \u201cDark Dreams\u201d or \u201cDark Visions\u201d but I can find no trace of it.",
+   "wikipedia": "The Reflecting Skin",
+   "relevant_ids": [
+    2849
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "947",
+   "query": "A friend of mine described this film to me as one of the weirdest things he\u2019s ever seen- he can\u2019t remember a title, or a lot of the plot details, but he remembers enough that I think you guys could figure it out! It is set in what is possibly a gas station, or diner. A man enters at some point- who is essentially set up as the \u201cmain\u201d character (though my friend seems to recall him dying fairly early on). At some point monsters suddenly show up and start killing everyone. Later on there is also sex between the monsters, and babies pop out and begin attacking as well. He recalls a female character possibly surviving. To note, we are certain it isn\u2019t Legion he\u2019s recalling in some way.",
+   "wikipedia": "Feast (2005 film)",
+   "relevant_ids": [
+    2502
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "1009",
+   "query": "As the title states, this mid-80 to mid-90s movie has a reminiscence of both of those movies. From what I can remember, two teens are home and something happens (magical device). I\u2019m not sure if they find a secret door or if a jungle/forest starts growing in their house (This jungle/forest part happens for sure as they walk through it for a scene later in the movie). They come across/save a native girl at one point. I\u2019m not sure if she is white or more tanned skin to be associate with the natives and she is quite attractive from what I can remember. I don\u2019t think she speaks much English, broken English, or say anything at all. I think initially she didn\u2019t like the guys, but as the movie goes along her and the one teen start to share an attraction. They also come across a baby dinosaur type creature, I\u2019m not sure if he has an egg with him or something. They are trying to protect the girl and/or the dinosaur creature from the natives in this world. I\u2019m not sure if they are trying to rescue the girl first or if they met up then the girl got taken away by the natives then they rescue her. The end of the movie they escape. The one teen and the native stay together, but I\u2019m not sure if they return back to the normal life or stay in the place they escaped from. I\u2019m not sure if the baby dinosaur creature stays or returns either. Their house turns back to normal afterwards. This movie was a more mainstream movie, I think I saw it on tv a handful of times during that era. I\u2019m thinking that it didn\u2019t become real popular, but it should definitely be considered a cult classic. http://www.imdb.com/name/nm0131541/ http://www.imdb.com/name/nm0000530/ I\u2019ll keep looking to try and pin point it down, but thanks for helping also. I don\u2019t think these are the actors (above), as I scanned through their movies (I could have missed it though, I will double check). These two actors kind of remind me of the lead actor, I think his friend was just ever so slightly nerdy looking.",
+   "wikipedia": "House II: The Second Story",
+   "relevant_ids": [
+    4430
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "878",
+   "query": "The movie in question scared me enough from the one scene that I DID see that I didn\u2019t watch the rest of the movie. I was around 10 or so at the time and now 25 years later I\u2019d like to know what the hell the movie was about. In the one scene I can remember, I want to say \u2018a group of teenagers\u2019 some how find a very ornate \u2018music box\u2019 looking device which had either a \u2018key\u2019 or \u2018medallion\u2019 to turn it on or wind it. One of the teens held it in the palm of his(?) hand and activated it. All stood around and watched (like idiots) as the device \u2018opened\u2019 and extended spider-like legs which clasped around the holder\u2019s hand and latched into place, making it then impossible for him to just drop it. Once those legs were secured around his hand, one last scorpion-tail-like appendage folded out of the device and plunged rather firmly into the holder\u2019s wrist. I have no idea what effect it had, as I was already hiding from the TV by then. The few facts I can include here I remember vividly after 25 years .. I don\u2019t remember anything else. the approximate date you saw it, around the age of 10, so around 1988 to 1993 ~ish whether it was in English or another language, I would say it was in English but I don\u2019t remember any dialog whether you saw it on TV (it might be a TV episode rather than a movie), I saw it at home on -a- TV. I -think- it was a movie, but I guess it -could- have been a TV show. whether it was in color or black and white, and I am fairly certain it was in color anything else you can think of that might help pinpoint the film. I was afraid of the one scene I did see, so I do not think I ever watched any of the rest. Thanks for reading my post and trying to help! Blaise.B",
+   "wikipedia": "Cronos (film)",
+   "relevant_ids": [
+    903
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "137",
+   "query": "I saw this B grade midday movie about 20 years ago. Im guessing its late 80s, early 90s. In my minds eye, the actress kinda reminds me of Ashley Judd but dont let this distract you from the plot below; like when you say \u201chis name starts with M\u201d, \u201cJohnny?\u201d, \u201cyeah Johnny, I told it started with M\u201d ? So the bit I think I remember \u2013 the man walks in, maybe a hotel room, and finds the woman has tied a guy up with masking tape on the couch. She proceeds to kill this guy by spraying an aerosol can in his mouth. They fight/struggle and end up having rough sex. The woman has left the phone off the hook on purpose and makes it sound like the man killed the guy and did rape her. The movie is the man, in jail, telling to his lawyer what happened (this may only have been revealed at the end, the rest plays out like its live) and of course the lawyer doesnt believe him. The man is then taken away into custody and the movie finishes. I think the man was dating the woman who just moved into town and started working with him? Be aware, if you get this, Ive got a real hard one next ?",
+   "wikipedia": "The Last Seduction",
+   "relevant_ids": [
+    1255
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "267",
+   "query": "I saw this movie as a child, which was in the late 90\u2019s/early 2000\u2019s but it could have been older (most likely). It was on tv, but a movie. All I remember is a teenage girl being tormented (not brutally) by a witch or spirit in a house, and she runs into the bathroom where she hallucinates and sees worms coming out of the bathroom sink, and I think eventually from everywhere else. It was in color, no older than late 80\u2019s made, in English. Sorry, thank you and good luck!",
+   "wikipedia": "The Craft (film)",
+   "relevant_ids": [
+    1392
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "1094",
+   "query": "This movie is in color, English, USA made. It is likely from 5-10 years ago. Maybe a comedy or romcom. The scene I remember: A young woman shows up to a party to which she had been invited. Someone is with her\u2013a date or a friend. The party-goers enter through the front door. The party is in an expensive modern house, or maybe a large apartment. It\u2019s a dancing type of party. Like a fancy nightclub. The woman has brought something with her\u2013maybe cookies on a plate covered in tinfoil or a casserole in a glass pan. She brought the food because her mother told her never to show up to a party empty-handed. (I don\u2019t know when this was talked about\u2013maybe it was repeated during the movie.) The party hostess is a bit surprised/confused, but very polite and takes the dish and welcomes the friends. The woman arriving at the party might be Anne Hathaway, but I haven\u2019t tracked down the movie/scene yet, so I could be wrong\u2013maybe way off on that. Thank you for anyone who can help!",
+   "wikipedia": "Music and Lyrics",
+   "relevant_ids": [
+    3356
+   ]
+  },
+  {
+   "source": "ms-tot",
+   "id": "936",
+   "query": "Prolly circa 80s or 90s a girl dates and perhaps goes to a school dance with a guy who has turned into a zombie. Pretty sure I remember him wearing a lettermans jacket and her maybe a pink dress",
+   "wikipedia": "My Boyfriend's Back (1993 film)",
+   "relevant_ids": [
+    4021
+   ]
+  }
+ ]
+}

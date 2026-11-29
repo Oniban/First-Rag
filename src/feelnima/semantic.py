@@ -5,7 +5,9 @@ import numpy as np
 
 from .paths import CACHE_PATH
 
-MODEL_NAME = "all-MiniLM-L6-v2"
+# bge-small beat all-MiniLM-L6-v2 on the tip-of-the-tongue benchmark (README: Retrieval Evaluation)
+MODEL_NAME = "BAAI/bge-small-en-v1.5"
+QUERY_PREFIX = "Represent this sentence for searching relevant passages: "  # bge's retrieval instruction
 
 
 def pick_device() -> str:
@@ -45,9 +47,11 @@ class SemanticIndex:
         ids = {m["id"] for m in movies}
         self.chunks: list[dict] = []
         if self.emb_path.exists() and self.meta_path.exists():
-            self.embeddings = np.load(self.emb_path)
-            self.chunks = json.loads(self.meta_path.read_text())["chunks"]
-        if {c.get("movie_id") for c in self.chunks} != ids:  # missing or stale cache
+            meta = json.loads(self.meta_path.read_text(encoding="utf-8"))
+            if meta.get("model") == MODEL_NAME:
+                self.embeddings = np.load(self.emb_path)
+                self.chunks = meta["chunks"]
+        if {c.get("movie_id") for c in self.chunks} != ids:  # missing, stale, or built with another model
             self._build(movies)
 
         self.movie_ids = np.array(sorted(ids))
@@ -63,7 +67,7 @@ class SemanticIndex:
         self.embeddings = self.encode([c["text"] for c in self.chunks])
         CACHE_PATH.mkdir(exist_ok=True)
         np.save(self.emb_path, self.embeddings)
-        self.meta_path.write_text(json.dumps({"chunks": self.chunks}))
+        self.meta_path.write_text(json.dumps({"model": MODEL_NAME, "chunks": self.chunks}), encoding="utf-8")
 
     def encode(self, texts: list[str]) -> np.ndarray:
         return self.model.encode(texts, normalize_embeddings=True, convert_to_numpy=True)
@@ -72,7 +76,7 @@ class SemanticIndex:
         """Cosine similarity. Returns [(movie_id, score)], best first."""
         if not query.strip():
             return []
-        scores = self.embeddings @ self.encode([query])[0]  # unit vectors, so dot = cosine
+        scores = self.embeddings @ self.encode([QUERY_PREFIX + query])[0]  # unit vectors, so dot = cosine
         best = np.full(len(self.movie_ids), -1.0)
         np.maximum.at(best, self.chunk_pos, scores)  # max over each movie's chunks
         top = np.argsort(-best)[:limit]

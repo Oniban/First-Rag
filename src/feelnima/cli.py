@@ -1,6 +1,8 @@
 import argparse
+import sys
 
-from .engine import ENHANCERS, MODES, RERANKERS, STYLES, Engine, Result
+from .engine import DEFAULT_ALPHA, ENHANCERS, MODES, RERANKERS, STYLES, Engine, Result
+from .evaluate import DATASETS, evaluate, load_cases, to_markdown
 from .keyword import InvertedIndex
 from .semantic import SemanticIndex
 
@@ -12,17 +14,21 @@ def print_results(results: list[Result]) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="feelnima", description="Hybrid RAG movie search")
-    sub = parser.add_subparsers(dest="command", required=True)
+    parser = argparse.ArgumentParser(prog="feelnima", description="Hybrid RAG movie search (no command opens the TUI)")
+    sub = parser.add_subparsers(dest="command")
 
     sub.add_parser("build", help="Rebuild the keyword index and chunk embeddings")
 
+    ev = sub.add_parser("eval", help="Score every retrieval method on a labelled dataset")
+    ev.add_argument("--dataset", choices=DATASETS, default="tot")
+    ev.add_argument("-k", type=int, default=10, help="cutoff for P/R/MRR/nDCG")
+
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("query")
-    common.add_argument("--mode", choices=MODES, default="rrf")
+    common.add_argument("--mode", choices=MODES, default=MODES[0])
     common.add_argument("--limit", type=int, default=5)
     common.add_argument("-k", type=int, default=60, help="RRF constant")
-    common.add_argument("--alpha", type=float, default=0.5, help="BM25 weight in weighted mode")
+    common.add_argument("--alpha", type=float, default=DEFAULT_ALPHA, help="BM25 weight in weighted mode")
     common.add_argument("--enhance", choices=ENHANCERS)
     common.add_argument("--rerank", choices=RERANKERS)
     common.add_argument("--judge", action="store_true", help="LLM-grade each result 0-3")
@@ -33,11 +39,23 @@ def main() -> None:
 
     args = parser.parse_args()
 
+    if args.command is None:
+        from .tui import run_tui  # lazy: keeps plain CLI commands fast
+
+        run_tui()
+        return
+
     if args.command == "build":
         for p in (InvertedIndex.path, SemanticIndex.emb_path, SemanticIndex.meta_path):
             p.unlink(missing_ok=True)
         engine = Engine()
         print(f"Indexed {len(engine.movies)} movies, {len(engine.semantic.chunks)} chunks")
+        return
+
+    if args.command == "eval":
+        engine = Engine()
+        rows = evaluate(engine, args.dataset, args.k)
+        print(to_markdown(rows, args.k, args.dataset, len(load_cases(args.dataset, engine))))
         return
 
     engine = Engine()
@@ -59,6 +77,7 @@ def main() -> None:
 
 
 def run() -> None:
+    sys.stdout.reconfigure(errors="replace")  # e.g. Windows output redirected to a cp1252 file
     try:
         main()
     except RuntimeError as e:  # e.g. missing GEMINI_API_KEY
