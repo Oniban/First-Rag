@@ -10,7 +10,7 @@ from .semantic import SemanticIndex
 def print_results(results: list[Result]) -> None:
     for i, r in enumerate(results, 1):
         print(f"{i:>2}. ({r.doc['id']}) {r.title}  {r.score:.4f}  "
-              f"[bm25 #{r.bm25_rank or '-'} · sem #{r.sem_rank or '-'}]")
+              f"[bm25 #{r.bm25_rank or '-'} | sem #{r.sem_rank or '-'}]")
 
 
 def main() -> None:
