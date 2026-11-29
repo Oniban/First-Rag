@@ -5,10 +5,10 @@ import statistics
 import time
 
 from .engine import Engine
-from .paths import GOLDEN_PATH, ROOT
+from .paths import GOLDEN_PATH, TOT_PATH
 
 DATASETS = {
-    "tot": ROOT / "data" / "tot_benchmark.json",  # real tip-of-the-tongue questions, 1 answer each
+    "tot": TOT_PATH,  # real tip-of-the-tongue questions, 1 answer each
     "golden": GOLDEN_PATH,                       # 10 hand-written queries, relevance by title
 }
 

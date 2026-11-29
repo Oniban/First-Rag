@@ -6,7 +6,7 @@ on:
 
 jobs:
   smoke:
-    # Install + import check on every supported OS. No model downloads; full tests run on a GPU machine.
+    # Model-free unit tests on every supported OS. Integration tests skip here (no built indexes).
     strategy:
       fail-fast: false
       matrix:
@@ -19,10 +19,5 @@ jobs:
           enable-cache: true
       - name: Install
         run: uv sync --locked
-      - name: Smoke check
-        run: |
-          uv run feelnima --help
-          uv run python -m feelnima.evaluate
-          uv run python -c "from feelnima.keyword import tokenize; assert tokenize('This is the movie') == ['movi']"
-          uv run python -c "from feelnima.paths import load_movies; assert len(load_movies()) == 5000"
-          uv run python -c "import feelnima.tui, torch; print('torch', torch.__version__)"
+      - name: Unit tests
+        run: uv run pytest -q

@@ -43,11 +43,6 @@ COMPARE = (("bm25", "BM25", BM25_COLOR), ("semantic", "Semantic", SEM_COLOR), ("
 BLOCKS = " ▏▎▍▌▋▊▉"
 
 
-def clean(text: str) -> str:
-    # ponytail: movies.json has ~1.8k literal "\\u00e8"-style escapes; fixed for display only, clean the data on next rebuild
-    return re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m[1], 16)), text)
-
-
 def short(text: str, n: int) -> str:
     return text if len(text) <= n else text[: n - 1] + "…"
 
@@ -252,7 +247,7 @@ class FeelnimaApp(App):
         table.clear()
         lo, hi = min((r.score for r in results), default=0.0), max((r.score for r in results), default=0.0)
         for i, r in enumerate(results, 1):
-            table.add_row(Text(str(i), style="dim"), Text(short(clean(r.title), 34), style="bold"), score_bar(r.score, lo, hi),
+            table.add_row(Text(str(i), style="dim"), Text(short(r.title, 34), style="bold"), score_bar(r.score, lo, hi),
                           rank(r.bm25_rank, BM25_COLOR), rank(r.sem_rank, SEM_COLOR), key=str(r.doc["id"]))
         table.border_subtitle = f"{len(results)} shown"
         self.query_one("#searched-as", Static).update(
@@ -266,11 +261,11 @@ class FeelnimaApp(App):
 
     def _show_detail(self, r: Result) -> None:
         t = Text()
-        t.append(f"{clean(r.title)}\n", style=f"bold {ACCENT}")
+        t.append(f"{r.title}\n", style=f"bold {ACCENT}")
         t.append("BM25 ", style="dim").append_text(rank(r.bm25_rank, BM25_COLOR))
         t.append("   Semantic ", style="dim").append_text(rank(r.sem_rank, SEM_COLOR))
         t.append(f"   score {r.score:.3f}\n\n", style="dim")
-        desc = Text(clean(r.doc["description"]))
+        desc = Text(r.doc["description"])
         words = [w for w in re.findall(r"[A-Za-z']{4,}", self.last_query) if w.lower() not in stop_words()]
         desc.highlight_words(words, style=f"bold {ACCENT}", case_sensitive=False)
         t.append_text(desc)
@@ -287,7 +282,7 @@ class FeelnimaApp(App):
             lo, hi = min((r.score for r in rs), default=0.0), max((r.score for r in rs), default=0.0)
             for i, r in enumerate(rs, 1):
                 style = f"bold {ACCENT}" if r.doc["id"] in in_all else ""
-                table.add_row(Text(str(i), style="dim"), Text(short(clean(r.title), 24), style=style),
+                table.add_row(Text(str(i), style="dim"), Text(short(r.title, 24), style=style),
                               score_bar(r.score, lo, hi, 6))
             table.border_subtitle = "highlighted = found by all three"
 
@@ -339,7 +334,7 @@ class FeelnimaApp(App):
     def action_copy_title(self) -> None:
         table = self.query_one("#results", DataTable)
         if self.results:
-            title = clean(self.results[table.cursor_row].title)
+            title = self.results[table.cursor_row].title
             self.copy_to_clipboard(title)
             self.notify(f"Copied “{title}”")
 

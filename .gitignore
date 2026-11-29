@@ -11,5 +11,7 @@ wheels/
 
 #useless files
 .env
-/cache/
+
 big evil plan.md
+# old in-repo cache location; indexes now live in the user cache dir
+/cache/

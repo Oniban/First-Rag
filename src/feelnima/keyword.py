@@ -6,7 +6,7 @@ from functools import lru_cache
 
 from nltk.stem import PorterStemmer
 
-from .paths import CACHE_PATH, load_stopwords
+from .paths import CACHE_PATH, corpus_fingerprint, load_stopwords
 
 BM25_K1 = 1.5
 BM25_B = 0.75
@@ -37,6 +37,7 @@ class InvertedIndex:
         self.tf = {}                   # doc_id -> Counter(token)
         self.doc_lengths = {}          # doc_id -> token count
         self.avg_len = 0.0
+        self.fingerprint = ""          # corpus_fingerprint() of the movies it was built from
 
     @classmethod
     def load_or_build(cls, movies: list[dict]) -> "InvertedIndex":
@@ -44,7 +45,7 @@ class InvertedIndex:
         if cls.path.exists():
             with open(cls.path, "rb") as f:
                 idx.__dict__.update(pickle.load(f))
-        if set(idx.doc_lengths) != {m["id"] for m in movies}:  # missing or stale cache
+        if idx.fingerprint != corpus_fingerprint(movies):  # missing or built from other data
             idx = cls()
             idx.build(movies)
         return idx
@@ -57,7 +58,8 @@ class InvertedIndex:
             self.tf[m["id"]] = Counter(tokens)
             self.doc_lengths[m["id"]] = len(tokens)
         self.avg_len = sum(self.doc_lengths.values()) / max(len(self.doc_lengths), 1)
-        CACHE_PATH.mkdir(exist_ok=True)
+        self.fingerprint = corpus_fingerprint(movies)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
         with open(self.path, "wb") as f:
             pickle.dump(self.__dict__, f)
 

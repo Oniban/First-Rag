@@ -1,4 +1,4 @@
-# RAG Movie Search Engine
+# Feelnima
 
 A hybrid movie search engine with retrieval-augmented answers: **BM25** keyword search and **chunked dense retrieval** (bge-small) fused into one hybrid ranking, optional **cross-encoder / LLM reranking**, and streamed **Gemini** answers with citations, all in a terminal UI.
 
@@ -176,7 +176,19 @@ Options shared by `search` and `ask`: `--limit`, `-k` (RRF constant), `--alpha` 
 BM25, semantic and cross-encoder search work offline. `--enhance`, the LLM rerankers, `--judge` and `ask` need
 `GEMINI_API_KEY` in your environment or a `.env` file.
 
-The first run builds `cache/` automatically (about 73k chunk embeddings: quick on a GPU, roughly 45 minutes on CPU).
+The first run builds the indexes (about 73k chunk embeddings: quick on a GPU, roughly 45 minutes on CPU) in your
+user cache folder: `~/.cache/feelnima` on Linux, `~/Library/Caches/feelnima` on macOS,
+`%LOCALAPPDATA%\feelnima\Cache` on Windows. They're fingerprinted against the movie data and rebuild
+automatically when it changes.
+
+### Install as a command
+
+The data ships inside the package, so `feelnima` works from any directory:
+
+```bash
+uv tool install git+https://github.com/Oniban/First-Rag
+feelnima
+```
 
 ---
 
@@ -187,7 +199,7 @@ uv run feelnima eval                    # TREC/MS tip-of-the-tongue benchmark, k
 uv run feelnima eval --dataset golden -k 5
 ```
 
-**Tip-of-the-tongue benchmark (`data/tot_benchmark.json`, 138 queries).** These are real questions people posted
+**Tip-of-the-tongue benchmark (`src/feelnima/data/tot_benchmark.json`, 138 queries).** These are real questions people posted
 while trying to recall a movie ("saw it on VHS in the 90s, a boy and a man hiding in a shed from flying metal balls…"),
 each with exactly one correct answer. They come from the
 [TREC 2023 Tip-of-the-Tongue track](https://trec-tot.github.io/guidelines-2023) (train + dev) and
@@ -286,11 +298,29 @@ rag-search-engine/
 │   ├── evaluate.py   # P@k, Recall@k, MRR, nDCG@k + latency per method
 │   ├── tui.py        # Textual app (tui.tcss = its stylesheet)
 │   ├── llm.py        # Lazy Gemini client, cached calls, streaming, all prompts
-│   ├── paths.py      # Data / cache paths and loaders
-│   └── cli.py        # `feelnima` command
-├── tests/test_engine.py
-├── data/             # movies.json, tot_benchmark.json, golden_dataset.json, stopwords.txt
+│   ├── paths.py      # Data / cache paths, loaders, corpus fingerprint
+│   ├── cli.py        # `feelnima` command
+│   └── data/         # movies.json, tot_benchmark.json, golden_dataset.json, stopwords.txt
+├── tests/
+│   ├── test_unit.py         # fast, model-free: BM25, fusion maths, rerank parsing, metrics, data
+│   └── test_integration.py  # real engine + headless TUI; skipped until the indexes are built
 ├── docs/             # TUI screenshots
-├── cache/            # Generated indexes (gitignored)
+├── .github/workflows/ci.yml  # unit tests on Linux, Windows and macOS
 └── pyproject.toml
 ```
+
+## Tests
+
+```bash
+uv run pytest
+```
+
+The unit tests use a four-movie corpus with fake models, so they run in seconds on any machine; CI runs them on
+Linux, Windows and macOS. The integration tests load the real engine and drive the TUI headlessly. They run
+automatically once the indexes exist and are skipped before that.
+
+## License
+
+Code: MIT (see [LICENSE](LICENSE)). The tip-of-the-tongue benchmark is derived from
+[MS-ToT](https://github.com/microsoft/Tip-of-the-Tongue-Known-Item-Retrieval-Dataset-for-Movie-Identification)
+(CC BY-SA 4.0) and the [TREC 2023 ToT track](https://trec-tot.github.io/guidelines-2023) data.

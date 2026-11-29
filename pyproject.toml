@@ -1,13 +1,15 @@
 [project]
-name = "rag-search-engine"
+name = "feelnima"
 version = "0.1.0"
-description = "Hybrid BM25 + semantic RAG movie search"
+description = "Hybrid BM25 + dense retrieval movie search with RAG answers and a terminal UI"
+license = "MIT"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "google-genai>=2.10.0",
     "nltk==3.9.1",
     "numpy==2.3.3",
+    "platformdirs>=4",
     "python-dotenv>=1.2.2",
     "sentence-transformers>=5.6.0",
     "textual>=8.2.8",
@@ -32,3 +34,12 @@ explicit = true
 [tool.uv.sources]
 # CUDA build on Linux/Windows (also runs on CPU); macOS uses the PyPI build, which supports Apple-Silicon GPUs (MPS)
 torch = [{ index = "pytorch-cu124", marker = "sys_platform != 'darwin'" }]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:anyio"  # unused plugin, emits a pytest 10 deprecation warning

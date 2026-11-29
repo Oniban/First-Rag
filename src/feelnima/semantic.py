@@ -3,7 +3,7 @@ import re
 
 import numpy as np
 
-from .paths import CACHE_PATH
+from .paths import CACHE_PATH, corpus_fingerprint
 
 # bge-small beat all-MiniLM-L6-v2 on the tip-of-the-tongue benchmark (README: Retrieval Evaluation)
 MODEL_NAME = "BAAI/bge-small-en-v1.5"
@@ -45,29 +45,31 @@ class SemanticIndex:
 
         self.model = SentenceTransformer(MODEL_NAME, device=pick_device())
         ids = {m["id"] for m in movies}
+        fingerprint = corpus_fingerprint(movies)
         self.chunks: list[dict] = []
         if self.emb_path.exists() and self.meta_path.exists():
             meta = json.loads(self.meta_path.read_text(encoding="utf-8"))
-            if meta.get("model") == MODEL_NAME:
+            if meta.get("model") == MODEL_NAME and meta.get("fingerprint") == fingerprint:
                 self.embeddings = np.load(self.emb_path)
                 self.chunks = meta["chunks"]
-        if {c.get("movie_id") for c in self.chunks} != ids:  # missing, stale, or built with another model
-            self._build(movies)
+        if not self.chunks:  # missing, or built from other data or another model
+            self._build(movies, fingerprint)
 
         self.movie_ids = np.array(sorted(ids))
         pos = {m: i for i, m in enumerate(self.movie_ids.tolist())}
         self.chunk_pos = np.array([pos[c["movie_id"]] for c in self.chunks])
 
-    def _build(self, movies: list[dict]) -> None:
+    def _build(self, movies: list[dict], fingerprint: str) -> None:
         self.chunks = [
             {"movie_id": m["id"], "text": t}
             for m in movies
             for t in semantic_chunking(m.get("description", "").strip() or "No Description")
         ]
         self.embeddings = self.encode([c["text"] for c in self.chunks])
-        CACHE_PATH.mkdir(exist_ok=True)
+        self.emb_path.parent.mkdir(parents=True, exist_ok=True)
         np.save(self.emb_path, self.embeddings)
-        self.meta_path.write_text(json.dumps({"model": MODEL_NAME, "chunks": self.chunks}), encoding="utf-8")
+        meta = {"model": MODEL_NAME, "fingerprint": fingerprint, "chunks": self.chunks}
+        self.meta_path.write_text(json.dumps(meta), encoding="utf-8")
 
     def encode(self, texts: list[str]) -> np.ndarray:
         return self.model.encode(texts, normalize_embeddings=True, convert_to_numpy=True)
