@@ -217,6 +217,31 @@ gains aren't just fitted to the test set.
 Overall: **+28% nDCG@10 and +40% MRR** over the starting default. The right movie isn't found much more
 often, but it lands much nearer the top.
 
+### Current results (GPU)
+
+Output of `uv run feelnima eval` with the shipped defaults (bge-small, α=0.2, 30% cross-encoder blend) on an
+NVIDIA RTX 3050 6GB Laptop GPU. Latencies are per query and include query embedding and reranking.
+
+| Method (tip-of-the-tongue, k=10) | P@10 | R@10 | MRR | nDCG@10 | p50 ms | p95 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| BM25 | 0.024 | 0.239 | 0.119 | 0.147 | 192 | 431 |
+| Semantic (bge-small, chunked) | 0.022 | 0.217 | 0.115 | 0.139 | 45 | 83 |
+| RRF (k=60) | 0.028 | 0.283 | 0.171 | 0.197 | 233 | 562 |
+| Weighted hybrid (α=0.2) | 0.028 | 0.283 | 0.179 | 0.204 | 216 | 528 |
+| **Weighted + cross-encoder blend** | **0.029** | **0.290** | **0.190** | **0.214** | 426 | 792 |
+
+| Method (golden, 10 short queries, k=5) | P@5 | R@5 | MRR | nDCG@5 | p50 ms | p95 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| BM25 | 0.420 | 0.546 | 0.783 | 0.667 | 3 | 7 |
+| Semantic (bge-small, chunked) | 0.320 | 0.420 | 0.650 | 0.496 | 31 | 79 |
+| RRF (k=60) | 0.360 | 0.494 | 0.850 | 0.609 | 26 | 37 |
+| Weighted hybrid (α=0.2) | 0.420 | 0.527 | 0.900 | 0.673 | 25 | 39 |
+| Weighted + cross-encoder blend | 0.380 | 0.498 | 0.900 | 0.651 | 61 | 70 |
+
+On the GPU, semantic search runs about 4× faster than the CPU baseline below (45 ms vs 171 ms p50, though the
+baseline used MiniLM). BM25 is CPU-only, so on the long tip-of-the-tongue questions it is now the slower of the
+two retrievers. The cross-encoder blend adds about 210 ms at p50.
+
 <details>
 <summary>Baseline tables before tuning (MiniLM embeddings, CPU latencies)</summary>
 
@@ -241,8 +266,10 @@ often, but it lands much nearer the top.
 **Notes**
 - On tip-of-the-tongue questions, random guessing finds the movie in the top 10 only 0.2% of the time
   (10 out of 5,000 movies).
-- The tuning rows were measured with offline sweep scripts that use the same retrieval logic, on CPU.
-  Regenerate the full table with latencies through the shipped code by running `uv run feelnima eval`, ideally on a GPU.
+- The tuning rows were measured with offline sweep scripts that use the same retrieval logic, on CPU. The
+  shipped code reproduces them (see *Current results (GPU)*; weighted α=0.2 differs only by rounding, 0.204 vs 0.203).
+- Latencies vary by machine and across runs. Regenerate both tables with `uv run feelnima eval` and
+  `uv run feelnima eval --dataset golden -k 5`.
 - The cross-encoder (`ms-marco-TinyBERT-L2-v2`) was trained on short web search queries. Used on its own it
   misranks these long, rambling questions, but as a 30% blend it adds a useful signal.
 
