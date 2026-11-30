@@ -226,33 +226,38 @@ gains aren't just fitted to the test set.
 | Cross-encoder: replace score → blend 30% | 0.130 → 0.199 | 0.156 → 0.241 | Yes, reranking went from hurting to helping |
 | BM25 k1/b grid, RRF k sweep, splitting queries into sentences | ± noise | ± noise | No, left at defaults |
 
-Overall: **+28% nDCG@10 and +40% MRR** over the starting default. The right movie isn't found much more
-often, but it lands much nearer the top.
+Overall, on the data the tuning ran on: **+28% nDCG@10 and +40% MRR** over the starting default. The right
+movie isn't found much more often, but it lands much nearer the top.
 
 ### Current results (GPU)
 
 Output of `uv run feelnima eval` with the shipped defaults (bge-small, α=0.2, 30% cross-encoder blend) on an
 NVIDIA RTX 3050 6GB Laptop GPU. Latencies are per query and include query embedding and reranking.
 
+These were measured after cleaning `movies.json`, which had about 9,600 literal `\uXXXX` escapes (`é`, curly
+quotes, dashes) that the indexes had been built from. With the clean text, the cross-encoder blend's edge over
+plain weighted fusion shrank (nDCG@10 0.214 → 0.206), and its recall is now slightly below fusion alone.
+Against the starting default the shipped system is still **+23% nDCG@10 and +38% MRR**.
+
 | Method (tip-of-the-tongue, k=10) | P@10 | R@10 | MRR | nDCG@10 | p50 ms | p95 ms |
 |---|---:|---:|---:|---:|---:|---:|
-| BM25 | 0.024 | 0.239 | 0.119 | 0.147 | 192 | 431 |
-| Semantic (bge-small, chunked) | 0.022 | 0.217 | 0.115 | 0.139 | 45 | 83 |
-| RRF (k=60) | 0.028 | 0.283 | 0.171 | 0.197 | 233 | 562 |
-| Weighted hybrid (α=0.2) | 0.028 | 0.283 | 0.179 | 0.204 | 216 | 528 |
-| **Weighted + cross-encoder blend** | **0.029** | **0.290** | **0.190** | **0.214** | 426 | 792 |
+| BM25 | 0.024 | 0.239 | 0.118 | 0.146 | 292 | 699 |
+| Semantic (bge-small, chunked) | 0.022 | 0.217 | 0.111 | 0.136 | 51 | 69 |
+| RRF (k=60) | 0.026 | 0.261 | 0.166 | 0.189 | 373 | 804 |
+| Weighted hybrid (α=0.2) | **0.028** | **0.275** | 0.179 | 0.202 | 370 | 782 |
+| Weighted + cross-encoder blend | 0.027 | 0.268 | **0.187** | **0.206** | 641 | 1309 |
 
 | Method (golden, 10 short queries, k=5) | P@5 | R@5 | MRR | nDCG@5 | p50 ms | p95 ms |
 |---|---:|---:|---:|---:|---:|---:|
-| BM25 | 0.420 | 0.546 | 0.783 | 0.667 | 3 | 7 |
-| Semantic (bge-small, chunked) | 0.320 | 0.420 | 0.650 | 0.496 | 31 | 79 |
-| RRF (k=60) | 0.360 | 0.494 | 0.850 | 0.609 | 26 | 37 |
-| Weighted hybrid (α=0.2) | 0.420 | 0.527 | 0.900 | 0.673 | 25 | 39 |
-| Weighted + cross-encoder blend | 0.380 | 0.498 | 0.900 | 0.651 | 61 | 70 |
+| BM25 | 0.420 | 0.541 | 0.783 | 0.667 | 5 | 11 |
+| Semantic (bge-small, chunked) | 0.280 | 0.396 | 0.700 | 0.481 | 50 | 61 |
+| RRF (k=60) | 0.380 | 0.503 | 0.833 | 0.626 | 61 | 69 |
+| Weighted hybrid (α=0.2) | **0.420** | **0.522** | **0.900** | **0.677** | 58 | 64 |
+| Weighted + cross-encoder blend | 0.380 | 0.497 | 0.883 | 0.642 | 128 | 140 |
 
-On the GPU, semantic search runs about 4× faster than the CPU baseline below (45 ms vs 171 ms p50, though the
-baseline used MiniLM). BM25 is CPU-only, so on the long tip-of-the-tongue questions it is now the slower of the
-two retrievers. The cross-encoder blend adds about 210 ms at p50.
+Semantic search on the GPU takes about 50 ms per query. BM25 runs on the CPU, so on the long tip-of-the-tongue
+questions it's the slower retriever. The cross-encoder blend adds about 270 ms at p50, now for a small gain, so
+it stays opt-in (`r` in the TUI, `--rerank cross_encoder` in the CLI).
 
 <details>
 <summary>Baseline tables before tuning (MiniLM embeddings, CPU latencies)</summary>

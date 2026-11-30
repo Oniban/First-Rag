@@ -17,7 +17,7 @@ METHODS = [
     ("BM25", "bm25", None),
     ("Semantic", "semantic", None),
     ("RRF (k=60)", "rrf", None),
-    ("Weighted (α=0.2)", "weighted", None),
+    ("Weighted (alpha=0.2)", "weighted", None),
     ("Weighted + cross-encoder blend", "weighted", "cross_encoder"),
 ]
 
