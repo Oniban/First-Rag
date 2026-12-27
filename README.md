@@ -2,6 +2,8 @@
 
 A hybrid movie search engine with retrieval-augmented answers: **BM25** keyword search and **chunked dense retrieval** (bge-small) fused into one hybrid ranking, optional **cross-encoder / LLM reranking**, and streamed **Gemini** answers with citations, all in a terminal UI.
 
+> **What came next:** [FeelNima](https://github.com/Oniban/_Feelnima), a web app that recommends movies by mood, built on what this project taught me.
+
 ![Feelnima TUI: search view](docs/tui-search.svg)
 
 ---
@@ -164,7 +166,7 @@ Everything is also available as plain commands:
 
 ```bash
 uv run feelnima build                                   # (re)build keyword index + chunk embeddings
-uv run feelnima search "that bear movie where leo gets attacked"
+uv run feelnima search "a theme park where cloned dinosaurs escape"
 uv run feelnima search "dreams heist" --mode bm25       # weighted (default) | rrf | bm25 | semantic
 uv run feelnima search "scary bear" --rerank cross_encoder
 uv run feelnima ask "funny movies about bears" --style citation   # rag | summarize | citation | question
