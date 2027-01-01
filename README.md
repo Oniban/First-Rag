@@ -4,7 +4,7 @@ A hybrid movie search engine with retrieval-augmented answers: **BM25** keyword 
 
 > **What came next:** [FeelNima](https://github.com/Oniban/_Feelnima), a web app that recommends movies by mood, built on what this project taught me.
 
-![Feelnima TUI: search view](docs/tui-search.svg)
+![Feelnima TUI demo](docs/tui-demo.gif)
 
 ---
 
@@ -311,7 +311,7 @@ rag-search-engine/
 ├── tests/
 │   ├── test_unit.py         # fast, model-free: BM25, fusion maths, rerank parsing, metrics, data
 │   └── test_integration.py  # real engine + headless TUI; skipped until the indexes are built
-├── docs/             # TUI screenshots
+├── docs/             # TUI demo & screenshots
 ├── .github/workflows/ci.yml  # unit tests on Linux, Windows and macOS
 └── pyproject.toml
 ```
