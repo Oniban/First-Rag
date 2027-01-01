@@ -3,7 +3,7 @@ import os
 from collections.abc import Iterator
 from functools import lru_cache
 
-MODEL = "gemini-2.5-flash"
+MODEL = "gemini-3.5-flash-lite"
 
 
 @lru_cache(maxsize=1)
