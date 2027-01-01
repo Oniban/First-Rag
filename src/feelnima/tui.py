@@ -2,6 +2,8 @@
 import os
 import time
 
+from rich.markdown import Markdown, Paragraph
+from rich.segment import Segment
 from rich.text import Text
 from textual import on, work
 from textual.app import App, ComposeResult
@@ -60,6 +62,28 @@ def rank(r: int | None, color: str) -> Text:
 
 def fmt_ms(ms: float) -> str:
     return f"{ms / 1000:.1f} s" if ms >= 1000 else f"{ms:.0f} ms"
+
+
+class _AnswerParagraph(Paragraph):
+    def __rich_console__(self, console, options):
+        self.text.highlight_regex(r"\[\d+(?:\s*,\s*\d+)*\]", style=f"bold {ACCENT}")
+        yield from super().__rich_console__(console, options)
+
+
+class _AnswerMarkdown(Markdown):
+    elements = {**Markdown.elements, "paragraph_open": _AnswerParagraph}
+
+    def __rich_console__(self, console, options):
+        segments = iter(super().__rich_console__(console, options))
+        # Rich emits a leading blank line when a document starts with a list
+        first = next(segments, None)
+        if first is not None and first != Segment.line():
+            yield first
+        yield from segments
+
+
+def render_answer(text: str) -> Markdown:
+    return _AnswerMarkdown(text)
 
 
 class Splash(Screen):
@@ -143,8 +167,8 @@ class FeelnimaApp(App):
         self.theme = "graphite"
         table = self.query_one("#results", DataTable)
         table.add_columns("#", "Title", "Score", "BM25", "Sem")
-        table.border_title = "Results"
-        self.query_one("#answer-scroll").border_title = "Answer"
+        self.query_one("#search-view").border_title = "Results"
+        self.query_one("#answer-scroll").border_title = "LLM's Response"
         for key, title, color in COMPARE:
             cmp = self.query_one(f"#cmp-{key}", DataTable)
             cmp.add_columns("#", "Title", "Score")
@@ -192,7 +216,7 @@ class FeelnimaApp(App):
         opts = {k: self.query_one(f"#{k}", Select).value for k in OPTIONS}
         opts = {k: None if v == "off" else v for k, v in opts.items()}
         self.last_query = query
-        self.query_one("#results", DataTable).loading = True
+        self.query_one("#search-view").loading = True
         compare = self.query_one("#views", ContentSwitcher).current == "compare-view"
         self._search(query, opts, compare)
 
@@ -242,14 +266,15 @@ class FeelnimaApp(App):
 
     def _show_results(self, query: str, searched: str, results: list[Result], answering: bool) -> None:
         self.results = results
+        search_view = self.query_one("#search-view")
+        search_view.loading = False
         table = self.query_one("#results", DataTable)
-        table.loading = False
         table.clear()
         lo, hi = min((r.score for r in results), default=0.0), max((r.score for r in results), default=0.0)
         for i, r in enumerate(results, 1):
             table.add_row(Text(str(i), style="dim"), Text(short(r.title, 56), style="bold"), score_bar(r.score, lo, hi),
                           rank(r.bm25_rank, BM25_COLOR), rank(r.sem_rank, SEM_COLOR), key=str(r.doc["id"]))
-        table.border_subtitle = f"{len(results)} shown" if results else "no matches"
+        search_view.border_subtitle = f"{len(results)} shown" if results else "no matches"
         self.query_one("#searched-as", Static).update(
             Text.assemble(("  searched as ", "dim"), (searched, f"italic {ACCENT}")) if searched != query else "")
         self.query_one("#answer", Static).update(Text("Generating…" if answering else "", style="dim"))
@@ -271,9 +296,7 @@ class FeelnimaApp(App):
             table.border_subtitle = "highlighted = found by all three"
 
     def _show_answer(self, text: str) -> None:
-        t = Text(text)
-        t.highlight_regex(r"\[\d+\]", style=f"bold {ACCENT}")
-        self.query_one("#answer", Static).update(t)
+        self.query_one("#answer", Static).update(render_answer(text))
 
     def _set_status(self, stage: str, timings: dict[str, float]) -> None:
         color = ERROR if stage == "error" else ACCENT if stage.endswith("…") else None
@@ -282,7 +305,7 @@ class FeelnimaApp(App):
         self.query_one("#status", Static).update(Text("   ").join(parts))
 
     def _fail(self, err: Exception) -> None:
-        self.query_one("#results", DataTable).loading = False
+        self.query_one("#search-view").loading = False
         self._set_status("error", {})
         self.query_one("#answer", Static).update(Text(f"Error: {err}", style=ERROR))
         self.notify(str(err), title="Search failed", severity="error", timeout=8)
