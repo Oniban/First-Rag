@@ -4,6 +4,7 @@ import sys
 from .engine import DEFAULT_ALPHA, ENHANCERS, MODES, RERANKERS, STYLES, Engine, Result
 from .evaluate import DATASETS, evaluate, load_cases, to_markdown
 from .keyword import InvertedIndex
+from .paths import FINGERPRINT_PATH
 from .semantic import SemanticIndex
 
 
@@ -46,10 +47,11 @@ def main() -> None:
         return
 
     if args.command == "build":
-        for p in (InvertedIndex.path, SemanticIndex.emb_path, SemanticIndex.meta_path):
+        for p in (InvertedIndex.path, SemanticIndex.emb_path, SemanticIndex.meta_path,
+                  SemanticIndex.index_path, FINGERPRINT_PATH):
             p.unlink(missing_ok=True)
         engine = Engine()
-        print(f"Indexed {len(engine.movies)} movies, {len(engine.semantic.chunks)} chunks")
+        print(f"Indexed {len(engine.movies)} movies, {engine.semantic.num_chunks} chunks")
         return
 
     if args.command == "eval":

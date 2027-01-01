@@ -1,3 +1,4 @@
+import heapq
 import math
 import pickle
 import string
@@ -38,19 +39,31 @@ class InvertedIndex:
         self.doc_lengths = {}          # doc_id -> token count
         self.avg_len = 0.0
         self.fingerprint = ""          # corpus_fingerprint() of the movies it was built from
+        self._norm_k1: dict[int, float] = {}
+
+    def _init_runtime(self) -> None:
+        if self.avg_len:
+            inv_avg = BM25_B / self.avg_len
+            base = 1.0 - BM25_B
+            self._norm_k1 = {d: BM25_K1 * (base + inv_avg * dl) for d, dl in self.doc_lengths.items()}
+        else:
+            self._norm_k1 = {}
 
     @classmethod
-    def load_or_build(cls, movies: list[dict]) -> "InvertedIndex":
+    def load_or_build(cls, movies: list[dict], fingerprint: str | None = None) -> "InvertedIndex":
+        fp = fingerprint or corpus_fingerprint(movies)
         idx = cls()
         if cls.path.exists():
             with open(cls.path, "rb") as f:
                 idx.__dict__.update(pickle.load(f))
-        if idx.fingerprint != corpus_fingerprint(movies):  # missing or built from other data
+        if idx.fingerprint != fp:  # missing or built from other data
             idx = cls()
-            idx.build(movies)
+            idx.build(movies, fingerprint=fp)
+        else:
+            idx._init_runtime()
         return idx
 
-    def build(self, movies: list[dict]) -> None:
+    def build(self, movies: list[dict], fingerprint: str | None = None) -> None:
         for m in movies:
             tokens = tokenize(f"{m['title']} {m['description']}")
             for t in tokens:
@@ -58,10 +71,12 @@ class InvertedIndex:
             self.tf[m["id"]] = Counter(tokens)
             self.doc_lengths[m["id"]] = len(tokens)
         self.avg_len = sum(self.doc_lengths.values()) / max(len(self.doc_lengths), 1)
-        self.fingerprint = corpus_fingerprint(movies)
+        self.fingerprint = fingerprint or corpus_fingerprint(movies)
+        self._init_runtime()
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        state = {k: v for k, v in self.__dict__.items() if not k.startswith("_")}
         with open(self.path, "wb") as f:
-            pickle.dump(self.__dict__, f)
+            pickle.dump(state, f)
 
     def idf(self, token: str) -> float:
         n, df = len(self.doc_lengths), len(self.index.get(token, ()))
@@ -75,7 +90,20 @@ class InvertedIndex:
     def search(self, query: str, limit: int) -> list[tuple[int, float]]:
         """BM25. Returns [(doc_id, score)], best first."""
         tokens = tokenize(query)
-        idf = {t: self.idf(t) for t in tokens}
-        candidates = set().union(*(self.index.get(t, ()) for t in tokens))
-        scores = {d: sum(idf[t] * self.tf_score(d, t) for t in tokens) for d in candidates}
-        return sorted(scores.items(), key=lambda x: x[1], reverse=True)[:limit]
+        if not tokens:
+            return []
+        if not self._norm_k1 and self.doc_lengths:
+            self._init_runtime()
+        scores: defaultdict[int, float] = defaultdict(float)
+        k1_plus_1 = BM25_K1 + 1.0
+        tf_map = self.tf
+        norm_k1 = self._norm_k1
+        for t, qf in Counter(tokens).items():
+            docs = self.index.get(t)
+            if not docs:
+                continue
+            weight = self.idf(t) * qf * k1_plus_1
+            for d in docs:
+                tf = tf_map[d][t]
+                scores[d] += weight * tf / (tf + norm_k1[d])
+        return heapq.nlargest(limit, scores.items(), key=lambda x: x[1])
