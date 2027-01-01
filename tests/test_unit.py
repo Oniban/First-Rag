@@ -12,7 +12,7 @@ from feelnima.evaluate import load_cases, metrics
 from feelnima.keyword import InvertedIndex, tokenize
 from feelnima.paths import corpus_fingerprint, load_movies
 from feelnima.semantic import semantic_chunking
-from feelnima.tui import score_bar, short
+from feelnima.tui import render_answer, score_bar, short
 
 MOVIES = [
     {"id": 1, "title": "Grizzly Night", "description": "A grizzly bear stalks campers in a dark forest."},
@@ -201,3 +201,23 @@ def test_tui_helpers():
     assert short("Short", 10) == "Short"
     assert score_bar(1.0, 0.0, 1.0).plain.startswith("█" * 12)
     assert score_bar(0.0, 0.0, 1.0).plain.startswith("█")  # floor keeps the weakest bar visible
+
+
+def test_render_answer_formats_markdown_and_highlights_citations():
+    from rich.console import Console
+
+    console = Console(width=100, color_system="truecolor")
+    md = render_answer("- **Battleship:** Alien invasion [1].\n- **War of the Worlds:** Martians [2, 3].")
+    lines = console.render_lines(md, console.options, pad=False)
+    rendered = "\n".join("".join(seg.text for seg in line) for line in lines)
+    assert not rendered.startswith("\n")
+    assert "**" not in rendered
+    assert "• Battleship:" in rendered
+    assert "[1]" in rendered and "[2, 3]" in rendered
+    styled = {seg.text: str(seg.style) for line in lines for seg in line}
+    assert "bold" in styled["[1]"] and "bold" in styled["[2, 3]"]
+
+
+def test_answer_prompts_have_no_feelnima_intro():
+    for style, prompt in llm.ANSWER.items():
+        assert "feelnima" not in prompt.lower(), f"brand intro/outro leaked into {style!r} prompt"

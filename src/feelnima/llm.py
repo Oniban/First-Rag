@@ -113,13 +113,16 @@ Do NOT give any numbers other than 0, 1, 2, or 3.
 Return ONLY the scores in the same order you were given the results, as a valid JSON list, nothing else. For example:
 [2, 0, 3, 2, 0, 1]"""
 
-_PLAIN = "Don't answer in markdown, i.e. don't use **text** in your response."
+_DIRECT = (
+    "Do not include any greeting, preamble, intro, or outro (no welcome message, brand name, or closing remarks). "
+    "Output only the useful answer based on the provided documents. "
+    "Use clean, concise Markdown (bold movie titles, short bullet points when listing movies) without headings."
+)
 
 ANSWER = {
-    "rag": f"""You are a RAG agent for Feelnima, a movie recommending service.
-Provide a natural-language answer to the user's query based on the documents retrieved during search.
-{_PLAIN}
-Start with "Feelnima found these movies for you:" then give a comprehensive answer that addresses the query.
+    "rag": f"""Answer the user's movie query using only the provided documents.
+{_DIRECT}
+Recommend the best matching movies and briefly explain why each fits the query.
 
 Query: {{query}}
 
@@ -127,45 +130,36 @@ Documents:
 {{docs}}
 
 Answer:""",
-    "summarize": f"""Provide information useful to the query below by synthesizing data from multiple search results.
-The goal is to give Feelnima users (a movie recommending site) a clear picture of their options.
-Be information-dense and concise, with key information about the genre, plot, etc. of each movie.
-{_PLAIN}
+    "summarize": f"""Synthesize the most useful information from the provided movie results to answer the query.
+{_DIRECT}
+Keep it dense and concise (3-4 sentences or short bullets) covering key plot, genre, and relevance.
 
 Query: {{query}}
 
 Search results:
 {{docs}}
 
-Provide a comprehensive 3-4 sentence answer that combines information from multiple sources:""",
-    "citation": """Answer the query below using the provided documents, for users of Feelnima, a movie recommending site.
-If not enough information is available, say so, but give the best answer possible while citing the sources available.
+Answer:""",
+    "citation": f"""Answer the query using only the provided movie documents, citing sources inline.
+{_DIRECT}
+- Cite sources in the format [1], [2], etc. when referencing a movie
+- If sources disagree, note the difference briefly
+- If the answer isn't in the provided documents, say "Not enough information in the retrieved results."
 
-Query: {query}
+Query: {{query}}
 
 Documents:
-{docs}
-
-Instructions:
-- Provide a comprehensive answer that addresses the query
-- Cite sources in the format [1], [2], etc. when referencing information
-- If sources disagree, mention the different viewpoints
-- If the answer isn't in the provided documents, say "I don't have enough information"
-- Be direct and informative
+{{docs}}
 
 Answer:""",
-    "question": """Answer the user's question based on the provided movies available on Feelnima.
+    "question": f"""Answer the user's question directly using only the provided movie documents.
+{_DIRECT}
+Be direct, concise, and natural—skip filler and hype.
 
-Question: {query}
+Question: {{query}}
 
 Documents:
-{docs}
-
-Instructions:
-- Answer questions directly and concisely
-- Be casual and conversational
-- Don't be cringe or hype-y
-- Talk like a normal person would in a chat conversation
+{{docs}}
 
 Answer:""",
 }
