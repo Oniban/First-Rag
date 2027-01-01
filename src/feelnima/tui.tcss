@@ -85,22 +85,18 @@ Splash {
     height: 1fr;
 }
 
-#results, #detail-scroll, .cmp, #answer-scroll {
+#results, .cmp, #answer-scroll {
     border: round $panel-lighten-2;
     border-title-color: $text-muted;
     border-subtitle-color: $text-muted;
     background: $surface;
 }
-#results:focus, .cmp:focus, #detail-scroll:focus, #answer-scroll:focus {
+#results:focus, .cmp:focus, #answer-scroll:focus {
     border: round $primary;
     border-title-color: $primary;
 }
 #results {
-    width: 3fr;
-}
-#detail-scroll {
-    width: 2fr;
-    padding: 0 1;
+    width: 1fr;
 }
 .cmp {
     width: 1fr;

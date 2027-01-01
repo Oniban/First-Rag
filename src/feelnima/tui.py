@@ -1,6 +1,5 @@
 """Textual TUI: `uv run feelnima` with no arguments."""
 import os
-import re
 import time
 
 from rich.text import Text
@@ -14,7 +13,6 @@ from textual.widgets import ContentSwitcher, DataTable, Footer, Input, LoadingIn
 from textual.worker import get_current_worker
 
 from .engine import ENHANCERS, MODES, RERANK_POOL, RERANKERS, STYLES, Engine, Result
-from .keyword import stop_words
 
 # muted palette; each colour means one thing everywhere
 ACCENT, BM25_COLOR, SEM_COLOR, MUTED, ERROR = "#8fa9c4", "#c4a7a0", "#9cb8a6", "#7c7c7c", "#d08770"
@@ -123,8 +121,6 @@ class FeelnimaApp(App):
         with ContentSwitcher(initial="search-view", id="views"):
             with Horizontal(id="search-view"):
                 yield DataTable(id="results", cursor_type="row", zebra_stripes=True)
-                with VerticalScroll(id="detail-scroll"):
-                    yield Static(Text("Search for a movie to see details here.", style="dim"), id="detail")
             with Horizontal(id="compare-view"):
                 for key, _, _ in COMPARE:
                     yield DataTable(id=f"cmp-{key}", cursor_type="none", zebra_stripes=True, classes="cmp")
@@ -148,7 +144,6 @@ class FeelnimaApp(App):
         table = self.query_one("#results", DataTable)
         table.add_columns("#", "Title", "Score", "BM25", "Sem")
         table.border_title = "Results"
-        self.query_one("#detail-scroll").border_title = "Details"
         self.query_one("#answer-scroll").border_title = "Answer"
         for key, title, color in COMPARE:
             cmp = self.query_one(f"#cmp-{key}", DataTable)
@@ -171,7 +166,7 @@ class FeelnimaApp(App):
         self.engine = engine
         self.pop_screen()
         self.query_one("#sysinfo", Static).update(
-            Text(f"{device} · {len(engine.movies):,} movies · {len(engine.semantic.chunks):,} chunks", style="dim"))
+            Text(f"{device} · {len(engine.movies):,} movies · {engine.semantic.num_chunks:,} chunks", style="dim"))
         self._set_status("ready", {})
         self.query_one("#status", Static).update(Text.assemble(
             ("ready", "bold"), ("   type a description and press Enter, Esc for shortcuts", MUTED)))
@@ -214,7 +209,11 @@ class FeelnimaApp(App):
 
         try:
             searched = stage("rewrite", lambda: e.enhance(query, opts["enhance"])) if opts["enhance"] else query
-            if opts["rerank"]:
+            cols = None
+            if compare and not opts["rerank"] and opts["mode"] in ("bm25", "semantic", "weighted"):
+                cols = stage("retrieve", lambda: e.retrieve_compare(searched, LIMIT))
+                results = cols[opts["mode"]]
+            elif opts["rerank"]:
                 pool = stage("retrieve", lambda: e.retrieve(searched, opts["mode"], LIMIT * RERANK_POOL))
                 results = stage("rerank", lambda: e.rerank(searched, pool, opts["rerank"], LIMIT))
             else:
@@ -223,7 +222,8 @@ class FeelnimaApp(App):
                 return
             self.call_from_thread(self._show_results, query, searched, results, bool(opts["style"]))
             if compare:
-                cols = {key: e.retrieve(searched, key, LIMIT) for key, _, _ in COMPARE}
+                if cols is None:
+                    cols = e.retrieve_compare(searched, LIMIT)
                 self.call_from_thread(self._show_compare, query, cols)
             if opts["style"] and results:
                 self.call_from_thread(self._set_status, "generating…", timings)
@@ -247,30 +247,14 @@ class FeelnimaApp(App):
         table.clear()
         lo, hi = min((r.score for r in results), default=0.0), max((r.score for r in results), default=0.0)
         for i, r in enumerate(results, 1):
-            table.add_row(Text(str(i), style="dim"), Text(short(r.title, 34), style="bold"), score_bar(r.score, lo, hi),
+            table.add_row(Text(str(i), style="dim"), Text(short(r.title, 56), style="bold"), score_bar(r.score, lo, hi),
                           rank(r.bm25_rank, BM25_COLOR), rank(r.sem_rank, SEM_COLOR), key=str(r.doc["id"]))
-        table.border_subtitle = f"{len(results)} shown"
+        table.border_subtitle = f"{len(results)} shown" if results else "no matches"
         self.query_one("#searched-as", Static).update(
             Text.assemble(("  searched as ", "dim"), (searched, f"italic {ACCENT}")) if searched != query else "")
         self.query_one("#answer", Static).update(Text("Generating…" if answering else "", style="dim"))
         if results:
             table.move_cursor(row=0)
-            self._show_detail(results[0])
-        else:
-            self.query_one("#detail", Static).update(Text("No matches. Try describing the plot differently.", style="dim"))
-
-    def _show_detail(self, r: Result) -> None:
-        t = Text()
-        t.append(f"{r.title}\n", style=f"bold {ACCENT}")
-        t.append("BM25 ", style="dim").append_text(rank(r.bm25_rank, BM25_COLOR))
-        t.append("   Semantic ", style="dim").append_text(rank(r.sem_rank, SEM_COLOR))
-        t.append(f"   score {r.score:.3f}\n\n", style="dim")
-        desc = Text(r.doc["description"])
-        words = [w for w in re.findall(r"[A-Za-z']{4,}", self.last_query) if w.lower() not in stop_words()]
-        desc.highlight_words(words, style=f"bold {ACCENT}", case_sensitive=False)
-        t.append_text(desc)
-        self.query_one("#detail", Static).update(t)
-        self.query_one("#detail-scroll").scroll_home(animate=False)
 
     def _show_compare(self, query: str, cols: dict[str, list[Result]]) -> None:
         self.compare_query = query
@@ -304,10 +288,6 @@ class FeelnimaApp(App):
         self.notify(str(err), title="Search failed", severity="error", timeout=8)
 
     # --- actions ---
-
-    def on_data_table_row_highlighted(self, event: DataTable.RowHighlighted) -> None:
-        if event.data_table.id == "results" and 0 <= event.cursor_row < len(self.results):
-            self._show_detail(self.results[event.cursor_row])
 
     def action_focus_search(self) -> None:
         self.query_one("#query", Input).focus()
